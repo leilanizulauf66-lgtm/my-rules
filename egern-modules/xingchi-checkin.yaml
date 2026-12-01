@@ -1,0 +1,28 @@
+name: "星驰每日签到"
+description: "每天自动帮你在星驰 API 公益站（xingchiapi.com）签到领额度，签到结果用通知告诉你。需要在模块设置里填 Access Token 和 Refresh Token（从已登录的浏览器 localStorage 里复制）。"
+author: "Muse"
+homepage: "https://xingchiapi.com"
+icon: "gift.fill"
+env_schema:
+  ACCESS_TOKEN:
+    name: Access Token
+    description: "浏览器 localStorage 里的 auth_token：登录 xingchiapi.com 后，在控制台 Application → Local Storage 里复制。"
+  REFRESH_TOKEN:
+    name: Refresh Token
+    description: "浏览器 localStorage 里的 refresh_token（和上面一起复制；access_token 过期时脚本用它自动换新的）。"
+  NOTIFY:
+    name: 推送通知
+    description: "签到成功或失败时发 iOS 通知。"
+    options:
+      - "true"
+      - "false"
+scriptings:
+  - schedule:
+      name: "星驰每日签到"
+      cron: "5 8 * * *"
+      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/xingchi-checkin.js"
+      timeout: 30
+  - generic:
+      name: "星驰立即签到"
+      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/xingchi-checkin.js"
+      timeout: 30
