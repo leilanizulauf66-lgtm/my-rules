@@ -1,22 +1,36 @@
 name: "星驰每日签到"
-description: "每天自动帮你在星驰 API 公益站（xingchiapi.com）签到领额度，签到结果用通知告诉你。需要在模块设置里填 Access Token 和 Refresh Token（从已登录的浏览器 localStorage 里复制）。"
+description: "每天自动帮你在星驰 API 公益站（xingchiapi.com）签到领额度，签到结果用通知告诉你。Token 自动抓取：装好模块后用 Egern 打开一次星驰网站，脚本会自动从请求里抓取登录 token 存下来；懒得等也可以在模块设置里手动填 Access Token 和 Refresh Token。注意：自动抓取需要对 xingchiapi.com 开 MITM，手机上必须已安装并信任 Egern 证书，否则网站会打不开。"
 author: "Muse"
 homepage: "https://xingchiapi.com"
 icon: "gift.fill"
 env_schema:
   ACCESS_TOKEN:
     name: Access Token
-    description: "浏览器 localStorage 里的 auth_token：登录 xingchiapi.com 后，在控制台 Application → Local Storage 里复制。"
+    description: "手动填写用：浏览器 localStorage 里的 auth_token。不填也可以，装好模块后打开一次星驰网站会自动抓取。"
   REFRESH_TOKEN:
     name: Refresh Token
-    description: "浏览器 localStorage 里的 refresh_token（和上面一起复制；access_token 过期时脚本用它自动换新的）。"
+    description: "手动填写用：浏览器 localStorage 里的 refresh_token（access_token 过期时脚本用它自动换新的）。"
   NOTIFY:
     name: 推送通知
     description: "签到成功或失败时发 iOS 通知。"
     options:
       - "true"
       - "false"
+mitm:
+  hostnames:
+    - "xingchiapi.com"
 scriptings:
+  - http_request:
+      name: "星驰 token 抓取（请求）"
+      match: "^https://xingchiapi\\.com/api/v1/"
+      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/xingchi-capture.js"
+      timeout: 10
+  - http_response:
+      name: "星驰 token 抓取（响应）"
+      match: "^https://xingchiapi\\.com/api/v1/auth/(login|refresh)"
+      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/xingchi-capture.js"
+      body_required: true
+      timeout: 10
   - schedule:
       name: "星驰每日签到"
       cron: "5 8 * * *"
