@@ -1,0 +1,43 @@
+name: "thxnk 每日签到"
+description: "每天自动帮你在 thxnk.cc（练习生的日常）签到领积分，签到结果用通知告诉你。会话自动抓取：装好模块后用 Egern 打开一次 thxnk.cc 网站（保持登录），脚本会自动从请求里抓取登录 Cookie 和 CSRF token 存下来；懒得等也可以在模块设置里手动填 Cookie 和 CSRF token。注意：自动抓取需要对 thxnk.cc 开 MITM，手机上必须已安装并信任 Egern 证书，否则网站会打不开。抓取只针对 thxnk.cc 这一个站。"
+author: "Muse"
+homepage: "https://thxnk.cc"
+icon: "gift.fill"
+env_schema:
+  COOKIE:
+    name: Cookie
+    description: "手动填写用：浏览器里 thxnk.cc 的 Cookie 请求头整行。不填也可以，装好模块后打开一次网站会自动抓取。"
+  CSRF_TOKEN:
+    name: CSRF Token
+    description: "手动填写用：请求头里的 X-CSRF-Token（就是 next_csrf 这个 Cookie 的值）。不填也可以，自动抓取会一起抓。"
+  CAPTURE_ENABLED:
+    name: 自动抓取会话
+    description: "打开后，打开 thxnk.cc 网站时自动抓取登录 Cookie 和 CSRF token；关闭后不再抓取任何信息（已抓到的会话仍保留，签到照常用）。"
+    default_value: "true"
+    options:
+      - "true"
+      - "false"
+  NOTIFY:
+    name: 推送通知
+    description: "签到成功或失败时发 iOS 通知。"
+    options:
+      - "true"
+      - "false"
+mitm:
+  hostnames:
+    - "thxnk.cc"
+scriptings:
+  - http_request:
+      name: "thxnk 会话抓取"
+      match: "^https://thxnk\\.cc/api/v1/"
+      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/thxnk-capture.js"
+      timeout: 10
+  - schedule:
+      name: "thxnk 每日签到"
+      cron: "5 8 * * *"
+      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/thxnk-checkin.js"
+      timeout: 30
+  - generic:
+      name: "thxnk 立即签到"
+      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/thxnk-checkin.js"
+      timeout: 30
