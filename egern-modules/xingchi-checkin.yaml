@@ -10,6 +10,13 @@ env_schema:
   REFRESH_TOKEN:
     name: Refresh Token
     description: "手动填写用：浏览器 localStorage 里的 refresh_token（access_token 过期时脚本用它自动换新的）。"
+  CAPTURE_ENABLED:
+    name: 自动抓取 Token
+    description: "打开后，打开星驰网站时自动抓取登录 token；关闭后不再抓取任何 token（已抓到的 token 仍保留，签到照常用）。"
+    default_value: "true"
+    options:
+      - "true"
+      - "false"
   NOTIFY:
     name: 推送通知
     description: "签到成功或失败时发 iOS 通知。"

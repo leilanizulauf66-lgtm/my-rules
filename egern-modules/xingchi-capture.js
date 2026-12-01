@@ -14,6 +14,10 @@ function loadTokens(ctx) {
 }
 
 export default async function (ctx) {
+  // 抓取开关：模块设置里的“自动抓取 Token”，默认开；关掉就什么都不抓，原样放行
+  const captureOn = String(ctx.env.CAPTURE_ENABLED || 'true').toLowerCase() !== 'false';
+  if (!captureOn) return;
+
   const tokens = loadTokens(ctx);
   let changed = false;
   let responseSetAccess = false;
