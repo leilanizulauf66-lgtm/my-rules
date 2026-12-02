@@ -32,6 +32,12 @@ scriptings:
       match: "^https://xingchiapi\\.com/api/v1/"
       script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/xingchi-capture.js"
       timeout: 10
+  - http_request:
+      name: "星驰 token 抓取（刷新请求体）"
+      match: "^https://xingchiapi\\.com/api/v1/auth/refresh"
+      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/xingchi-capture.js"
+      body_required: true
+      timeout: 10
   - http_response:
       name: "星驰 token 抓取（响应）"
       match: "^https://xingchiapi\\.com/api/v1/auth/(login|refresh)"
