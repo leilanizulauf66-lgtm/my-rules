@@ -75,11 +75,95 @@ async function refreshAccessToken(ctx, refreshToken) {
   return data;
 }
 
+// ---- 共享签到时间门（2026-12-02：和机器人签到同一个时间） ----
+// 机器人每天 08:00-12:00 随机一个共享时间（VPS 上生成），发布在：
+//   https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/checkin-time.json
+// 定时任务（schedule，ctx.cron 有值）每 5 分钟轮询一次，到点才签；
+// 手动点“立即签到”（generic，ctx.cron 是 undefined）直接签，不等时间。
+const CHECKIN_TIME_URL = 'https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/checkin-time.json';
+
+function shanghaiTodayStr() {
+  try {
+    return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  } catch (e) {
+    return new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
+  }
+}
+function shanghaiHM() {
+  try {
+    return new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Shanghai', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date());
+  } catch (e) {
+    const d = new Date(Date.now() + 8 * 3600 * 1000);
+    return String(d.getUTCHours()).padStart(2, '0') + ':' + String(d.getUTCMinutes()).padStart(2, '0');
+  }
+}
+// 定时任务的共享时间门。返回 true = 现在可以签；false = 还没到点/今天已签，静默等下一次轮询。
+async function sharedTimeGate(ctx, SCHED_KEY) {
+  const today = shanghaiTodayStr();
+  let st = {};
+  try { st = ctx.storage.getJSON(SCHED_KEY) || {}; } catch (e) { st = {}; }
+  if (st.done_date === today) return false;
+  let when = null;
+  if (st.date === today && st.when) {
+    when = st.when;
+  } else {
+    try {
+      const r = await ctx.http.get(CHECKIN_TIME_URL, { timeout: 10000 });
+      if (r && r.status === 200) {
+        const j = await r.json();
+        if (j && j.date === today && j.when) {
+          when = j.when;
+          st.date = today; st.when = when;
+          try { ctx.storage.setJSON(SCHED_KEY, st); } catch (e) { /* ignore */ }
+        }
+      }
+    } catch (e) { /* ignore */ }
+  }
+  if (!when) return shanghaiHM() >= '11:30';
+  const whenMs = Date.parse(when);
+  if (!isFinite(whenMs)) return shanghaiHM() >= '11:30';
+  return Date.now() >= whenMs;
+}
+function markSchedDone(ctx, SCHED_KEY) {
+  try {
+    const st = ctx.storage.getJSON(SCHED_KEY) || {};
+    st.done_date = shanghaiTodayStr();
+    ctx.storage.setJSON(SCHED_KEY, st);
+  } catch (e) { /* ignore */ }
+}
+function schedFailNotifiedToday(ctx, SCHED_KEY) {
+  try {
+    const st = ctx.storage.getJSON(SCHED_KEY) || {};
+    return st.fail_date === shanghaiTodayStr();
+  } catch (e) { return false; }
+}
+function markSchedFailNotified(ctx, SCHED_KEY) {
+  try {
+    const st = ctx.storage.getJSON(SCHED_KEY) || {};
+    st.fail_date = shanghaiTodayStr();
+    ctx.storage.setJSON(SCHED_KEY, st);
+  } catch (e) { /* ignore */ }
+}
+
 export default async function (ctx) {
   const notifyOn = String(ctx.env.NOTIFY || 'true').toLowerCase() !== 'false';
   const notify = (title, body) => {
     if (notifyOn) ctx.notify({ title: title, body: body });
   };
+
+  const SCHED_KEY = 'xingchi_sched';
+  const isScheduled = typeof ctx.cron === 'string' && !!ctx.cron;
+  const notifyFail = (title, body) => {
+    if (!isScheduled) { notify(title, body); return; }
+    if (schedFailNotifiedToday(ctx, SCHED_KEY)) return;
+    markSchedFailNotified(ctx, SCHED_KEY);
+    notify(title, body);
+  };
+  if (isScheduled) {
+    let go = false;
+    try { go = await sharedTimeGate(ctx, SCHED_KEY); } catch (e) { go = false; }
+    if (!go) return;
+  }
 
   try {
     // 取 token：优先用模块 Env 里填的（用户更新后以 Env 为准），否则用上次存的
@@ -97,7 +181,7 @@ export default async function (ctx) {
       ctx.storage.setJSON('xingchi_tokens', { access_token: accessToken, refresh_token: refreshToken });
     }
     if (!accessToken) {
-      notify('星驰签到失败', '没填 Access Token：去模块设置里填上浏览器 localStorage 里的 auth_token（和 refresh_token）。');
+      notifyFail('星驰签到失败', '没填 Access Token：去模块设置里填上浏览器 localStorage 里的 auth_token（和 refresh_token）。');
       return;
     }
 
@@ -129,25 +213,27 @@ export default async function (ctx) {
     // 查签到状态（带 ?timezone，和浏览器一样按设备时区算“今天”）
     let resp = await api(ctx, 'GET', '/user/checkin?timezone=' + encodeURIComponent(deviceTimeZone()), accessToken);
     if (resp.status === 401) {
-      notify('星驰签到失败', tokenExpiredMessage());
+      notifyFail('星驰签到失败', tokenExpiredMessage());
       return;
     }
     if (resp.status !== 200) {
       const t = await resp.text().catch(() => '');
-      notify('星驰签到失败', '查状态失败（HTTP ' + resp.status + '）' + (t ? '：' + t.slice(0, 120) : ''));
+      notifyFail('星驰签到失败', '查状态失败（HTTP ' + resp.status + '）' + (t ? '：' + t.slice(0, 120) : ''));
       return;
     }
     const st = unwrap(await resp.json());
     if (!st) {
-      notify('星驰签到失败', '查状态返回为空。');
+      notifyFail('星驰签到失败', '查状态返回为空。');
       return;
     }
     if (st.enabled === false) {
+      markSchedDone(ctx, SCHED_KEY);
       notify('星驰签到', '站里签到功能已关闭，今天不用签。');
       return;
     }
     const total = '累计签到 ' + (st.total_count != null ? st.total_count : '-') + ' 次，共领 ' + fmt(st.total_amount != null ? st.total_amount : 0) + ' 额度';
     if (st.claimed_today === true) {
+      markSchedDone(ctx, SCHED_KEY);
       notify('星驰签到', '今日已签到。' + total);
       return;
     }
@@ -155,13 +241,14 @@ export default async function (ctx) {
     // 没签就签
     let claim = await api(ctx, 'POST', '/user/checkin', accessToken);
     if (claim.status === 401) {
-      notify('星驰签到失败', tokenExpiredMessage());
+      notifyFail('星驰签到失败', tokenExpiredMessage());
       return;
     }
     if (claim.status === 200) {
       const data = unwrap(await claim.json());
       const got = data && data.amount != null ? fmt(data.amount) : (st.amount != null ? fmt(st.amount) : '');
       const s2 = (data && data.status) || st;
+      markSchedDone(ctx, SCHED_KEY);
       notify('星驰签到成功', '今日 +' + got + ' 额度。累计签到 ' + (s2.total_count != null ? s2.total_count : '-') + ' 次，共领 ' + fmt(s2.total_amount != null ? s2.total_amount : 0) + ' 额度');
       return;
     }
@@ -170,14 +257,15 @@ export default async function (ctx) {
       const ej = await claim.json();
       errText = (ej && (ej.message || ej.reason)) || '';
       if (ej && ej.reason === 'CHECKIN_ALREADY_CLAIMED') {
+        markSchedDone(ctx, SCHED_KEY);
         notify('星驰签到', '今日已签到。' + total);
         return;
       }
     } catch (e) {
       errText = await claim.text().catch(() => '');
     }
-    notify('星驰签到失败', '签到失败（HTTP ' + claim.status + '）' + (errText ? '：' + String(errText).slice(0, 120) : ''));
+    notifyFail('星驰签到失败', '签到失败（HTTP ' + claim.status + '）' + (errText ? '：' + String(errText).slice(0, 120) : ''));
   } catch (e) {
-    notify('星驰签到失败', '脚本出错：' + (e && e.message ? e.message : String(e)).slice(0, 200));
+    notifyFail('星驰签到失败', '脚本出错：' + (e && e.message ? e.message : String(e)).slice(0, 200));
   }
 }
