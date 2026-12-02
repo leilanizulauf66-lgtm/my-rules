@@ -842,7 +842,7 @@ function deepFindArrays(obj, keyName, out, seen) {
   }
 }
 
-function parseMobile(feeData, planData, opts) {
+function parseMobile(feeData, planData) {
   const feeInfo = (feeData && (feeData.rspBody || (feeData.body && feeData.body.rspBody))) || {};
   const planBody = (planData && (planData.rspBody || (planData.body && planData.body.rspBody))) || {};
   // 套餐数据包在 rspBody.newPlanRemainQryRes 里（兼容直接平铺的旧结构）
@@ -873,7 +873,7 @@ function parseMobile(feeData, planData, opts) {
   let otherFlow = { title: '其他流量', number: '--', unit: '', percent: 0, color: '#32ADE6' };
   const otherItems = flowArrAll.filter((f) => f && f.flowtype != 0);
   if (otherItems.length) {
-    let totalMb = 0, sumMb = 0;
+    let totalMb = 0, sumMb = 0, usedMb = 0, hasUsed = false;
     for (const f of otherItems) {
       const remain = parseFloat(f.flowRemainNum || '0');
       if (!Number.isFinite(remain)) continue;
@@ -881,11 +881,18 @@ function parseMobile(feeData, planData, opts) {
       totalMb += remain * k;
       const s = parseFloat(f.flowSumNum || '0');
       if (Number.isFinite(s)) sumMb += s * k;
+      const uw = parseFloat(f.flowUsdNum || '');
+      if (Number.isFinite(uw)) { usedMb += uw * k; hasUsed = true; }
     }
     const u = totalMb >= 1024
       ? { number: (totalMb / 1024).toFixed(2), unit: 'GB' }
       : { number: totalMb.toFixed(2), unit: 'MB' };
-    otherFlow = { title: '其他流量', number: u.number, unit: u.unit, percent: sumMb > 0 ? Math.max(0, Math.min(1, totalMb / sumMb)) : 0, color: '#5AC8FA' };
+    // 已用：有 flowUsdNum 就累加它，没有就用 总量 - 剩余
+    const usedValMb = hasUsed ? usedMb : (sumMb > 0 ? sumMb - totalMb : NaN);
+    const used = Number.isFinite(usedValMb) && usedValMb >= 0
+      ? (usedValMb >= 1024 ? { number: (usedValMb / 1024).toFixed(2), unit: 'GB' } : { number: usedValMb.toFixed(2), unit: 'MB' })
+      : null;
+    otherFlow = { title: '其他流量', number: u.number, unit: u.unit, percent: sumMb > 0 ? Math.max(0, Math.min(1, totalMb / sumMb)) : 0, color: '#32ADE6', used };
   }
   let flow = { title: '剩余流量', number: '--', unit: '', percent: 0, color: '#007AFF' };
   if (flows.length) {
@@ -901,6 +908,12 @@ function parseMobile(feeData, planData, opts) {
     const sum = parseFloat(flows[0].flowSumNum || '0');
     if (Number.isFinite(sum) && sum > 0) flow.percent = Math.max(0, Math.min(1, remain / sum));
     flow.total = Number.isFinite(sum) && sum > 0 ? toFlowUnit(sum, String(flows[0].unit || '03')) : null;
+    // 已用：接口有 flowUsdNum 就用它，没有就用 总量 - 剩余
+    const usedRaw = parseFloat(flows[0].flowUsdNum || '');
+    const usedVal = Number.isFinite(usedRaw) ? usedRaw
+      : (Number.isFinite(sum) && sum > 0 ? sum - remain : NaN);
+    flow.used = Number.isFinite(usedVal) && usedVal >= 0
+      ? toFlowUnit(usedVal, String(flows[0].unit || '03')) : null;
   }
 
   // 语音：先直接取，取不到就深搜（严格判断数组防 .filter 炸）
@@ -919,6 +932,9 @@ function parseMobile(feeData, planData, opts) {
     voice.number = String(Number.isFinite(remain) ? remain : 0);
     const vs = parseInt(voices[0].voiceSumNum || '0', 10);
     if (Number.isFinite(vs) && vs > 0) voice.percent = Math.max(0, Math.min(1, remain / vs));
+    if (Number.isFinite(vs) && vs > 0 && Number.isFinite(remain) && vs >= remain) {
+      voice.used = { number: String(vs - remain), unit: '分钟' };
+    }
   }
 
   const feeOk = feeInfo && (feeInfo.realBalanceFee != null || feeInfo.curFee != null);
@@ -1148,7 +1164,7 @@ function gaugeCard(icon, color, d, fallbackTitle, opt) {
   const data = d || { title: fallbackTitle, number: '--', unit: '', percent: 0 };
   const pct = data.percent > 0 ? Math.round(data.percent * 100) : 0;
   const gw = o.gw || 46;
-  return glass([
+  const children = [
     {
       type: 'stack', direction: 'row', alignItems: 'center', gap: 3,
       children: [
@@ -1170,7 +1186,10 @@ function gaugeCard(icon, color, d, fallbackTitle, opt) {
         t(data.unit || '', 9, 'semibold', SUB, { minScale: 1 }),
       ],
     },
-  ], { flex: 1, alignItems: 'center', gap: 2, padding: [7, 4], borderRadius: 16, ...(o.height ? { height: o.height } : {}) });
+  ];
+  // 已用也保留：大数字是剩余，下面小字补一句已用
+  if (data.used) children.push(t(`已用 ${data.used.number}${data.used.unit}`, 9, 'regular', SUB, { minScale: 1 }));
+  return glass(children, { flex: 1, alignItems: 'center', gap: 2, padding: [7, 4], borderRadius: 16, ...(o.height ? { height: o.height } : {}) });
 }
 
 function ringValues(ds) {
@@ -1345,9 +1364,9 @@ function buildMedium(title, ds, fromCache, ctx) {
         type: 'stack', direction: 'row', alignItems: 'center', gap: 6, flex: 1,
         children: [
           feeCard(ds, ins, 21, { width: 84, height: 82, alignItems: 'center' }),
-          gaugeCard('wifi', C_FLOW, ds.flow, '剩余流量', { height: 82 }),
-          gaugeCard('globe.asia.australia.fill', C_OTHER, ds.otherFlow, '其他流量', { height: 82 }),
-          gaugeCard('phone.fill', C_VOICE, ds.voice, '剩余语音', { height: 82 }),
+          gaugeCard('wifi', C_FLOW, ds.flow, '剩余流量', { height: 96 }),
+          gaugeCard('globe.asia.australia.fill', C_OTHER, ds.otherFlow, '其他流量', { height: 96 }),
+          gaugeCard('phone.fill', C_VOICE, ds.voice, '剩余语音', { height: 96 }),
         ],
       },
       statsStrip(ins, 40),
