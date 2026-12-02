@@ -12,10 +12,10 @@
 // CSRF token 会过期：服务端会轮换 next_csrf，浏览器每次请求都从
 // document.cookie 里现取新鲜值（过期时报错就是“页面验证已失效，请刷新后重试”）。
 // 所以脚本存的快照隔夜就可能失效（2026-12-02 08:05 首次自动签到就因此 403）。
-// 修复：签到前先从响应的 Set-Cookie 里拿新鲜的 next_csrf（wallet/me、
-// /auth/session、首页都可能带），并同步更新 Cookie 头里的 next_csrf
-// （服务端做 double-submit 校验时两者必须一致）；POST 仍报 CSRF 无效
-// 时再刷新一次、重试一次；还不行就通知重新打开网站抓取。
+// 修复：签到前先刷新一次（从 /auth/session、首页响应的 Set-Cookie 里拿
+// 新鲜的 next_csrf），再去签到；wallet/me 响应里带了新的也换上；POST
+// 仍报 CSRF 无效时再刷新一次、重试一次；还不行就通知重新打开网站抓取。
+// （2026-12-02 James 要求：两个模块都要在签到前先刷新最新 token 再签到。）
 
 const BASE = 'https://thxnk.cc/api/v1';
 const ORIGIN = 'https://thxnk.cc';
@@ -184,6 +184,18 @@ export default async function (ctx) {
       notify('thxnk 签到失败', '还没抓到登录信息：装好模块后用 Egern 打开一次 thxnk.cc 网站（保持登录），再试一次。');
       return;
     }
+
+    // 签到前先刷新一次 CSRF：从 /auth/session、首页响应的 Set-Cookie 里拿
+    // 新鲜的 next_csrf（服务端做 double-submit 校验，Cookie 里的值也要同步换）。
+    // 拿不到就用存的 token 继续（可能还有效），POST 会再按 403 处理。
+    try {
+      const v0 = await refreshCsrf(ctx, cookie);
+      if (v0 && v0 !== csrf) {
+        csrf = v0;
+        cookie = cookieWithCsrf(cookie, v0);
+        saveSession(cookie, csrf);
+      }
+    } catch (e) { /* 刷新失败不阻塞，继续用存的 token 试 */ }
 
     // 查钱包 + 签到账本，看今天签过没有
     let walletResp = await ctx.http.get(BASE + '/finance/wallet/me?limit=60&reference_type=finance.checkin', {

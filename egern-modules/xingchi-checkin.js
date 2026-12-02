@@ -16,6 +16,11 @@
 // 错误 body 是平铺的 {code, message, reason?, metadata?}。
 // 另外浏览器 GET 请求会带 ?timezone=<设备时区>，签到状态里的“今天”
 // 按这个时区算，脚本也照样带上。
+//
+// 签到前先刷新 token（2026-12-02 James 要求）：每次运行先用 refresh_token
+// 换一对最新的 token（access + refresh 都轮换）再去签到，不再等 401 了
+// 才换。换失败不直接报错，先用旧 access_token 试签（旧 token 还有效就
+// 能签上）；只有旧 token 也过期（401）时才报换 token 失败。
 
 const BASE = 'https://xingchiapi.com/api/v1';
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
@@ -96,24 +101,35 @@ export default async function (ctx) {
       return;
     }
 
-    // 查签到状态（带 ?timezone，和浏览器一样按设备时区算“今天”）
-    let resp = await api(ctx, 'GET', '/user/checkin?timezone=' + encodeURIComponent(deviceTimeZone()), accessToken);
-    if (resp.status === 401 && refreshToken) {
-      // access_token 过期，自动换一个再试一次；换失败就提示重新抓 token
+    // 签到前先刷新 token：有 refresh_token 就先换一对最新的再签到。
+    // 换失败不直接报错，先用旧 access_token 试签（旧 token 还有效就能签上）；
+    // 只有旧 token 也过期（401）时才按换 token 失败报。
+    let refreshError = null;
+    let didRefresh = false;
+    if (refreshToken) {
       try {
         const nt = await refreshAccessToken(ctx, refreshToken);
         accessToken = nt.access_token;
         if (nt.refresh_token) refreshToken = nt.refresh_token;
         ctx.storage.setJSON('xingchi_tokens', { access_token: accessToken, refresh_token: refreshToken });
-        resp = await api(ctx, 'GET', '/user/checkin?timezone=' + encodeURIComponent(deviceTimeZone()), accessToken);
+        didRefresh = true;
       } catch (e) {
-        notify('星驰签到失败', 'Token 已过期，换 token 失败（' + (e && e.message ? e.message : String(e)).slice(0, 100) + '）。打开一次星驰网站重新抓取，或从浏览器复制新的 token 填进设置。');
-        return;
+        refreshError = e;
       }
     }
+
+    // 401 时的报错文案（按有没有 refresh_token / 换 token 报过什么错区分）
+    const tokenExpiredMessage = () => {
+      if (!refreshToken) return 'Token 已过期，且没抓到过 Refresh Token。打开一次星驰网站（保持登录）自动抓取，或从浏览器复制 refresh_token 填进设置。';
+      if (refreshError) return 'Token 已过期，签到前换 token 失败（' + (refreshError.message || String(refreshError)).slice(0, 100) + '）。打开一次星驰网站重新抓取，或从浏览器复制新的 token 填进设置。';
+      if (didRefresh) return 'Token 已过期，换完新 token 仍无效。打开一次星驰网站重新抓取，或从浏览器复制新的 token 填进设置。';
+      return 'Token 已过期。打开一次星驰网站重新抓取，或从浏览器复制新的 token 填进设置。';
+    };
+
+    // 查签到状态（带 ?timezone，和浏览器一样按设备时区算“今天”）
+    let resp = await api(ctx, 'GET', '/user/checkin?timezone=' + encodeURIComponent(deviceTimeZone()), accessToken);
     if (resp.status === 401) {
-      // 没 refresh_token 可换（从没抓到过）或换完还是 401：都要重新抓
-      notify('星驰签到失败', refreshToken ? 'Token 已过期，换完仍无效。打开一次星驰网站重新抓取，或从浏览器复制新的 token 填进设置。' : 'Token 已过期，且没抓到过 Refresh Token。打开一次星驰网站（保持登录）自动抓取，或从浏览器复制 refresh_token 填进设置。');
+      notify('星驰签到失败', tokenExpiredMessage());
       return;
     }
     if (resp.status !== 200) {
@@ -138,20 +154,8 @@ export default async function (ctx) {
 
     // 没签就签
     let claim = await api(ctx, 'POST', '/user/checkin', accessToken);
-    if (claim.status === 401 && refreshToken) {
-      try {
-        const nt = await refreshAccessToken(ctx, refreshToken);
-        accessToken = nt.access_token;
-        if (nt.refresh_token) refreshToken = nt.refresh_token;
-        ctx.storage.setJSON('xingchi_tokens', { access_token: accessToken, refresh_token: refreshToken });
-        claim = await api(ctx, 'POST', '/user/checkin', accessToken);
-      } catch (e) {
-        notify('星驰签到失败', 'Token 已过期，换 token 失败（' + (e && e.message ? e.message : String(e)).slice(0, 100) + '）。打开一次星驰网站重新抓取，或从浏览器复制新的 token 填进设置。');
-        return;
-      }
-    }
     if (claim.status === 401) {
-      notify('星驰签到失败', refreshToken ? 'Token 已过期，换完仍无效。打开一次星驰网站重新抓取，或从浏览器复制新的 token 填进设置。' : 'Token 已过期，且没抓到过 Refresh Token。打开一次星驰网站（保持登录）自动抓取，或从浏览器复制 refresh_token 填进设置。');
+      notify('星驰签到失败', tokenExpiredMessage());
       return;
     }
     if (claim.status === 200) {
