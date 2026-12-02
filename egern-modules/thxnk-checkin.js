@@ -8,6 +8,14 @@
 // 登录本身只要账号+密码（前端代码里没有 Turnstile），但脚本不存密码，
 // 而是用抓取脚本从浏览器的请求里抓 Cookie + X-CSRF-Token 存下来直接用；
 // Cookie 过期时重新打开一次网站就会自动重新抓取。
+//
+// CSRF token 会过期：服务端会轮换 next_csrf，浏览器每次请求都从
+// document.cookie 里现取新鲜值（过期时报错就是“页面验证已失效，请刷新后重试”）。
+// 所以脚本存的快照隔夜就可能失效（2026-12-02 08:05 首次自动签到就因此 403）。
+// 修复：签到前先从响应的 Set-Cookie 里拿新鲜的 next_csrf（wallet/me、
+// /auth/session、首页都可能带），并同步更新 Cookie 头里的 next_csrf
+// （服务端做 double-submit 校验时两者必须一致）；POST 仍报 CSRF 无效
+// 时再刷新一次、重试一次；还不行就通知重新打开网站抓取。
 
 const BASE = 'https://thxnk.cc/api/v1';
 const ORIGIN = 'https://thxnk.cc';
@@ -58,10 +66,103 @@ function headersFor(cookie, csrf, withBody) {
   return h;
 }
 
+// 从响应的 Set-Cookie 里取新鲜的 next_csrf。Egern 的响应 headers 是
+// Headers 对象，Set-Cookie 是多值头，用 getAll 取最全；取不到或格式
+// 不对就返回 ''（调用方回落到存的 token）。token 格式按前端代码的
+// /^[A-Za-z0-9_-]{1,256}$/ 校验。
+function csrfFromSetCookie(resp) {
+  try {
+    const h = resp && resp.headers;
+    if (!h) return '';
+    let vals = [];
+    try {
+      if (typeof h.getAll === 'function') {
+        vals = h.getAll('set-cookie') || [];
+      }
+    } catch (e) { /* ignore */ }
+    if (!vals || vals.length === 0) {
+      try {
+        const v = h['set-cookie'];
+        if (Array.isArray(v)) vals = v;
+        else if (typeof v === 'string' && v) vals = [v];
+      } catch (e) { /* ignore */ }
+    }
+    if ((!vals || vals.length === 0) && typeof h.get === 'function') {
+      try {
+        const v = h.get('set-cookie');
+        if (v) vals = [v];
+      } catch (e) { /* ignore */ }
+    }
+    for (const sc of vals) {
+      const m = String(sc).match(/(?:^|;\s*)next_csrf=([^;]+)/i);
+      if (!m) continue;
+      let v = '';
+      try { v = decodeURIComponent(m[1].trim()); } catch (e) { v = m[1].trim(); }
+      if (/^[A-Za-z0-9_-]{1,256}$/.test(v)) return v;
+    }
+  } catch (e) { /* ignore */ }
+  return '';
+}
+
+// 把 Cookie 头里的 next_csrf 换成新鲜值。服务端做 double-submit 校验时，
+// 请求头里的 token 必须和 Cookie 里的一致，否则还是 403。
+function cookieWithCsrf(cookie, fresh) {
+  const c = String(cookie || '');
+  if (!fresh) return c;
+  if (/(?:^|;\s*)next_csrf=/.test(c)) {
+    return c.replace(/(next_csrf=)[^;]*/i, '$1' + fresh);
+  }
+  return c ? c + '; next_csrf=' + fresh : 'next_csrf=' + fresh;
+}
+
+// 拿新鲜 CSRF：先试 /api/v1/auth/session（站里加载时调的会话接口），
+// 再试首页 HTML。任一响应的 Set-Cookie 里有 next_csrf 就返回它，
+// 都没有返回 ''。会话已死（401）也返回 ''，由调用方按登录过期处理。
+async function refreshCsrf(ctx, cookie) {
+  const urls = [BASE + '/auth/session', ORIGIN + '/'];
+  for (const u of urls) {
+    try {
+      const r = await ctx.http.get(u, {
+        headers: headersFor(cookie, '', false),
+        timeout: 15000
+      });
+      if (r.status === 401) return '';
+      const v = csrfFromSetCookie(r);
+      if (v) return v;
+      try { await r.text().catch(() => ''); } catch (e) { /* ignore */ }
+    } catch (e) { /* try next url */ }
+  }
+  return '';
+}
+
+// POST 一次签到，返回 {status, body, raw}（body 解析失败时为 null）。
+async function postCheckin(ctx, cookie, csrf) {
+  const r = await ctx.http.post(BASE + '/finance/checkins', {
+    headers: headersFor(cookie, csrf, true),
+    body: {},
+    timeout: 15000
+  });
+  let raw = '';
+  try { raw = await r.text(); } catch (e) { raw = ''; }
+  let body = null;
+  try { body = raw ? JSON.parse(raw) : null; } catch (e) { body = null; }
+  return { status: r.status, body: body, raw: raw };
+}
+
+function isCsrfInvalid(res) {
+  if (!res) return false;
+  if (res.status === 403) return true;
+  const code = res.body && res.body.error && res.body.error.code;
+  return code === 'security.csrf_invalid';
+}
+
 export default async function (ctx) {
   const notifyOn = String(ctx.env.NOTIFY || 'true').toLowerCase() !== 'false';
   const notify = (title, body) => {
     if (notifyOn) ctx.notify({ title: title, body: body });
+  };
+  const saveSession = (cookie, csrf) => {
+    try { ctx.storage.setJSON('thxnk_session', { cookie: cookie, csrf: csrf }); } catch (e) { /* ignore */ }
   };
 
   try {
@@ -74,10 +175,10 @@ export default async function (ctx) {
     if (envCookie && envCookie !== cookie) {
       cookie = envCookie;
       csrf = envCsrf || csrf;
-      ctx.storage.setJSON('thxnk_session', { cookie: cookie, csrf: csrf });
+      saveSession(cookie, csrf);
     } else if (envCsrf && envCsrf !== csrf) {
       csrf = envCsrf;
-      ctx.storage.setJSON('thxnk_session', { cookie: cookie, csrf: csrf });
+      saveSession(cookie, csrf);
     }
     if (!cookie) {
       notify('thxnk 签到失败', '还没抓到登录信息：装好模块后用 Egern 打开一次 thxnk.cc 网站（保持登录），再试一次。');
@@ -104,6 +205,14 @@ export default async function (ctx) {
       notify('thxnk 签到失败', '查状态失败：' + String(msg).slice(0, 120));
       return;
     }
+    // wallet/me 的响应里可能带了新鲜的 next_csrf（服务端轮换），有就换上，
+    // Cookie 头里的也同步换掉（double-submit 校验要求两者一致）
+    const freshFromWallet = csrfFromSetCookie(walletResp);
+    if (freshFromWallet && freshFromWallet !== csrf) {
+      csrf = freshFromWallet;
+      cookie = cookieWithCsrf(cookie, freshFromWallet);
+      saveSession(cookie, csrf);
+    }
     const data = walletBody.data || {};
     const wallet = data.wallet || {};
     const items = (data.ledger && data.ledger.items) || [];
@@ -116,25 +225,47 @@ export default async function (ctx) {
       return;
     }
 
-    // 没签就签
-    const claim = await ctx.http.post(BASE + '/finance/checkins', {
-      headers: headersFor(cookie, csrf, true),
-      body: {},
-      timeout: 15000
-    });
+    // 没签就签：先保证 CSRF 是新鲜的（存的快照隔夜可能过期）
+    if (!csrf) {
+      const v = await refreshCsrf(ctx, cookie);
+      if (v) {
+        csrf = v;
+        cookie = cookieWithCsrf(cookie, v);
+        saveSession(cookie, csrf);
+      }
+    }
+    let claim = await postCheckin(ctx, cookie, csrf);
+    if (isCsrfInvalid(claim)) {
+      // token 过期：再刷新一次拿新鲜的，重试一次
+      const v = await refreshCsrf(ctx, cookie);
+      if (v && v !== csrf) {
+        csrf = v;
+        cookie = cookieWithCsrf(cookie, v);
+        saveSession(cookie, csrf);
+        claim = await postCheckin(ctx, cookie, csrf);
+      }
+    }
     if (claim.status === 401) {
       notify('thxnk 签到失败', '登录已过期：用 Egern 打开一次 thxnk.cc 网站（保持登录），重新抓取后再试。');
       return;
     }
     if (claim.status !== 200) {
-      const t = await claim.text().catch(() => '');
-      notify('thxnk 签到失败', '签到失败（HTTP ' + claim.status + '）' + (t ? '：' + t.slice(0, 120) : ''));
+      if (isCsrfInvalid(claim)) {
+        notify('thxnk 签到失败', 'CSRF 验证已过期：用 Egern 打开一次 thxnk.cc 网站（保持登录），重新抓取会话后再点“立即签到”。');
+      } else {
+        notify('thxnk 签到失败', '签到失败（HTTP ' + claim.status + '）' + (claim.raw ? '：' + claim.raw.slice(0, 120) : ''));
+      }
       return;
     }
-    const claimBody = await claim.json();
+    const claimBody = claim.body;
     if (!claimBody || claimBody.ok === false) {
-      const msg = (claimBody && claimBody.error && claimBody.error.message) || '返回异常';
-      notify('thxnk 签到失败', '签到失败：' + String(msg).slice(0, 120));
+      const code = claimBody && claimBody.error && claimBody.error.code;
+      if (code === 'security.csrf_invalid') {
+        notify('thxnk 签到失败', 'CSRF 验证已过期：用 Egern 打开一次 thxnk.cc 网站（保持登录），重新抓取会话后再点“立即签到”。');
+      } else {
+        const msg = (claimBody && claimBody.error && claimBody.error.message) || '返回异常';
+        notify('thxnk 签到失败', '签到失败：' + String(msg).slice(0, 120));
+      }
       return;
     }
     const cd = claimBody.data || {};
