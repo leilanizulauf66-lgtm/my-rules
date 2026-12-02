@@ -996,19 +996,20 @@ async function loadData(ctx) {
 // 设计：Apple「健身圆环」式三环（通用流量/其他流量/语音）+ 液态玻璃卡片
 // 新功能：今日已用流量、月底前日均可用、本月剩余天数、话费不足提醒
 
-const C_FEE = '#FF9F0A';
-const C_FLOW = '#0A84FF';
-const C_OTHER = '#64D2FF';
-const C_VOICE = '#30D158';
-const WARN = '#FF453A';
+// 配色（极光主题）：背景更浓郁饱满，玻璃卡片更清晰，四个指标各有鲜明的主色
+const C_FEE = '#FF9500';    // 话费：暖金
+const C_FLOW = '#007AFF';   // 流量：品牌蓝
+const C_OTHER = '#32ADE6';  // 其他流量：亮青
+const C_VOICE = '#34C759';  // 语音：鲜绿
+const WARN = '#FF3B30';     // 警告：亮红
 const TXT = { light: '#000000', dark: '#FFFFFF' };
 const SUB = { light: '#3C3C4399', dark: '#EBEBF599' };
-const GLASS = { light: '#FFFFFFA6', dark: '#FFFFFF1A' };
+const GLASS = { light: '#FFFFFFB8', dark: '#FFFFFF24' };
 
 function bg() {
   return {
     type: 'linear',
-    colors: [{ light: '#EAF3FF', dark: '#0B1A33' }, { light: '#F4F0FF', dark: '#120B24' }, { light: '#E9FBF3', dark: '#03140F' }],
+    colors: [{ light: '#CFE3FF', dark: '#0A1C40' }, { light: '#E4D8FF', dark: '#1D1346' }, { light: '#C8F0DC', dark: '#03301F' }],
     stops: [0, 0.55, 1],
     startPoint: { x: 0, y: 0 },
     endPoint: { x: 1, y: 1 },
