@@ -15,7 +15,7 @@
  * 会续期 + 吸收每个响应的 Set-Cookie。所以 token 是持续保鲜的，不用手动管。
  *
  * 环境变量：
- *   CM_PHONENUMBER          移动手机号（必填，11 位）
+ *   CM_PHONENUMBER          移动手机号（选填，一般不用填，登录时自动抓）
  *   CM_SHOW_USED_FLOW       'true' 显示已用流量，否则显示剩余流量（默认剩余）
  *   CM_TITLE                小组件标题，默认 "中国移动"
  *   CM_WIDGET_STYLE         'glass'（默认）/ 'classic'
@@ -464,6 +464,15 @@ async function handleCapture(ctx) {
   ctx.storage.set(STORE.loginUrl, url);
   const cookie = String(getHeader(headers, 'cookie') || '').trim();
   if (cookie) ctx.storage.set(STORE.cookie, cookie);
+
+  // 自动取手机号（不用手动填）：登录请求体里一定带手机号，递归找 11 位
+  // 1[3-9] 开头的号码，优先 cell/phone/mobile 这类字段；URL 里也顺带找。
+  // 取到就存进 cm_phone_backup，之后查数据直接用它（自检查询也会用到）。
+  try {
+    const _pp = JSON.parse(plain);
+    const _ph = extractPhone(_pp) || findPhoneInString(url);
+    if (/^1[3-9]\d{9}$/.test(_ph)) ctx.storage.set('cm_phone_backup', _ph);
+  } catch (e) {}
   // 记下登录请求头，登录过期时用来自动重放续期
   try {
     const keep = {};
@@ -538,7 +547,40 @@ async function handleRespCapture(ctx) {
 /* ==================== 数据层 ==================== */
 
 
-// 手机号：优先读 Env，Env 为空时用本地备份；Env 里填了就备份到本地
+// 在字符串里找 11 位手机号：按非数字切分再逐个校验，
+// 13 位时间戳不会被当前 11 位号（长度不对直接排除）。
+function findPhoneInString(str) {
+  const parts = String(str || '').split(/[^0-9]+/);
+  for (const p of parts) {
+    if (/^1[3-9]\d{9}$/.test(p)) return p;
+  }
+  return '';
+}
+
+// 递归找手机号：优先 key 里含 cell/phone/mobile/tel 的字段，其次任意一个。
+// 登录参数（解密后的 autoLogin 请求体）里一定带手机号，取到就不用手动填了。
+function extractPhone(v, seen) {
+  if (typeof v === 'string') return findPhoneInString(v);
+  if (!v || typeof v !== 'object') return '';
+  if (!seen) seen = new Set();
+  if (seen.has(v)) return '';
+  seen.add(v);
+  const keys = Object.keys(v);
+  for (const k of keys) {
+    if (/cell|phone|mobile|tel/i.test(k)) {
+      const r = extractPhone(v[k], seen);
+      if (r) return r;
+    }
+  }
+  for (const k of keys) {
+    const r = extractPhone(v[k], seen);
+    if (r) return r;
+  }
+  return '';
+}
+
+// 手机号：优先读 Env（手动填的），Env 为空时用登录时自动抓到的备份；
+// Env 里填了就备份到本地。正常用不用填 Env，登录一次就自动有了。
 function getPhone(ctx) {
   const fromEnv = (ctx.env.CM_PHONENUMBER || '').trim();
   if (/^\d{11}$/.test(fromEnv)) {
@@ -1434,7 +1476,7 @@ async function handleWidget(ctx) {
 
   if (!r.configured) {
     if (r.reason === 'phone') {
-      return buildError(title, '请在模块 Env 里填写 CM_PHONENUMBER（11 位移动手机号）');
+      return buildError(title, '还没抓到手机号：打开「中国移动」App，用短信验证码登录一次；仍不行再在模块设置里填 CM_PHONENUMBER');
     }
     return buildError(title, '还没抓到登录参数：打开「中国移动」App，用短信验证码登录一次');
   }

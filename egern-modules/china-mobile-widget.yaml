@@ -21,8 +21,8 @@ env_schema:
     options: ["true", "false"]
 
   CM_PHONENUMBER:
-    name: "手机号（必填）"
-    description: "11 位移动手机号；不填则用已保存的号码"
+    name: "手机号（选填）"
+    description: "一般不用填：登录时会自动从登录信息里抓取手机号。只有自动抓不到时才需要手动填 11 位移动手机号"
 
   CM_SHOW_USED_FLOW:
     name: "显示已用流量"
@@ -61,7 +61,7 @@ scriptings:
       update_interval: 3600
       timeout: 20
       env:
-        CM_PHONENUMBER: ""           # 必填：11 位移动手机号
+        CM_PHONENUMBER: ""           # 选填：一般不用填，登录时自动抓取
 
   # 会话保活：每 20 分钟后台查询一次，避免长时间不操作被移动注销登录
   - schedule:
