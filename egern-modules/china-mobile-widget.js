@@ -870,7 +870,7 @@ function parseMobile(feeData, planData) {
     if (!flows.length && arr.length) flows = arr.slice(0, 1); // 实在没有 flowtype 就取第一条
   }
   // 国内其他流量：flowtype != 0 的各项求和（统一按 MB 累加再格式化）
-  let otherFlow = { title: '其他流量', number: '--', unit: '', percent: 0, color: '#32ADE6' };
+  let otherFlow = { title: '其他流量', number: '--', unit: '', percent: 0, color: '#AB47BC' };
   const otherItems = flowArrAll.filter((f) => f && f.flowtype != 0);
   if (otherItems.length) {
     let totalMb = 0, sumMb = 0, usedMb = 0, hasUsed = false;
@@ -892,9 +892,9 @@ function parseMobile(feeData, planData) {
     const used = Number.isFinite(usedValMb) && usedValMb >= 0
       ? (usedValMb >= 1024 ? { number: (usedValMb / 1024).toFixed(2), unit: 'GB' } : { number: usedValMb.toFixed(2), unit: 'MB' })
       : null;
-    otherFlow = { title: '其他流量', number: u.number, unit: u.unit, percent: sumMb > 0 ? Math.max(0, Math.min(1, totalMb / sumMb)) : 0, color: '#32ADE6', used };
+    otherFlow = { title: '其他流量', number: u.number, unit: u.unit, percent: sumMb > 0 ? Math.max(0, Math.min(1, totalMb / sumMb)) : 0, color: '#AB47BC', used };
   }
-  let flow = { title: '剩余流量', number: '--', unit: '', percent: 0, color: '#007AFF' };
+  let flow = { title: '剩余流量', number: '--', unit: '', percent: 0, color: '#7E57C2' };
   if (flows.length) {
     const remain = parseFloat(flows[0].flowRemainNum || '0');
     const u = toFlowUnit(remain, String(flows[0].unit || '03'));
@@ -903,7 +903,7 @@ function parseMobile(feeData, planData) {
       number: u.number,
       unit: u.unit,
       percent: 0,
-      color: '#007AFF',
+      color: '#7E57C2',
     };
     const sum = parseFloat(flows[0].flowSumNum || '0');
     if (Number.isFinite(sum) && sum > 0) flow.percent = Math.max(0, Math.min(1, remain / sum));
@@ -926,7 +926,7 @@ function parseMobile(feeData, planData) {
     voices = arr.filter((v) => v && v.voicetype == 0);
     if (!voices.length && arr.length) voices = arr.slice(0, 1);
   }
-  let voice = { title: '剩余语音', number: '--', unit: '分钟', percent: 0, color: '#34C759' };
+  let voice = { title: '剩余语音', number: '--', unit: '分钟', percent: 0, color: '#66BB6A' };
   if (voices.length) {
     const remain = parseInt(voices[0].voiceRemainNum || '0', 10);
     voice.number = String(Number.isFinite(remain) ? remain : 0);
@@ -1002,12 +1002,12 @@ async function loadData(ctx) {
 // 设计：Apple「健身圆环」式三环（通用流量/其他流量/语音）+ 液态玻璃卡片
 // 新功能：今日已用流量、月底前日均可用、本月剩余天数、话费不足提醒
 
-// 配色（极光主题）：背景更浓郁饱满，玻璃卡片更清晰，四个指标各有鲜明的主色
-const C_FEE = '#FF9500';    // 话费：暖金
-const C_FLOW = '#007AFF';   // 流量：品牌蓝
-const C_OTHER = '#32ADE6';  // 其他流量：亮青
-const C_VOICE = '#34C759';  // 语音：鲜绿
-const WARN = '#FF3B30';     // 警告：亮红
+// 配色（樱花粉主题）：背景更浓郁饱满，玻璃卡片更清晰，四个指标各有鲜明的主色
+const C_FEE = '#EC407A';    // 话费：粉红
+const C_FLOW = '#7E57C2';   // 流量：紫罗兰
+const C_OTHER = '#AB47BC';  // 其他流量：紫
+const C_VOICE = '#66BB6A';  // 语音：柔绿
+const WARN = '#E53935';     // 警告：玫红
 const TXT = { light: '#000000', dark: '#FFFFFF' };
 const SUB = { light: '#3C3C4399', dark: '#EBEBF599' };
 const GLASS = { light: '#FFFFFFB8', dark: '#FFFFFF24' };
@@ -1015,7 +1015,7 @@ const GLASS = { light: '#FFFFFFB8', dark: '#FFFFFF24' };
 function bg() {
   return {
     type: 'linear',
-    colors: [{ light: '#CFE3FF', dark: '#0A1C40' }, { light: '#E4D8FF', dark: '#1D1346' }, { light: '#C8F0DC', dark: '#03301F' }],
+    colors: [{ light: '#FCE4EC', dark: '#2D1A2E' }, { light: '#F8BBD0', dark: '#4A1B3A' }, { light: '#E1BEE7', dark: '#3A1F3A' }],
     stops: [0, 0.55, 1],
     startPoint: { x: 0, y: 0 },
     endPoint: { x: 1, y: 1 },
