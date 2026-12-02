@@ -61,8 +61,12 @@ async function refreshAccessToken(ctx, refreshToken) {
     const t = await resp.text().catch(() => '');
     throw new Error('换 token 失败（HTTP ' + resp.status + '）' + (t ? '：' + t.slice(0, 120) : ''));
   }
-  const data = unwrap(await resp.json());
-  if (!data || !data.access_token) throw new Error('换 token 失败：返回里没有 access_token');
+  const body = await resp.json();
+  const data = unwrap(body);
+  if (!data || !data.access_token) {
+    const detail = (body && body.message) || '返回里没有 access_token';
+    throw new Error('换 token 失败：' + String(detail).slice(0, 120));
+  }
   return data;
 }
 
@@ -95,7 +99,7 @@ export default async function (ctx) {
     // 查签到状态（带 ?timezone，和浏览器一样按设备时区算“今天”）
     let resp = await api(ctx, 'GET', '/user/checkin?timezone=' + encodeURIComponent(deviceTimeZone()), accessToken);
     if (resp.status === 401 && refreshToken) {
-      // access_token 过期，自动换一个再试一次；换失败就提示重新填 token
+      // access_token 过期，自动换一个再试一次；换失败就提示重新抓 token
       try {
         const nt = await refreshAccessToken(ctx, refreshToken);
         accessToken = nt.access_token;
@@ -103,12 +107,13 @@ export default async function (ctx) {
         ctx.storage.setJSON('xingchi_tokens', { access_token: accessToken, refresh_token: refreshToken });
         resp = await api(ctx, 'GET', '/user/checkin?timezone=' + encodeURIComponent(deviceTimeZone()), accessToken);
       } catch (e) {
-        notify('星驰签到失败', 'Token 已过期且无法刷新，请重新从浏览器复制 auth_token / refresh_token 填进模块设置。');
+        notify('星驰签到失败', 'Token 已过期，换 token 失败（' + (e && e.message ? e.message : String(e)).slice(0, 100) + '）。打开一次星驰网站重新抓取，或从浏览器复制新的 token 填进设置。');
         return;
       }
     }
     if (resp.status === 401) {
-      notify('星驰签到失败', 'Token 已过期且无法刷新，请重新从浏览器复制 auth_token / refresh_token 填进模块设置。');
+      // 没 refresh_token 可换（从没抓到过）或换完还是 401：都要重新抓
+      notify('星驰签到失败', refreshToken ? 'Token 已过期，换完仍无效。打开一次星驰网站重新抓取，或从浏览器复制新的 token 填进设置。' : 'Token 已过期，且没抓到过 Refresh Token。打开一次星驰网站（保持登录）自动抓取，或从浏览器复制 refresh_token 填进设置。');
       return;
     }
     if (resp.status !== 200) {
@@ -141,9 +146,13 @@ export default async function (ctx) {
         ctx.storage.setJSON('xingchi_tokens', { access_token: accessToken, refresh_token: refreshToken });
         claim = await api(ctx, 'POST', '/user/checkin', accessToken);
       } catch (e) {
-        notify('星驰签到失败', 'Token 已过期且无法刷新，请重新从浏览器复制 auth_token / refresh_token 填进模块设置。');
+        notify('星驰签到失败', 'Token 已过期，换 token 失败（' + (e && e.message ? e.message : String(e)).slice(0, 100) + '）。打开一次星驰网站重新抓取，或从浏览器复制新的 token 填进设置。');
         return;
       }
+    }
+    if (claim.status === 401) {
+      notify('星驰签到失败', refreshToken ? 'Token 已过期，换完仍无效。打开一次星驰网站重新抓取，或从浏览器复制新的 token 填进设置。' : 'Token 已过期，且没抓到过 Refresh Token。打开一次星驰网站（保持登录）自动抓取，或从浏览器复制 refresh_token 填进设置。');
+      return;
     }
     if (claim.status === 200) {
       const data = unwrap(await claim.json());

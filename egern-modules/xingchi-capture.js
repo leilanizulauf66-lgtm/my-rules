@@ -22,10 +22,15 @@ export default async function (ctx) {
   let changed = false;
   let responseSetAccess = false;
 
-  // 响应分支：登录/刷新接口的响应体里有成对的 token（响应里的 token 总是最新的）
+  // 响应分支：登录/刷新接口的响应体里有成对的 token（响应里的 token 总是最新的）。
+  // 注意：原始响应包一层信封 {code: 0, data: {...}}，前端拦截器会解开，
+  // 脚本直接读原始 body，必须自己解一层再取 token（2026-12-02 之前这里
+  // 直接读 data.access_token，永远读不到，refresh_token 从没抓到过，
+  // 导致 access_token 一过期就“无法刷新”）。
   if (ctx.response) {
     try {
-      const data = await ctx.response.json();
+      const body = await ctx.response.json();
+      const data = (body && body.code === 0 && body.data) ? body.data : body;
       if (data && data.access_token && data.access_token !== tokens.access_token) {
         tokens.access_token = data.access_token;
         responseSetAccess = true;

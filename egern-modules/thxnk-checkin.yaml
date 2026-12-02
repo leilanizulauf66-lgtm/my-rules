@@ -28,8 +28,13 @@ mitm:
     - "thxnk.cc"
 scriptings:
   - http_request:
-      name: "thxnk 会话抓取"
+      name: "thxnk 会话抓取（请求）"
       match: "^https://thxnk\\.cc/api/v1/"
+      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/thxnk-capture.js"
+      timeout: 10
+  - http_response:
+      name: "thxnk 会话抓取（响应）"
+      match: "^https://thxnk\\.cc/"
       script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/thxnk-capture.js"
       timeout: 10
   - schedule:
