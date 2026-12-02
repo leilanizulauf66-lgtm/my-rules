@@ -24,12 +24,6 @@ env_schema:
     name: "手机号（选填）"
     description: "一般不用填：登录时会自动从登录信息里抓取手机号。只有自动抓不到时才需要手动填 11 位移动手机号"
 
-  CM_SHOW_USED_FLOW:
-    name: "显示已用流量"
-    description: "开：显示已用流量；关（默认）：显示剩余流量"
-    default_value: "false"
-    options: ["true", "false"]
-
   CM_TITLE:
     name: "小组件标题"
     description: "默认“中国移动”"

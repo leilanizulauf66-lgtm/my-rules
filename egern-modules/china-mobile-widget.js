@@ -16,7 +16,6 @@
  *
  * 环境变量：
  *   CM_PHONENUMBER          移动手机号（选填，一般不用填，登录时自动抓）
- *   CM_SHOW_USED_FLOW       'true' 显示已用流量，否则显示剩余流量（默认剩余）
  *   CM_TITLE                小组件标题，默认 "中国移动"
  *   CM_WIDGET_STYLE         'glass'（默认）/ 'classic'
  *   CM_DEBUG                'true' 在小组件上显示调试信息
@@ -871,7 +870,7 @@ function parseMobile(feeData, planData, opts) {
     if (!flows.length && arr.length) flows = arr.slice(0, 1); // 实在没有 flowtype 就取第一条
   }
   // 国内其他流量：flowtype != 0 的各项求和（统一按 MB 累加再格式化）
-  let otherFlow = { title: '其他流量', number: '--', unit: '', percent: 0, color: '#5AC8FA' };
+  let otherFlow = { title: '其他流量', number: '--', unit: '', percent: 0, color: '#32ADE6' };
   const otherItems = flowArrAll.filter((f) => f && f.flowtype != 0);
   if (otherItems.length) {
     let totalMb = 0, sumMb = 0;
@@ -888,27 +887,20 @@ function parseMobile(feeData, planData, opts) {
       : { number: totalMb.toFixed(2), unit: 'MB' };
     otherFlow = { title: '其他流量', number: u.number, unit: u.unit, percent: sumMb > 0 ? Math.max(0, Math.min(1, totalMb / sumMb)) : 0, color: '#5AC8FA' };
   }
-  let flow = { title: '剩余流量', number: '--', unit: '', percent: 0, color: '#0A84FF' };
+  let flow = { title: '剩余流量', number: '--', unit: '', percent: 0, color: '#007AFF' };
   if (flows.length) {
     const remain = parseFloat(flows[0].flowRemainNum || '0');
     const u = toFlowUnit(remain, String(flows[0].unit || '03'));
-    const showUsed = opts && opts.showUsedFlow;
     flow = {
-      title: showUsed ? '已用流量' : '剩余流量',
+      title: '剩余流量',
       number: u.number,
       unit: u.unit,
       percent: 0,
-      color: '#0A84FF',
+      color: '#007AFF',
     };
     const sum = parseFloat(flows[0].flowSumNum || '0');
     if (Number.isFinite(sum) && sum > 0) flow.percent = Math.max(0, Math.min(1, remain / sum));
     flow.total = Number.isFinite(sum) && sum > 0 ? toFlowUnit(sum, String(flows[0].unit || '03')) : null;
-    if (showUsed && flows[0].flowUsdNum) {
-      const used = parseFloat(flows[0].flowUsdNum || '0');
-      const uu = toFlowUnit(used, String(flows[0].unit || '03'));
-      flow.number = uu.number;
-      flow.unit = uu.unit;
-    }
   }
 
   // 语音：先直接取，取不到就深搜（严格判断数组防 .filter 炸）
@@ -921,7 +913,7 @@ function parseMobile(feeData, planData, opts) {
     voices = arr.filter((v) => v && v.voicetype == 0);
     if (!voices.length && arr.length) voices = arr.slice(0, 1);
   }
-  let voice = { title: '剩余语音', number: '--', unit: '分钟', percent: 0, color: '#30D158' };
+  let voice = { title: '剩余语音', number: '--', unit: '分钟', percent: 0, color: '#34C759' };
   if (voices.length) {
     const remain = parseInt(voices[0].voiceRemainNum || '0', 10);
     voice.number = String(Number.isFinite(remain) ? remain : 0);
@@ -951,9 +943,7 @@ async function loadData(ctx) {
   const fetchAll = async () => {
     const feeData = await queryKind(ctx, 'fee');
     const planData = await queryKind(ctx, 'plan');
-    const ds = parseMobile(feeData, planData, {
-      showUsedFlow: ctx.env.CM_SHOW_USED_FLOW === 'true',
-    });
+    const ds = parseMobile(feeData, planData);
     return { feeData, planData, ds };
   };
   try {
@@ -1036,8 +1026,7 @@ function insights(ctx, ds) {
   const daysLeft = dim - now.getDate() + 1;
   // 按 通用 + 其他流量 合计剩余统计
   const _g = toMB(ds.flow), _o = toMB(ds.otherFlow);
-  const flowMB = ctx.env.CM_SHOW_USED_FLOW === 'true' ? null
-    : (_g == null && _o == null ? null : (_g || 0) + (_o || 0));
+  const flowMB = (_g == null && _o == null ? null : (_g || 0) + (_o || 0));
   let todayMB = null;
   if (flowMB != null) {
     let snap = null;
