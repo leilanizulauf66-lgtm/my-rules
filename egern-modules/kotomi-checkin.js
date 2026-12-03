@@ -32,19 +32,10 @@ function unwrap(body) {
   return body;
 }
 
-// 发 HTTP 请求：优先用 fetch，没有就用 $httpClient。
+// 发 HTTP 请求：优先用 Egern 原生客户端（$httpClient / $task.fetch，走 Egern 代理/MITM 网络栈）；
+// 没有才用全局 fetch（Node 模拟测试用）。注意：Egern 里全局 fetch 是 JavaScriptCore 自带的，
+// 不走 Egern 代理，对开 MITM 的站会直接报 Load failed，所以绝不能先用它。
 async function httpRequest(method, url, headers, bodyText) {
-  if (typeof fetch === 'function') {
-    const res = await fetch(url, {
-      method: method,
-      headers: headers || {},
-      body: bodyText === undefined ? undefined : bodyText,
-    });
-    const text = await res.text();
-    let json = null;
-    try { json = JSON.parse(text); } catch (e) { /* 非 JSON */ }
-    return { status: res.status, text: text, json: json };
-  }
   if (typeof $httpClient !== 'undefined' && $httpClient) {
     return await new Promise((resolve, reject) => {
       const fn = method === 'POST' ? $httpClient.post : $httpClient.get;
@@ -55,6 +46,35 @@ async function httpRequest(method, url, headers, bodyText) {
         resolve({ status: (resp && resp.status) || 0, text: data || '', json: json });
       });
     });
+  }
+  if (typeof $task !== 'undefined' && $task && typeof $task.fetch === 'function') {
+    const res = await $task.fetch(url, {
+      method: method,
+      headers: headers || {},
+      body: bodyText === undefined ? undefined : bodyText,
+    });
+    const text = await res.text();
+    let json = null;
+    try { json = JSON.parse(text); } catch (e) { /* 非 JSON */ }
+    return { status: res.status, text: text, json: json };
+  }
+  if (typeof fetch === 'function') {
+    const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch (e) { /* ignore */ } }, 15000) : null;
+    try {
+      const res = await fetch(url, {
+        method: method,
+        headers: headers || {},
+        body: bodyText === undefined ? undefined : bodyText,
+        signal: ctrl ? ctrl.signal : undefined,
+      });
+      const text = await res.text();
+      let json = null;
+      try { json = JSON.parse(text); } catch (e) { /* 非 JSON */ }
+      return { status: res.status, text: text, json: json };
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
   }
   throw new Error('no http client');
 }
