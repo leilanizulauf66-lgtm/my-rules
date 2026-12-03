@@ -1,0 +1,46 @@
+name: "Kotomi 每日签到"
+description: "每天自动帮你在 embymb.ichinosekotomi.com（电视台 - Emby 管理系统）签到领兔兔，签到结果用通知告诉你。会话自动抓取：装好模块后用 Egern 打开一次面板网站（保持登录），脚本会自动从请求里抓取登录会话 Cookie（twilight_session）存下来；懒得等也可以在模块设置里手动填 Cookie。注意：自动抓取需要对 embymb.ichinosekotomi.com 开 MITM，手机上必须已安装并信任 Egern 证书，否则网站会打不开。抓取只针对这一个站。会话只有 7 天有效期（固定过期，调接口不延长），过期后要重新打开一次面板重新抓取。漏签一天连签就清零。"
+author: "Muse"
+homepage: "https://embymb.ichinosekotomi.com"
+icon: "gift.fill"
+env_schema:
+  COOKIE:
+    name: Cookie
+    description: "手动填写用：浏览器里面板的 Cookie 请求头整行。不填也可以，装好模块后打开一次面板网站会自动抓取。"
+  CAPTURE_ENABLED:
+    name: 自动抓取会话
+    description: "打开后，打开面板网站时自动抓取登录会话 Cookie；关闭后不再抓取任何信息（已抓到的会话仍保留，签到照常用）。"
+    default_value: "true"
+    options:
+      - "true"
+      - "false"
+  NOTIFY:
+    name: 推送通知
+    description: "签到成功或失败时发 iOS 通知。"
+    options:
+      - "true"
+      - "false"
+mitm:
+  hostnames:
+    - "embymb.ichinosekotomi.com"
+scriptings:
+  - http_request:
+      name: "Kotomi 会话抓取（请求）"
+      match: "^https://embymb\\.ichinosekotomi\\.com/api/v1/"
+      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/kotomi-capture.js"
+      timeout: 10
+  - http_response:
+      name: "Kotomi 会话抓取（响应）"
+      match: "^https://embymb\\.ichinosekotomi\\.com/"
+      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/kotomi-capture.js"
+      timeout: 10
+  - schedule:
+      # 与机器人签到同一个随机时间（08:00-12:00）：每 5 分钟轮询一次共享时间，到点才签；手动“立即签到”不受影响。
+      name: "Kotomi 每日签到"
+      cron: "*/5 8-12 * * *"
+      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/kotomi-checkin.js"
+      timeout: 30
+  - generic:
+      name: "Kotomi 立即签到"
+      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/kotomi-checkin.js"
+      timeout: 30
