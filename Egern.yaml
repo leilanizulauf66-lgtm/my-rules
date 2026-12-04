@@ -1,3 +1,4 @@
+# Emby 直连
 DOMAIN,tbagemby.tbag.dpdns.org
 DOMAIN,qiaoying.riroro.com
 DOMAIN,yy.eoos.lol
@@ -13,35 +14,47 @@ DOMAIN,test.inemby.us.ci
 DOMAIN,emby.tbag.qzz.io
 DOMAIN,fan.tbag.qzz.io
 DOMAIN,emby.kingemby.com
+
+# 直播类
 DOMAIN-SUFFIX,k8v4dh4.app
 DOMAIN-SUFFIX,zzzb.tv
 DOMAIN-SUFFIX,zzzb93vip.app
 DOMAIN-SUFFIX,zzzb138vip.app
 DOMAIN-SUFFIX,9939.com
 DOMAIN-SUFFIX,9939zb4.app
+
+# 音乐与歌词
 DOMAIN,music.163.com
 DOMAIN,c.y.qq.com
 DOMAIN,m.kugou.com
 DOMAIN,m.kuwo.cn
+DOMAIN,api.injahow.cn
+DOMAIN-SUFFIX,lrclib.net
+
+# 图床与分享
 DOMAIN,paste.c-net.org
 DOMAIN-SUFFIX,uguu.se
 DOMAIN,litterbox.catbox.moe
 DOMAIN,litter.catbox.moe
-DOMAIN,api.injahow.cn
-DOMAIN-SUFFIX,lrclib.net
-DOMAIN-SUFFIX,fqnovel.com
-DOMAIN-SUFFIX,fqnovelpic.com
-DOMAIN-SUFFIX,snssdk.com
+
+# 91短剧及相关
 DOMAIN,cn8.91short.com
 DOMAIN,img.dd.frcfwb.cn
 DOMAIN,cdn2.dd.frcfwb.cn
 DOMAIN,ha2.dd.frcfwb.cn
 DOMAIN,ehapp2.dd.frcfwb.cn
 DOMAIN,cc.xn--zoomm.com
+
+# 智慧树
 DOMAIN,image.zhihuishu.com
+
+# 微软商店
 DOMAIN-SUFFIX,microsoftstore.com.cn
 
 # 红果、抖音及弹幕
+DOMAIN-SUFFIX,fqnovel.com
+DOMAIN-SUFFIX,fqnovelpic.com
+DOMAIN-SUFFIX,snssdk.com
 DOMAIN-SUFFIX,amemv.com
 DOMAIN-SUFFIX,douyin.com
 DOMAIN-SUFFIX,iesdouyin.com
@@ -50,30 +63,37 @@ DOMAIN-SUFFIX,douyinpic.com
 DOMAIN-SUFFIX,byteimg.com
 DOMAIN-SUFFIX,bytegecko.com
 DOMAIN-SUFFIX,bytednsdoc.com
+
 # 七猫
 DOMAIN-SUFFIX,qmplaylet.com
 DOMAIN-SUFFIX,wtzw.com
+
 # 星芽
 DOMAIN-SUFFIX,whjzjx.cn
 DOMAIN-SUFFIX,shytkjgs.com
 DOMAIN-SUFFIX,xingya.com.cn
 DOMAIN-SUFFIX,rongjuwh.cn
+
 # 喜番
 DOMAIN-SUFFIX,kuaishou.com
 DOMAIN-SUFFIX,adukwai.com
+
 # 河马
 DOMAIN-SUFFIX,zqqds.cn
 DOMAIN-SUFFIX,kuaikaw.cn
 DOMAIN-SUFFIX,cbread.cn
+
 # 火龙及弹幕
 DOMAIN-SUFFIX,kairos.qq.com
 DOMAIN-SUFFIX,video.qq.com
 DOMAIN-SUFFIX,manju.v.qq.com
 DOMAIN-SUFFIX,tc.qq.com
 DOMAIN-SUFFIX,qpic.cn
+
 # 好看、柚漫剧
 DOMAIN,sv.baidu.com
 DOMAIN,yo.baidu.com
 DOMAIN-SUFFIX,bdstatic.com
+
 # 围观
 DOMAIN-SUFFIX,9ddm.com
