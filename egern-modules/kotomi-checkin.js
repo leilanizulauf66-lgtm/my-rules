@@ -183,9 +183,17 @@ export default async function (ctx) {
 
   stored.done_date = today;
   try { ctx.storage.setJSON('kotomi_session', stored); } catch (e) { /* ignore */ }
-  const reward = signData && (signData.reward || signData.points || signData.amount);
-  const balance = meData.balance || meData.rabbits || meData.total;
-  notify('Kotomi 签到', '签到成功' + (reward ? '，+' + reward + ' 兔兔' : '') + (balance ? '，当前 ' + balance + ' 兔兔' : '') + '。');
+  const curName = (signData && signData.currency_name) || meData.currency_name || '积分';
+  const gotRaw = signData ? (typeof signData.total_today !== 'undefined' ? signData.total_today : (signData.reward || signData.points || signData.amount)) : undefined;
+  const got = (typeof gotRaw !== 'undefined' && gotRaw !== null && !isNaN(Number(gotRaw))) ? Number(gotRaw) : undefined;
+  const bonus = signData ? signData.bonus_points : undefined;
+  const streak = (signData && typeof signData.current_streak !== 'undefined') ? signData.current_streak : meData.current_streak;
+  const cpRaw = meData.current_points;
+  const cp = (typeof cpRaw !== 'undefined' && cpRaw !== null && !isNaN(Number(cpRaw))) ? Number(cpRaw) : undefined;
+  let balText = '';
+  if (typeof cp !== 'undefined' && typeof got !== 'undefined') balText = '，当前 ' + (cp + got) + ' ' + curName;
+  else if (typeof cp !== 'undefined') balText = '，当前 ' + cp + ' ' + curName;
+  notify('Kotomi 签到', '签到成功' + (typeof got !== 'undefined' ? '，+' + got + ' ' + curName : '') + (bonus ? '（含连签加成 +' + bonus + '）' : '') + (typeof streak !== 'undefined' && streak !== null ? '，连签 ' + streak + ' 天' : '') + balText + '。');
 }
 
 // 失败一天只通知一次（按日期记）。
