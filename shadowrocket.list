@@ -2,13 +2,6 @@
 DOMAIN,qiaoying.riroro.com
 DOMAIN,goemby.entertang.work
 DOMAIN,emby.taotu.ink
-DOMAIN,13.yusen.cyou
-DOMAIN,aaa.yusen6.ccwu.cc
-DOMAIN,emby.yusen.us.ci
-DOMAIN,embya.yusen.cyou
-DOMAIN,emby.yusen.cc.cd
-DOMAIN,emby.kingemby.com
-DOMAIN,gcf.betop.uk
 DOMAIN,emby.dijia.de
 
 # 直播类
@@ -25,7 +18,6 @@ DOMAIN,c.y.qq.com
 DOMAIN,m.kugou.com
 DOMAIN,m.kuwo.cn
 DOMAIN,api.injahow.cn
-DOMAIN-SUFFIX,lrclib.net
 
 # 图床与分享
 DOMAIN,paste.c-net.org
@@ -38,7 +30,6 @@ DOMAIN,img.dd.frcfwb.cn
 DOMAIN,cdn2.dd.frcfwb.cn
 DOMAIN,ha2.dd.frcfwb.cn
 DOMAIN,ehapp2.dd.frcfwb.cn
-DOMAIN,cc.xn--zoomm.com
 
 # 智慧树
 DOMAIN,image.zhihuishu.com
