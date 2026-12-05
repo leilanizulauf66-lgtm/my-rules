@@ -1,7 +1,5 @@
 # Emby 直连
-DOMAIN,tbagemby.tbag.dpdns.org
 DOMAIN,qiaoying.riroro.com
-DOMAIN,yy.eoos.lol
 DOMAIN,zxngw-direct.gxwplay.top
 DOMAIN,goemby.entertang.work
 DOMAIN,emby.taotu.ink
@@ -10,9 +8,6 @@ DOMAIN,aaa.yusen6.ccwu.cc
 DOMAIN,emby.yusen.us.ci
 DOMAIN,embya.yusen.cyou
 DOMAIN,emby.yusen.cc.cd
-DOMAIN,test.inemby.us.ci
-DOMAIN,emby.tbag.qzz.io
-DOMAIN,fan.tbag.qzz.io
 DOMAIN,emby.kingemby.com
 DOMAIN,gcf.betop.uk
 DOMAIN,emby.dijia.de
@@ -35,7 +30,6 @@ DOMAIN-SUFFIX,lrclib.net
 
 # 图床与分享
 DOMAIN,paste.c-net.org
-DOMAIN-SUFFIX,uguu.se
 DOMAIN,litterbox.catbox.moe
 DOMAIN,litter.catbox.moe
 
@@ -86,10 +80,8 @@ DOMAIN-SUFFIX,kuaikaw.cn
 DOMAIN-SUFFIX,cbread.cn
 
 # 火龙及弹幕
-DOMAIN-SUFFIX,kairos.qq.com
 DOMAIN-SUFFIX,video.qq.com
 DOMAIN-SUFFIX,manju.v.qq.com
-DOMAIN-SUFFIX,tc.qq.com
 DOMAIN-SUFFIX,qpic.cn
 
 # 好看、柚漫剧
