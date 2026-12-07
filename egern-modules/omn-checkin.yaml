@@ -1,0 +1,41 @@
+name: "OmniAI 每日签到"
+description: "每天自动帮你在 OmniAI（sub.omniai.cc）签到领调用额度，签到结果用通知告诉你。令牌自动抓取：装好模块后用 Egern 打开一次 OmniAI 站点（保持登录），脚本会自动从请求里抓取登录令牌存下来；懒得等也可以在模块设置里手动填 Token。注意：自动抓取需要对 sub.omniai.cc 开 MITM，手机上必须已安装并信任 Egern 证书，否则网站会打不开。抓取只针对这一个站。令牌过期后，重新打开一次站点即可重新抓取。"
+author: "Muse"
+homepage: "https://sub.omniai.cc"
+icon: "gift.fill"
+env_schema:
+  TOKEN:
+    name: Token
+    description: "手动填写用：登录令牌（JWT）。不填也可以，装好模块后打开一次 OmniAI 站点会自动抓取。"
+  CAPTURE_ENABLED:
+    name: 自动抓取令牌
+    description: "打开后，打开 OmniAI 站点时自动抓取登录令牌；关闭后不再抓取任何信息（已抓到的令牌仍保留，签到照常用）。"
+    default_value: "true"
+    options:
+      - "true"
+      - "false"
+  NOTIFY:
+    name: 推送通知
+    description: "签到成功或失败时发 iOS 通知。"
+    options:
+      - "true"
+      - "false"
+mitm:
+  hostnames:
+    - "sub.omniai.cc"
+scriptings:
+  - http_request:
+      name: "OmniAI 令牌抓取（请求）"
+      match: "^https://sub\\.omniai\\.cc/api/"
+      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/omn-capture.js"
+      timeout: 10
+  - schedule:
+      # 与机器人签到同一个随机时间（08:00-12:00）：每 5 分钟轮询一次共享时间，到点才签；手动“立即签到”不受影响。
+      name: "OmniAI 每日签到"
+      cron: "*/5 8-12 * * *"
+      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/omn-checkin.js"
+      timeout: 30
+  - generic:
+      name: "OmniAI 立即签到"
+      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/omn-checkin.js"
+      timeout: 30
