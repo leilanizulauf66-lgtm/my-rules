@@ -5,9 +5,12 @@
 //   POST /api/v1/finance/checkins  body {}  -> {ok, data:{checkin:{checkin_date, currency, reward_minor, created_at}, wallet:{...}, entry:{...}, idempotent}}
 //        已签到过时返回 idempotent=true，不会重复发奖励
 // 鉴权是 Cookie 会话 + CSRF：登录后浏览器会带 Cookie；非 GET 请求还要带 X-CSRF-Token（值就是 next_csrf 这个 Cookie 的值）。
-// 登录本身只要账号+密码（前端代码里没有 Turnstile），但脚本不存密码，
-// 而是用抓取脚本从浏览器的请求里抓 Cookie + X-CSRF-Token 存下来直接用；
+// 默认用抓取脚本从浏览器的请求里抓 Cookie + X-CSRF-Token 存下来直接用；
 // Cookie 过期时重新打开一次网站就会自动重新抓取。
+// 2026-12-07 起支持账号密码自动登录：模块设置里填了 USERNAME/PASSWORD 后，
+// 没会话或会话过期（401）时脚本直接 POST /api/v1/auth/login
+// {account_name, password, device_id} 登录拿新会话（Set-Cookie: next_session + next_csrf，
+// 字段名来自站点前端代码，已实测登录成功）；没填时维持原来的抓取方式。
 //
 // CSRF token 会过期：服务端会轮换 next_csrf，浏览器每次请求都从
 // document.cookie 里现取新鲜值（过期时报错就是“页面验证已失效，请刷新后重试”）。
@@ -102,6 +105,74 @@ function csrfFromSetCookie(resp) {
     }
   } catch (e) { /* ignore */ }
   return '';
+}
+
+// 从响应的全部 Set-Cookie 里拼一个 Cookie 头（每条只取 name=value 部分）。
+function jarFromSetCookie(resp) {
+  try {
+    const h = resp && resp.headers;
+    if (!h) return '';
+    let vals = [];
+    try {
+      if (typeof h.getAll === 'function') vals = h.getAll('set-cookie') || [];
+    } catch (e) { /* ignore */ }
+    if (!vals || vals.length === 0) {
+      try {
+        const v = h['set-cookie'];
+        if (Array.isArray(v)) vals = v;
+        else if (typeof v === 'string' && v) vals = [v];
+      } catch (e) { /* ignore */ }
+    }
+    if ((!vals || vals.length === 0) && typeof h.get === 'function') {
+      try {
+        const v = h.get('set-cookie');
+        if (v) vals = [v];
+      } catch (e) { /* ignore */ }
+    }
+    const pairs = [];
+    for (const sc of vals) {
+      const first = String(sc).split(';')[0].trim();
+      if (first && first.indexOf('=') > 0) pairs.push(first);
+    }
+    return pairs.join('; ');
+  } catch (e) { return ''; }
+}
+
+// 账号密码登录：POST /api/v1/auth/login {account_name, password, device_id}。
+// device_id 首次随机生成后存进 thxnk_session 复用（站点按设备识别，频繁换新设备不好）。
+// 成功返回 {cookie, csrf}；失败抛 Error（带站点错误信息）。
+async function loginThxnk(ctx, stored) {
+  const user = String(ctx.env.USERNAME || '').trim();
+  const pass = String(ctx.env.PASSWORD || '');
+  if (!user || !pass) throw new Error('未填账号密码');
+  let deviceId = (stored && stored.device_id) || '';
+  if (!deviceId) {
+    deviceId = 'egern-' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+  }
+  const r = await ctx.http.post(BASE + '/auth/login', {
+    headers: headersFor('', '', true),
+    body: { account_name: user, password: pass, device_id: deviceId },
+    timeout: 15000
+  });
+  let body = null;
+  try { body = await r.json(); } catch (e) { body = null; }
+  if (r.status !== 200 || !body || body.ok === false) {
+    const msg = (body && body.error && body.error.message) || '';
+    throw new Error('HTTP ' + r.status + (msg ? '：' + String(msg).slice(0, 120) : ''));
+  }
+  const jar = jarFromSetCookie(r);
+  if (!jar) throw new Error('登录成功但响应里没有会话 Cookie');
+  let csrf = csrfFromSetCookie(r);
+  if (!csrf) {
+    const mm = jar.match(/(?:^|;\s*)next_csrf=([^;]+)/i);
+    if (mm) csrf = mm[1].trim();
+  }
+  try {
+    const cur = ctx.storage.getJSON('thxnk_session') || {};
+    cur.device_id = deviceId;
+    ctx.storage.setJSON('thxnk_session', cur);
+  } catch (e) { /* ignore */ }
+  return { cookie: jar, csrf: csrf };
 }
 
 // 把 Cookie 头里的 next_csrf 换成新鲜值。服务端做 double-submit 校验时，
@@ -232,7 +303,12 @@ export default async function (ctx) {
     if (notifyOn) ctx.notify({ title: title, body: body });
   };
   const saveSession = (cookie, csrf) => {
-    try { ctx.storage.setJSON('thxnk_session', { cookie: cookie, csrf: csrf }); } catch (e) { /* ignore */ }
+    try {
+      const cur = ctx.storage.getJSON('thxnk_session') || {};
+      cur.cookie = cookie;
+      cur.csrf = csrf;
+      ctx.storage.setJSON('thxnk_session', cur);
+    } catch (e) { /* ignore */ }
   };
 
   const SCHED_KEY = 'thxnk_sched';
@@ -264,9 +340,29 @@ export default async function (ctx) {
       csrf = envCsrf;
       saveSession(cookie, csrf);
     }
+    const credUser = String(ctx.env.USERNAME || '').trim();
+    const credPass = String(ctx.env.PASSWORD || '');
+    const hasCreds = !!(credUser && credPass);
+    let loginTried = false;
+    const doLogin = async () => {
+      loginTried = true;
+      const s = await loginThxnk(ctx, stored);
+      cookie = s.cookie;
+      if (s.csrf) csrf = s.csrf;
+      saveSession(cookie, csrf);
+    };
     if (!cookie) {
-      notifyFail('thxnk 签到失败', '还没抓到登录信息：装好模块后用 Egern 打开一次 thxnk.cc 网站（保持登录），再试一次。');
-      return;
+      if (hasCreds) {
+        try {
+          await doLogin();
+        } catch (e) {
+          notifyFail('thxnk 签到失败', '账号密码登录失败：' + (e && e.message ? e.message : String(e)).slice(0, 150) + '。请检查模块设置里的账号密码。');
+          return;
+        }
+      } else {
+        notifyFail('thxnk 签到失败', '还没抓到登录信息：装好模块后用 Egern 打开一次 thxnk.cc 网站（保持登录），再试一次。也可以在模块设置里填账号密码自动登录。');
+        return;
+      }
     }
 
     // 签到前先刷新一次 CSRF：从 /auth/session、首页响应的 Set-Cookie 里拿
@@ -286,8 +382,27 @@ export default async function (ctx) {
       headers: headersFor(cookie, csrf, false),
       timeout: 15000
     });
+    if (walletResp.status === 401 && hasCreds && !loginTried) {
+      // 会话过期：有账号密码就自动重新登录一次，再查一次钱包。
+      try {
+        await doLogin();
+        const v1 = await refreshCsrf(ctx, cookie);
+        if (v1 && v1 !== csrf) {
+          csrf = v1;
+          cookie = cookieWithCsrf(cookie, v1);
+          saveSession(cookie, csrf);
+        }
+        walletResp = await ctx.http.get(BASE + '/finance/wallet/me?limit=60&reference_type=finance.checkin', {
+          headers: headersFor(cookie, csrf, false),
+          timeout: 15000
+        });
+      } catch (e) {
+        notifyFail('thxnk 签到失败', '账号密码登录失败：' + (e && e.message ? e.message : String(e)).slice(0, 150) + '。请检查模块设置里的账号密码。');
+        return;
+      }
+    }
     if (walletResp.status === 401) {
-      notifyFail('thxnk 签到失败', '登录已过期：用 Egern 打开一次 thxnk.cc 网站（保持登录），重新抓取后再试。');
+      notifyFail('thxnk 签到失败', hasCreds ? '登录已过期且自动登录未成功：请检查模块设置里的账号密码，或用 Egern 打开一次 thxnk.cc 网站重新抓取。' : '登录已过期：用 Egern 打开一次 thxnk.cc 网站（保持登录），重新抓取后再试。');
       return;
     }
     if (walletResp.status !== 200) {

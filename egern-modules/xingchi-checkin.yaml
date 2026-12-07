@@ -4,6 +4,12 @@ author: "Muse"
 homepage: "https://xingchiapi.com"
 icon: "gift.fill"
 env_schema:
+  USERNAME:
+    name: 邮箱
+    description: "星驰登录邮箱。注意：站点登录有人机验证（Turnstile），脚本直接登录会被拦下，这组账号密码目前只是预留；日常签到仍靠 token 抓取加自动续期。"
+  PASSWORD:
+    name: 密码
+    description: "星驰登录密码（预留，原因见“邮箱”一项的说明）。"
   ACCESS_TOKEN:
     name: Access Token
     description: "手动填写用：浏览器 localStorage 里的 auth_token。不填也可以，装好模块后打开一次星驰网站会自动抓取。"

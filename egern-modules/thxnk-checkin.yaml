@@ -4,6 +4,12 @@ author: "Muse"
 homepage: "https://thxnk.cc"
 icon: "gift.fill"
 env_schema:
+  USERNAME:
+    name: 账号
+    description: "thxnk.cc 登录账号名。填了账号和密码后，没会话或会话过期时脚本自动登录拿新会话，不用再手动打开网站抓取。"
+  PASSWORD:
+    name: 密码
+    description: "thxnk.cc 登录密码。只保存在手机 Egern 的模块设置里。"
   COOKIE:
     name: Cookie
     description: "手动填写用：浏览器里 thxnk.cc 的 Cookie 请求头整行。不填也可以，装好模块后打开一次网站会自动抓取。"

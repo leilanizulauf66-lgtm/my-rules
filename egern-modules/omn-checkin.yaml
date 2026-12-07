@@ -4,6 +4,12 @@ author: "Muse"
 homepage: "https://sub.omniai.cc"
 icon: "gift.fill"
 env_schema:
+  USERNAME:
+    name: 邮箱
+    description: "OmniAI 登录邮箱。填了邮箱和密码后，没令牌或令牌过期时脚本自动登录（或用 refresh_token 换新），不用再手动打开站点抓取令牌。"
+  PASSWORD:
+    name: 密码
+    description: "OmniAI 登录密码。只保存在手机 Egern 的模块设置里。"
   TOKEN:
     name: Token
     description: "手动填写用：登录令牌（JWT）。不填也可以，装好模块后打开一次 OmniAI 站点会自动抓取。"

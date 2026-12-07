@@ -4,6 +4,10 @@
 // 先 GET /api/checkin/status 查今天签过没有，签过了直接退出不重复签 →
 // 没签就 POST /api/checkin 领取，再回查一次状态确认到账，成功记 done_date 防重复，失败一天只通知一次。
 // 只做纯签到，不碰站内其它功能。签到奖励是站内调用额度（美元计）。
+// 2026-12-07 起支持账号密码自动登录：模块设置里填了 USERNAME（邮箱）/PASSWORD 后，
+// 没令牌或令牌过期时先用 refresh_token 换新（POST /api/v1/auth/refresh），
+// 还不行就 POST /api/v1/auth/login {email, password} 重新登录拿一对新令牌
+//（该站登录无 Turnstile，2026-12-07 已实测接口形状）；没填账号密码时维持抓取令牌方式。
 
 const PANEL = 'https://sub.omniai.cc';
 const TIME_URL = 'https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/checkin-time.json';
@@ -83,6 +87,29 @@ async function httpRequest(method, url, headers, bodyText) {
   throw new Error('no http client');
 }
 
+// 账号密码登录：POST /api/v1/auth/login {email, password} -> data 里有 access_token / refresh_token。
+// 成功返回解信封后的 data；失败抛 Error（带站点错误信息）。
+async function loginOmn(user, pass) {
+  const r = await httpRequest('POST', PANEL + '/api/v1/auth/login',
+    { 'User-Agent': UA, 'Accept': 'application/json', 'Content-Type': 'application/json', 'Referer': PANEL + '/' },
+    JSON.stringify({ email: user, password: pass }));
+  const d = unwrap(r.json);
+  if (r.status === 200 && d && d.access_token) return d;
+  const msg = (r.json && (r.json.message || r.json.reason)) || (d && (d.message || d.reason)) || '';
+  throw new Error('HTTP ' + r.status + (msg ? '：' + String(msg).slice(0, 120) : (r.text ? '：' + String(r.text).slice(0, 120) : '')));
+}
+
+// 用 refresh_token 换一对新令牌：POST /api/v1/auth/refresh {refresh_token}。
+async function refreshOmn(rt) {
+  const r = await httpRequest('POST', PANEL + '/api/v1/auth/refresh',
+    { 'User-Agent': UA, 'Accept': 'application/json', 'Content-Type': 'application/json', 'Referer': PANEL + '/' },
+    JSON.stringify({ refresh_token: rt }));
+  const d = unwrap(r.json);
+  if (r.status === 200 && d && d.access_token) return d;
+  const msg = (r.json && (r.json.message || r.json.reason)) || '';
+  throw new Error('HTTP ' + r.status + (msg ? '：' + String(msg).slice(0, 120) : ''));
+}
+
 export default async function (ctx) {
   const notifyOn = String(ctx.env.NOTIFY || 'true').toLowerCase() !== 'false';
   const notify = (title, body) => {
@@ -97,15 +124,49 @@ export default async function (ctx) {
     stored = {};
   }
 
+  const today = shanghaiToday();
+  const credUser = String(ctx.env.USERNAME || '').trim();
+  const credPass = String(ctx.env.PASSWORD || '');
+  const hasCreds = !!(credUser && credPass);
+  let loginTried = false;
+
   // 令牌：优先用抓到的，抓不到就用模块设置里手动填的。
   let token = String(stored.token || '').trim();
+  let refreshToken = String(stored.refresh_token || '').trim();
   if (!token && ctx.env.TOKEN) token = String(ctx.env.TOKEN).trim().replace(/^Bearer\s+/i, '');
+  const saveTokens = (d) => {
+    token = String(d.access_token || '').trim();
+    if (d.refresh_token) refreshToken = String(d.refresh_token).trim();
+    stored.token = token;
+    if (refreshToken) stored.refresh_token = refreshToken;
+    try { ctx.storage.setJSON('omn_session', stored); } catch (e) { /* ignore */ }
+  };
+  // 先用 refresh_token 换新，不行再账号密码登录。成功返回 true。
+  const renewToken = async () => {
+    if (refreshToken) {
+      try {
+        saveTokens(await refreshOmn(refreshToken));
+        return true;
+      } catch (e) { /* 换新失败，落到登录 */ }
+    }
+    if (hasCreds) {
+      loginTried = true;
+      saveTokens(await loginOmn(credUser, credPass));
+      return true;
+    }
+    return false;
+  };
   if (!token) {
-    notify('OmniAI 签到', '还没抓到登录令牌：请用 Egern 打开一次 OmniAI 站点（sub.omniai.cc，保持登录），会自动抓取令牌，之后每天自动签到。');
-    return;
+    let okRenew = false;
+    try { okRenew = await renewToken(); } catch (e) {
+      failOnce(ctx, stored, today, notify, 'OmniAI 账号密码登录失败：' + e.message + '。请检查模块设置里的账号密码。');
+      return;
+    }
+    if (!okRenew) {
+      notify('OmniAI 签到', '还没抓到登录令牌：请用 Egern 打开一次 OmniAI 站点（sub.omniai.cc，保持登录），会自动抓取令牌，之后每天自动签到。也可以在模块设置里填邮箱和密码自动登录。');
+      return;
+    }
   }
-
-  const today = shanghaiToday();
 
   // 今天已经签过（done_date 防重复），直接退出。
   if (stored.done_date === today) return;
@@ -146,7 +207,24 @@ export default async function (ctx) {
     return;
   }
   if (st.status === 401 || st.status === 403) {
-    failOnce(ctx, stored, today, notify, 'OmniAI 令牌已过期：请用 Egern 打开一次 OmniAI 站点重新抓取令牌，之后每天自动签到。');
+    // 令牌过期：先换新/重新登录一次，再查一次状态。
+    let okRenew = false;
+    try { okRenew = await renewToken(); } catch (e) {
+      failOnce(ctx, stored, today, notify, 'OmniAI 账号密码登录失败：' + e.message + '。请检查模块设置里的账号密码。');
+      return;
+    }
+    if (okRenew) {
+      headers.Authorization = 'Bearer ' + token;
+      try {
+        st = await httpRequest('GET', PANEL + '/api/checkin/status', headers);
+      } catch (e) {
+        failOnce(ctx, stored, today, notify, '查签到状态失败：' + e.message);
+        return;
+      }
+    }
+  }
+  if (st.status === 401 || st.status === 403) {
+    failOnce(ctx, stored, today, notify, hasCreds ? 'OmniAI 令牌已过期且自动登录未成功：请检查模块设置里的账号密码，或用 Egern 打开一次 OmniAI 站点重新抓取令牌。' : 'OmniAI 令牌已过期：请用 Egern 打开一次 OmniAI 站点重新抓取令牌，之后每天自动签到。也可以在模块设置里填邮箱和密码自动登录。');
     return;
   }
   const stData = unwrap(st.json);
@@ -177,7 +255,23 @@ export default async function (ctx) {
     return;
   }
   if (claim.status === 401 || claim.status === 403) {
-    failOnce(ctx, stored, today, notify, 'OmniAI 令牌已过期：请用 Egern 打开一次 OmniAI 站点重新抓取令牌，之后每天自动签到。');
+    let okRenew = false;
+    try { okRenew = await renewToken(); } catch (e) {
+      failOnce(ctx, stored, today, notify, 'OmniAI 账号密码登录失败：' + e.message + '。请检查模块设置里的账号密码。');
+      return;
+    }
+    if (okRenew) {
+      headers.Authorization = 'Bearer ' + token;
+      try {
+        claim = await httpRequest('POST', PANEL + '/api/checkin', headers, '');
+      } catch (e) {
+        failOnce(ctx, stored, today, notify, '签到请求失败：' + e.message);
+        return;
+      }
+    }
+  }
+  if (claim.status === 401 || claim.status === 403) {
+    failOnce(ctx, stored, today, notify, hasCreds ? 'OmniAI 令牌已过期且自动登录未成功：请检查模块设置里的账号密码，或用 Egern 打开一次 OmniAI 站点重新抓取令牌。' : 'OmniAI 令牌已过期：请用 Egern 打开一次 OmniAI 站点重新抓取令牌，之后每天自动签到。也可以在模块设置里填邮箱和密码自动登录。');
     return;
   }
   const claimData = unwrap(claim.json);

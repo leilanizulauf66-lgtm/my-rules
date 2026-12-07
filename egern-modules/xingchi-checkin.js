@@ -4,9 +4,11 @@
 //   POST /api/v1/auth/refresh  {refresh_token} -> {access_token, refresh_token, expires_in}
 //   GET  /api/v1/user/checkin  -> {claimed_today, enabled, amount, total_count, total_amount}
 //   POST /api/v1/user/checkin  -> {status, amount}；已签到时错误 reason = CHECKIN_ALREADY_CLAIMED
-// 注意：登录接口需要 Turnstile 人机验证，脚本无法自动登录，
-// 所以用已登录浏览器里 localStorage 的 access_token / refresh_token 填进模块 Env，
-// access_token 过期时脚本会用 refresh_token 自动换新的。
+// 注意：登录接口需要 Turnstile 人机验证（2026-12-07 实测：不带 turnstile_token
+// 直接登录返回 TURNSTILE_VERIFICATION_FAILED），脚本过不了这道验证。
+// 2026-12-07 起模块设置里可填 USERNAME/PASSWORD：完全没 token 时脚本会试一次
+// 账号密码登录，站点若哪天取消验证就能直接登进去；目前会被 Turnstile 拦下，
+// 通知里会说明。日常还是靠抓取/填写的 access_token + refresh_token 自动续期签到。
 //
 // 响应信封：所有接口成功时原始 body 都是 {code: 0, data: {...}, message}，
 // 前端 axios 拦截器会在 code===0 时把 data 解出来再交给页面；
@@ -73,6 +75,23 @@ async function refreshAccessToken(ctx, refreshToken) {
     throw new Error('换 token 失败：' + String(detail).slice(0, 120));
   }
   return data;
+}
+
+// 账号密码登录：POST /auth/login {email, password}。
+// 成功返回 token 对；失败抛 Error。站点登录带 Turnstile 人机验证，
+// 脚本请求会被拦（reason=TURNSTILE_VERIFICATION_FAILED），调用方据此给专门提示。
+async function loginWithPassword(ctx, email, password) {
+  const resp = await api(ctx, 'POST', '/auth/login', null, { email: email, password: password });
+  let body = null;
+  try { body = await resp.json(); } catch (e) { body = null; }
+  const data = unwrap(body);
+  if (resp.status === 200 && data && data.access_token) return data;
+  const reason = (body && body.reason) || '';
+  const msg = (body && body.message) || '';
+  if (/turnstile/i.test(reason) || /turnstile/i.test(msg)) {
+    throw new Error('TURNSTILE：站点登录需要人机验证（Turnstile），脚本无法自动登录');
+  }
+  throw new Error('登录失败（HTTP ' + resp.status + '）' + (msg ? '：' + String(msg).slice(0, 120) : ''));
 }
 
 // ---- 共享签到时间门（2026-12-02：和机器人签到同一个时间） ----
@@ -181,8 +200,28 @@ export default async function (ctx) {
       ctx.storage.setJSON('xingchi_tokens', { access_token: accessToken, refresh_token: refreshToken });
     }
     if (!accessToken) {
-      notifyFail('星驰签到失败', '没填 Access Token：去模块设置里填上浏览器 localStorage 里的 auth_token（和 refresh_token）。');
-      return;
+      const credUser = (ctx.env.USERNAME || '').trim();
+      const credPass = String(ctx.env.PASSWORD || '');
+      if (credUser && credPass) {
+        // 填了账号密码就先试一次登录（目前会被站点的 Turnstile 拦下，通知里说明）。
+        try {
+          const nt = await loginWithPassword(ctx, credUser, credPass);
+          accessToken = nt.access_token;
+          if (nt.refresh_token) refreshToken = nt.refresh_token;
+          ctx.storage.setJSON('xingchi_tokens', { access_token: accessToken, refresh_token: refreshToken });
+        } catch (e) {
+          const em = (e && e.message) || String(e);
+          if (em.indexOf('TURNSTILE') === 0) {
+            notifyFail('星驰签到失败', '已试账号密码登录，但站点登录有人机验证（Turnstile），脚本过不了。星驰这家只能用 token：打开一次星驰网站（保持登录）自动抓取，或把浏览器 localStorage 里的 auth_token / refresh_token 填进模块设置。');
+          } else {
+            notifyFail('星驰签到失败', '账号密码登录失败：' + em.slice(0, 150) + '。也可以打开一次星驰网站自动抓取 token。');
+          }
+          return;
+        }
+      } else {
+        notifyFail('星驰签到失败', '没填 Access Token：去模块设置里填上浏览器 localStorage 里的 auth_token（和 refresh_token）。');
+        return;
+      }
     }
 
     // 签到前先刷新 token：有 refresh_token 就先换一对最新的再签到。

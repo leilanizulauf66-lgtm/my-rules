@@ -4,6 +4,12 @@ author: "Muse"
 homepage: "https://embymb.ichinosekotomi.com"
 icon: "gift.fill"
 env_schema:
+  USERNAME:
+    name: 用户名
+    description: "面板登录用户名。填了账号和密码后，没会话或会话过期（每 7 天）时脚本自动登录拿新会话，不用再手动打开面板抓取。"
+  PASSWORD:
+    name: 密码
+    description: "面板登录密码。只保存在手机 Egern 的模块设置里。"
   COOKIE:
     name: Cookie
     description: "手动填写用：浏览器里面板的 Cookie 请求头整行。不填也可以，装好模块后打开一次面板网站会自动抓取。"
