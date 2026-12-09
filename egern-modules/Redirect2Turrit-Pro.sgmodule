@@ -1,0 +1,29 @@
+#!name=Redirect2Turrit Pro
+#!desc=TG外链接跳转Turrit·优化版：补齐 telegram.me/telegram.dog/tx.me，邀请链、机器人start、帖子直达、代理链按 tg:// 标准语法分开处理
+#!author=ddgksf2013（原版） / zen 优化
+#!attention=url scheme from@sooyaaabo；join/proxy 等参数按 Telegram 官方 tg:// 语法映射，Turrit 基于 TG 开源代码构建，理论通用，邀请链请先实测一条
+
+[URL Rewrite]
+# 代理/分享链接（整段参数透传）
+^https?:\/\/(t\.me|telegram\.me|telegram\.dog|tx\.me)\/proxy\?(.+) turrit://proxy?$2 307
+^https?:\/\/(t\.me|telegram\.me|telegram\.dog|tx\.me)\/socks\?(.+) turrit://socks?$2 307
+^https?:\/\/(t\.me|telegram\.me|telegram\.dog|tx\.me)\/share\/url\?(.+) turrit://msg_url?$2 307
+# 私有邀请链接
+^https?:\/\/(t\.me|telegram\.me|telegram\.dog|tx\.me)\/\+([A-Za-z0-9_-]+) turrit://join?invite=$2 307
+^https?:\/\/(t\.me|telegram\.me|telegram\.dog|tx\.me)\/joinchat\/([A-Za-z0-9_-]+) turrit://join?invite=$2 307
+# 私有频道帖子链接
+^https?:\/\/(t\.me|telegram\.me|telegram\.dog|tx\.me)\/c\/(\d+)\/(\d+) turrit://privatepost?channel=$2&post=$3 307
+# 网页预览链接 t.me/s/xxx
+^https?:\/\/(t\.me|telegram\.me|telegram\.dog|tx\.me)\/s\/([A-Za-z0-9_]+)\/(\d+) turrit://resolve?domain=$2&post=$3 307
+^https?:\/\/(t\.me|telegram\.me|telegram\.dog|tx\.me)\/s\/([A-Za-z0-9_]+) turrit://resolve?domain=$2 307
+# 机器人 start / startgroup 参数
+^https?:\/\/(t\.me|telegram\.me|telegram\.dog|tx\.me)\/([A-Za-z0-9_]+)\?start=([A-Za-z0-9_=-]+) turrit://resolve?domain=$2&start=$3 307
+^https?:\/\/(t\.me|telegram\.me|telegram\.dog|tx\.me)\/([A-Za-z0-9_]+)\?startgroup=([A-Za-z0-9_=-]+) turrit://resolve?domain=$2&startgroup=$3 307
+# 帖子链接（含评论直达）
+^https?:\/\/(t\.me|telegram\.me|telegram\.dog|tx\.me)\/([A-Za-z0-9_]+)\/(\d+)\?comment=(\d+) turrit://resolve?domain=$2&post=$3&comment=$4 307
+^https?:\/\/(t\.me|telegram\.me|telegram\.dog|tx\.me)\/([A-Za-z0-9_]+)\/(\d+) turrit://resolve?domain=$2&post=$3 307
+# 兜底：普通用户/频道/群链接
+^https?:\/\/(t\.me|telegram\.me|telegram\.dog|tx\.me)\/(.+) turrit://resolve?domain=$2 307
+
+[MITM]
+hostname = %APPEND% t.me, telegram.me, telegram.dog, tx.me
