@@ -1,4 +1,4 @@
-#!name=Redirect2Turrit Pro
+#!name=TG外链接跳转Turrit Pro
 #!desc=TG外链接跳转Turrit·优化版：补齐 telegram.me/telegram.dog/tx.me，邀请链、机器人start、帖子直达、代理链按 tg:// 标准语法分开处理
 #!author=ddgksf2013（原版） / zen 优化
 #!attention=url scheme from@sooyaaabo；join/proxy 等参数按 Telegram 官方 tg:// 语法映射，Turrit 基于 TG 开源代码构建，理论通用，邀请链请先实测一条
