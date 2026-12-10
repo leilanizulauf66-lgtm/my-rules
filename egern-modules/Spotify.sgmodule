@@ -1,4 +1,4 @@
-#!name=Spotify(>=iOS15)
+#!name=Spotify 解锁 Pro
 #!desc=部分解锁premium：去播放广告、歌手/专辑列表正常展示、去随机播放；音质不能设超高，下载无效（建议登录后再开脚本，重启App等生效）
 #!author=app2smile（原版） / zen 修复版
 #!homepage=https://github.com/app2smile/rules
