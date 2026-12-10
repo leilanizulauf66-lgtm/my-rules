@@ -1,0 +1,16 @@
+#!name=Spotify(>=iOS15)
+#!desc=部分解锁premium：去播放广告、歌手/专辑列表正常展示、去随机播放；音质不能设超高，下载无效（建议登录后再开脚本，重启App等生效）
+#!author=app2smile（原版） / zen 修复版
+#!homepage=https://github.com/app2smile/rules
+# 修复说明（2026-12-10）：wesselyang 版插件的脚本地址已 404 失效且缺 spotify-json 脚本、格式为 Loon；本版按上游 app2smile 现行模块重写为 Egern/Surge 格式，双脚本齐全，脚本直连上游仓库。
+
+[Header Rewrite]
+# if-none-match返回304状态码，删掉以便脚本拿到完整响应
+http-request ^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/user-customization-service\/v1\/customize$ header-del if-none-match
+
+[Script]
+spotify-json = type=http-request,pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/(artistview\/v1\/artist|album-entity-view\/v2\/album)\/,requires-body=0,script-path=https://raw.githubusercontent.com/app2smile/rules/master/js/spotify-json.js
+spotify-proto = type=http-response,pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/(bootstrap\/v1\/bootstrap|user-customization-service\/v1\/customize)$,requires-body=1,binary-body-mode=1,max-size=0,script-path=https://raw.githubusercontent.com/app2smile/rules/master/js/spotify-proto.js,script-update-interval=0
+
+[MITM]
+hostname = %APPEND% spclient.wg.spotify.com, *spclient.spotify.com
