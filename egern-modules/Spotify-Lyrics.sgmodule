@@ -1,22 +1,22 @@
 #!name=Spotify 歌词增强
-#!desc=将 Spotify 的外语歌词翻译为简体中文，并提供双语翻译支持（Beta）。与 Spotify 解锁 Pro 可同时启用。
-#!author=VirgilClyne（原版） / zen 整理版
+#!desc=将 Spotify 的外语歌词翻译为简体中文并双语显示，外部歌词源（网易云）补全。DualSubs 核心，与 Spotify 解锁 Pro 可同时启用。
+#!author=VirgilClyne / DualSubs（原版） / zen 整理版
 #!icon=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Spotify.png
 
 [Script]
-跟踪响应·JSON = type=http-response, pattern=^https:\/\/api\.spotify\.com\/v1\/tracks\?, script-path=https://kelee.one/Resource/JavaScript/Spotify/Spotify_response.js, requires-body=true
+跟踪响应·JSON = type=http-response, pattern=^https:\/\/api\.spotify\.com\/v1\/tracks\?, script-path=https://github.com/DualSubs/Spotify/releases/download/v1.9.12/response.bundle.js, requires-body=true, argument=Types="Translate,External"&Languages[0]="AUTO"&Languages[1]="ZH-HANS"&Vendor="Google"&LrcVendor="NeteaseMusic"&LogLevel="WARN"
 
-歌词请求·JSON = type=http-request, pattern=^https:\/\/spclient\.wg\.spotify\.com\/color-lyrics\/v2\/track\/(.+)\?(.*)format=json, script-path=https://kelee.one/Resource/JavaScript/Spotify/Spotify_request.js, requires-body=true
+歌词请求·JSON = type=http-request, pattern=^https:\/\/(.+-spclient|spclient\.wg).spotify\.com(:443)?\/color-lyrics\/v2\/track\/(.+)\?(.*)format=json, script-path=https://github.com/DualSubs/Spotify/releases/download/v1.9.12/request.bundle.js, requires-body=true, argument=Types="Translate,External"&Languages[0]="AUTO"&Languages[1]="ZH-HANS"&Vendor="Google"&LrcVendor="NeteaseMusic"&LogLevel="WARN"
 
-歌词请求·Proto = type=http-request, pattern=^https:\/\/spclient\.wg\.spotify\.com\/color-lyrics\/v2\/track\/\w+\?(.*), script-path=https://kelee.one/Resource/JavaScript/Spotify/Spotify_request.js, requires-body=true, binary-body-mode=true
+歌词请求·Proto = type=http-request, pattern=^https:\/\/(.+-spclient|spclient\.wg).spotify\.com(:443)?\/color-lyrics\/v2\/track\/\w+\?(.*), script-path=https://github.com/DualSubs/Spotify/releases/download/v1.9.12/request.bundle.js, requires-body=true, binary-body-mode=true, argument=Types="Translate,External"&Languages[0]="AUTO"&Languages[1]="ZH-HANS"&Vendor="Google"&LrcVendor="NeteaseMusic"&LogLevel="WARN"
 
-翻译歌词响应·JSON = type=http-response, pattern=^https:\/\/spclient\.wg\.spotify\.com\/color-lyrics\/v2\/track\/(.+)\?(.*)format=json(.*)subtype=Translate, script-path=https://kelee.one/Resource/JavaScript/Spotify/Translate_response.js, requires-body=true, timeout=30
+翻译歌词响应·JSON = type=http-response, pattern=^https:\/\/(.+-spclient|spclient\.wg).spotify\.com(:443)?\/color-lyrics\/v2\/track\/(.+)\?(.*)format=json(.*)subtype=Translate, script-path=https://github.com/DualSubs/Universal/releases/latest/download/Translate.response.bundle.js, requires-body=true, timeout=30, argument=Types="Translate,External"&Languages[0]="AUTO"&Languages[1]="ZH-HANS"&Vendor="Google"&LrcVendor="NeteaseMusic"&LogLevel="WARN"
 
-翻译歌词响应·Proto = type=http-response, pattern=^https:\/\/spclient\.wg\.spotify\.com\/color-lyrics\/v2\/track\/\w+\?(.*)subtype=Translate, script-path=https://kelee.one/Resource/JavaScript/Spotify/Translate_response.js, requires-body=true, timeout=30, binary-body-mode=true
+翻译歌词响应·Proto = type=http-response, pattern=^https:\/\/(.+-spclient|spclient\.wg).spotify\.com(:443)?\/color-lyrics\/v2\/track\/\w+\?(.*)subtype=Translate, script-path=https://github.com/DualSubs/Universal/releases/latest/download/Translate.response.bundle.js, requires-body=true, timeout=30, binary-body-mode=true, argument=Types="Translate,External"&Languages[0]="AUTO"&Languages[1]="ZH-HANS"&Vendor="Google"&LrcVendor="NeteaseMusic"&LogLevel="WARN"
 
-外部歌词响应·JSON = type=http-response, pattern=^https:\/\/spclient\.wg\.spotify\.com\/color-lyrics\/v2\/track\/(.+)\?(.*)format=json(.*)subtype=External, script-path=https://kelee.one/Resource/JavaScript/Spotify/External_Lyrics_response.js, requires-body=true, timeout=30
+外部歌词响应·JSON = type=http-response, pattern=^https:\/\/(.+-spclient|spclient\.wg).spotify\.com(:443)?\/color-lyrics\/v2\/track\/(.+)\?(.*)format=json(.*)subtype=External, script-path=https://github.com/DualSubs/Universal/releases/latest/download/External.Lyrics.response.bundle.js, requires-body=true, timeout=30, argument=Types="Translate,External"&Languages[0]="AUTO"&Languages[1]="ZH-HANS"&Vendor="Google"&LrcVendor="NeteaseMusic"&LogLevel="WARN"
 
-外部歌词响应·Proto = type=http-response, pattern=^https:\/\/spclient\.wg\.spotify\.com\/color-lyrics\/v2\/track\/\w+\?(.*)subtype=External, script-path=https://kelee.one/Resource/JavaScript/Spotify/External_Lyrics_response.js, requires-body=true, timeout=30, binary-body-mode=true
+外部歌词响应·Proto = type=http-response, pattern=^https:\/\/(.+-spclient|spclient\.wg).spotify\.com(:443)?\/color-lyrics\/v2\/track\/\w+\?(.*)subtype=External, script-path=https://github.com/DualSubs/Universal/releases/latest/download/External.Lyrics.response.bundle.js, requires-body=true, timeout=30, binary-body-mode=true, argument=Types="Translate,External"&Languages[0]="AUTO"&Languages[1]="ZH-HANS"&Vendor="Google"&LrcVendor="NeteaseMusic"&LogLevel="WARN"
 
 [MITM]
-hostname = %APPEND% api.spotify.com, spclient.wg.spotify.com
+hostname = %APPEND% api.spotify.com, spclient.wg.spotify.com, *-spclient.spotify.com
