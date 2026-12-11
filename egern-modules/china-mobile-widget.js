@@ -9,7 +9,7 @@
  *      自动存下加密参数（params）、x-qen 与 Cookie
  *   3. http_response 类型 → Cookie 刷新：自动从登录响应里抓 Set-Cookie
  *
- * 实时刷新 token：每次查数据前先看会话年龄，距上次成功续期/登录超 8 小时
+ * 实时刷新 token：每次查数据前先看会话年龄，距上次成功续期/登录超 1 小时
  * 就先重放 autoLogin 换新会话再查（maybeProactiveRenew）；查出来是过期
  * 空壳就立即重放续期再查一次（autoRefreshSession）；每 20 分钟保活也
  * 会续期 + 吸收每个响应的 Set-Cookie。所以 token 是持续保鲜的，不用手动管。
@@ -538,7 +538,7 @@ async function handleRespCapture(ctx) {
     }
   } catch (e) {}
   const setCookie = String(getHeader(respHeaders, 'set-cookie') || '').trim();
-  if (setCookie && ctx.storage.get(STORE.cookie) !== setCookie) {
+  if (setCookie && /JSESSIONID=/i.test(setCookie) && ctx.storage.get(STORE.cookie) !== setCookie) {
     ctx.storage.set(STORE.cookie, setCookie);
   }
 }
@@ -696,7 +696,10 @@ function resignHeaders(headers, url, xk, jsid) {
 }
 
 function renewOk(rc, got) {
-  return got || rc === '0' || rc === '000000' || rc === '200';
+  // 服务端报错时也会下发新 JSESSIONID（匿名会话），只看 Cookie 会误判续期成功，
+  // 把下次主动续期推迟、会话实际已死。必须 retCode 成功，或无 retCode 但拿到新 Cookie。
+  if (rc === '0' || rc === '000000' || rc === '200') return true;
+  return got && !rc;
 }
 
 // 登录过期时：重放捕获到的 autoLogin 请求换新 Cookie（5 分钟内最多一次）
@@ -736,7 +739,9 @@ async function autoRefreshSession(ctx, proactive) {
     try {
       const headers = resignHeaders(base, url, xk, v.j);
       const resp = await ctx.http.post(url, { headers, body: v.b, timeout: 15000 });
-      const got = !!resp && absorbSetCookie(ctx, resp.headers);
+      // 先不落盘：报错响应下发的匿名 JSESSIONID 不能覆盖现有会话，判定成功后再吸收
+      const sc = resp ? String(getHeader(resp.headers, 'set-cookie') || '').trim() : '';
+      const got = !!sc && /JSESSIONID=/i.test(sc) && ctx.storage.get(STORE.cookie) !== sc;
       let rc = '', rd = '', raw = '';
       try {
         const text = typeof resp.text === 'function' ? await resp.text() : String(resp.body || '');
@@ -748,6 +753,7 @@ async function autoRefreshSession(ctx, proactive) {
       tries.push({ v: v.n, http: resp ? resp.status : 0, cookie: got, rc, rd: rc === 'undecodable' ? raw : rd });
       dlog(ctx, `自动续期[${v.n}] HTTP=${resp ? resp.status : 'no-resp'} 新Cookie=${got} ret=${rc}`);
       if (resp && resp.status === 200 && renewOk(rc, got)) {
+        if (got) ctx.storage.set(STORE.cookie, sc);
         ctx.storage.set('cm_renew_ok_ts', String(Date.now()));
         ctx.storage.set('cm_renew_variant', v.n);
         CM_DIAG.renew = { proactive: !!proactive, ok: true, tries };
@@ -763,12 +769,12 @@ async function autoRefreshSession(ctx, proactive) {
   return false;
 }
 
-// 会话还有效时也定期续期（距上次成功续期超 8 小时），赶在服务端时效到期前刷新
+// 会话还有效时也定期续期（距上次成功续期超 1 小时；移动会话寿命只有几小时，8 小时太晚），赶在服务端时效到期前刷新
 async function maybeProactiveRenew(ctx) {
   const lastOk = parseInt(ctx.storage.get('cm_renew_ok_ts') || '0', 10);
   const loginTs = parseInt(ctx.storage.get(STORE.loginTs) || '0', 10);
   const since = Date.now() - Math.max(lastOk, loginTs);
-  if (since < 8 * 3600 * 1000) return;
+  if (since < 1 * 3600 * 1000) return;
   await autoRefreshSession(ctx, true);
 }
 
@@ -951,8 +957,8 @@ async function loadData(ctx) {
   if (!hasParams) return { configured: false, reason: 'capture', debug };
   if (!/^\d{11}$/.test(phone)) return { configured: false, reason: 'phone', debug };
 
-  // 实时刷新 token：查数据前先看会话年龄，距上次成功续期/登录超 8 小时
-  // 就先重放 autoLogin 换新会话再查。maybeProactiveRenew 内部有 8 小时
+  // 实时刷新 token：查数据前先看会话年龄，距上次成功续期/登录超 1 小时
+  // 就先重放 autoLogin 换新会话再查。maybeProactiveRenew 内部有 1 小时
   // 门槛和 5 分钟限流，平时直接返回，不多花请求；失败也不阻塞，直接去查。
   try { await maybeProactiveRenew(ctx); } catch (e) {}
 
