@@ -1,18 +1,10 @@
-# NAME: 代理规则集 (Clash/mihomo classical)
+# NAME: 代理规则 (Clash/mihomo classical)
 # AUTHOR: leilanizulauf66-lgtm
 # REPO: https://github.com/leilanizulauf66-lgtm/my-rules
 # SOURCE: proxy/proxy-shadowrocket.list
-# TOTAL: 59
+# TOTAL: 58
 # 说明: Clash Verge / mihomo rule-providers classical 格式,behavior: classical, format: text
 
-DOMAIN-KEYWORD,tik.porn
-DOMAIN-KEYWORD,fyptt
-DOMAIN-KEYWORD,porntok
-DOMAIN-KEYWORD,reddclips
-DOMAIN-KEYWORD,reelsmunkey
-DOMAIN-KEYWORD,shortsxxx
-DOMAIN-KEYWORD,xxtok
-DOMAIN-KEYWORD,xxxfollow
 DOMAIN-KEYWORD,tik.porn
 DOMAIN-KEYWORD,fyptt
 DOMAIN-KEYWORD,porntok
@@ -29,14 +21,7 @@ DOMAIN,doppiocdn.org
 DOMAIN,doppiocdn.com
 DOMAIN,growcdnssedge.com
 DOMAIN,stripchat.com
-DOMAIN,stripchat.global
-DOMAIN,mavrtracktor.com
-DOMAIN,sacfedge.com
-DOMAIN,doppiocdn.org
-DOMAIN,doppiocdn.com
-DOMAIN,growcdnssedge.com
 DOMAIN,github.com
-DOMAIN-SUFFIX,stripchat.com
 DOMAIN-SUFFIX,stripchat.global
 DOMAIN-SUFFIX,mavrtracktor.com
 DOMAIN-SUFFIX,sacfedge.com

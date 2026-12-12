@@ -1,3 +1,8 @@
+# NAME: 代理规则 (Egern YAML)
+# AUTHOR: leilanizulauf66-lgtm
+# REPO: https://github.com/leilanizulauf66-lgtm/my-rules
+# TOTAL: 44
+# 说明: Egern 原生 YAML 规则集,由 proxy/proxy-shadowrocket.list 同步生成
 no_resolve: true
 domain_set:
 - stripchat.global
@@ -7,14 +12,8 @@ domain_set:
 - doppiocdn.com
 - growcdnssedge.com
 - stripchat.com
-- stripchat.global
-- mavrtracktor.com
-- sacfedge.com
-- doppiocdn.org
-- doppiocdn.com
-- growcdnssedge.com
+- github.com
 domain_suffix_set:
-- stripchat.com
 - stripchat.com
 - stripchat.global
 - mavrtracktor.com
@@ -44,14 +43,6 @@ domain_suffix_set:
 - groq.com
 - workbuddy.ai
 domain_keyword_set:
-- tik.porn
-- fyptt
-- porntok
-- reddclips
-- reelsmunkey
-- shortsxxx
-- xxtok
-- xxxfollow
 - tik.porn
 - fyptt
 - porntok
