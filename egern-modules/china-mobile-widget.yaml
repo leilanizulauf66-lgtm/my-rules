@@ -1,6 +1,6 @@
 name: "中国移动小组件"
 
-description: "桌面/锁屏小组件：剩余话费 + 流量/其他流量/语音半圆仪表 + 近 7 天流量柱状图、今日已用、日均可用、用完预测。token 实时刷新：查数据前先续期、过期自动重放登录续期、每 20 分钟保活。先在「中国移动」App 用短信验证码登录一次自动捕获参数。改编自 Hark v23（zhaohantao1360-hash），已去掉原作者的远程诊断上报。"
+description: "桌面/锁屏小组件：剩余话费 + 流量/其他流量/语音半圆仪表 + 近 7 天流量柱状图、今日已用、日均可用、用完预测。token 实时刷新：查数据前先续期、过期自动重放登录续期、每 15 分钟保活。先在「中国移动」App 用短信验证码登录一次自动捕获参数。改编自 Hark v23（zhaohantao1360-hash），已去掉原作者的远程诊断上报。"
 
 author: "改编自 Hark（zhaohantao1360-hash）v23"
 
@@ -53,17 +53,17 @@ scriptings:
       name: "china-mobile-widget"
       script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/china-mobile-widget.js"
       update_interval: 3600
-      timeout: 20
+      timeout: 30
       env:
         CM_PHONENUMBER: ""           # 选填：一般不用填，登录时自动抓取
 
-  # 会话保活：每 20 分钟后台查询一次，避免长时间不操作被移动注销登录
+  # 会话保活：每 15 分钟后台查询一次，避免长时间不操作被移动注销登录
   - schedule:
       name: "中国移动保活"
-      cron: "*/20 * * * *"
+      cron: "*/15 * * * *"
       script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/china-mobile-widget.js"
       update_interval: 3600
-      timeout: 30
+      timeout: 45
       env:
         CM_KEEPALIVE: "true"
         CM_PHONENUMBER: ""           # 与上面保持一致（留空则用小组件已保存的号码）
@@ -75,7 +75,7 @@ scriptings:
       script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/china-mobile-widget.js"
       update_interval: 3600
       body_required: true
-      timeout: 10
+      timeout: 15
       env:
         CM_CAPTURE: "true"           # 抓取开关：false = 不再抓取（已登录好后可关，过期需再打开）
         CM_CAPTURE_NOTIFY: "false"   # true = 每次抓到都通知；默认只在首次/过期恢复时通知
@@ -86,7 +86,7 @@ scriptings:
       match: '^https?:\/\/(client\.app\.coc\.10086\.cn|10086\.online-cmcc\.cn)(:\d+)?\/'
       script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/china-mobile-widget.js"
       update_interval: 3600
-      timeout: 10
+      timeout: 15
       env:
         CM_CAPTURE: "true"           # 抓取开关：false = 不再抓取（已登录好后可关，过期需再打开）
         CM_CAPTURE_NOTIFY: "false"   # true = 每次抓到都通知；默认只在首次/过期恢复时通知

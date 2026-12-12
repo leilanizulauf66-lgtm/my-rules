@@ -9,7 +9,7 @@
  *      自动存下加密参数（params）、x-qen 与 Cookie
  *   3. http_response 类型 → Cookie 刷新：自动从登录响应里抓 Set-Cookie
  *
- * 实时刷新 token：每次查数据前先看会话年龄，距上次成功续期/登录超 1 小时
+ * 实时刷新 token：每次查数据前先看会话年龄，距上次成功续期/登录超 30 分钟
  * 就先重放 autoLogin 换新会话再查（maybeProactiveRenew）；查出来是过期
  * 空壳就立即重放续期再查一次（autoRefreshSession）；每 20 分钟保活也
  * 会续期 + 吸收每个响应的 Set-Cookie。所以 token 是持续保鲜的，不用手动管。
@@ -454,15 +454,24 @@ async function handleCapture(ctx) {
   dlog(ctx, `解密OK（x-qen=${usedQen}），顶层字段: ${Object.keys(JSON.parse(plain)).join(',').slice(0, 120)}`);
 
   const prevEnc = ctx.storage.get(STORE.paramsEnc);
-  const changed = prevEnc !== body;
+  const prevUrl = ctx.storage.get(STORE.loginUrl) || '';
+  // refreshSession 的请求体可能带一次性 token，覆盖掉 autoLogin 模板后
+  // 过期重放必失败。已有 autoLogin 模板时，refreshSession 只更新 Cookie/时间。
+  const isRefreshOnly = /refreshSession/i.test(url) && /autoLogin/i.test(prevUrl) && !!prevEnc;
+  const changed = prevEnc !== body && !isRefreshOnly;
   // 只在首次抓到、或登录过期后恢复时提醒；平时静默更新（CM_CAPTURE_NOTIFY=true 可恢复每次提醒）
   const wasExpired = (ctx.storage.get('cm_expire_notify') || '0') !== '0';
   const shouldNotify = !prevEnc || wasExpired || ((ctx.env || {}).CM_CAPTURE_NOTIFY === 'true');
-  ctx.storage.set(STORE.paramsEnc, body);
-  ctx.storage.set(STORE.xqen, usedQen);
-  ctx.storage.set(STORE.loginUrl, url);
+  if (!isRefreshOnly) {
+    ctx.storage.set(STORE.paramsEnc, body);
+    ctx.storage.set(STORE.xqen, usedQen);
+    ctx.storage.set(STORE.loginUrl, url);
+  }
   const cookie = String(getHeader(headers, 'cookie') || '').trim();
-  if (cookie) ctx.storage.set(STORE.cookie, cookie);
+  // 请求里的 Cookie 是 App 当前会话；与已存的合并（同名以 App 的为准），不整串覆盖丢字段
+  if (cookie) ctx.storage.set(STORE.cookie, mergeCookie(ctx.storage.get(STORE.cookie) || '', cookie));
+  // App 刚发过登录/刷新请求，会话新鲜：记为刚续期，避免保活马上重放顶掉 App 会话
+  ctx.storage.set('cm_renew_ok_ts', String(Date.now()));
 
   // 自动取手机号（不用手动填）：登录请求体里一定带手机号，递归找 11 位
   // 1[3-9] 开头的号码，优先 cell/phone/mobile 这类字段；URL 里也顺带找。
@@ -495,7 +504,7 @@ async function handleCapture(ctx) {
       const params = JSON.parse(plain);
       const q = buildQuery(ctx, params, 'fee');
       dlog(ctx, `自检查询开始`);
-      const resp = await ctx.http.post(q.url, { headers: q.headers, body: q.body, timeout: 15000 });
+      const resp = await ctx.http.post(q.url, { headers: q.headers, body: q.body, timeout: 8000 });
       dlog(ctx, `自检 HTTP=${resp ? resp.status : 'no-resp'}`);
       if (resp && resp.status === 200) {
         const text = typeof resp.text === 'function' ? await resp.text() : String(resp.body || '');
@@ -538,8 +547,13 @@ async function handleRespCapture(ctx) {
     }
   } catch (e) {}
   const setCookie = String(getHeader(respHeaders, 'set-cookie') || '').trim();
-  if (setCookie && /JSESSIONID=/i.test(setCookie) && ctx.storage.get(STORE.cookie) !== setCookie) {
-    ctx.storage.set(STORE.cookie, setCookie);
+  // 只收成功响应的 Cookie：报错响应下发的匿名 JSESSIONID 会覆盖好会话
+  const status = resp.status || 0;
+  if (setCookie && /JSESSIONID=/i.test(setCookie) && (!status || status === 200)) {
+    const merged = mergeCookie(ctx.storage.get(STORE.cookie) || '', setCookie);
+    if (merged !== ctx.storage.get(STORE.cookie)) ctx.storage.set(STORE.cookie, merged);
+    // App 刚登录/刷新成功，会话是新鲜的，别马上又重放续期去顶掉它
+    ctx.storage.set('cm_renew_ok_ts', String(Date.now()));
   }
 }
 
@@ -630,7 +644,7 @@ function buildQuery(ctx, params, kind) {
   const tokenEnc = cmEncrypt(`${xk}_${pathname}_${ts}_${nonce}`, REQ1_KEY, DEFAULT_IV);
 
   // x-sign：MD5(x-token_ts_nonce_jsessionid)
-  const m = cookie.match(/JSESSIONID=(.+?);/);
+  const m = cookie.match(/JSESSIONID=([^;]+)/);
   const jsid = m ? m[1] : 'null';
   const xsign = cmMd5(`${tokenEnc}_${ts}_${nonce}_${jsid}`);
 
@@ -655,11 +669,37 @@ function buildQuery(ctx, params, kind) {
   };
 }
 
-// 从任意响应里收 Set-Cookie，滚动保持会话
+// Cookie 合并：Set-Cookie 带 Path/Expires 等属性、且可能只有部分 cookie，
+// 整串覆盖会丢掉其他 cookie、属性还会污染后续请求头。按名合并，只存 name=value。
+function mergeCookie(oldStr, setCookieStr) {
+  const jar = {};
+  const order = [];
+  const put = (pair) => {
+    const i = pair.indexOf('=');
+    if (i <= 0) return;
+    const k = pair.slice(0, i).trim();
+    if (!k || /^(path|expires|max-age|domain|secure|httponly|samesite)$/i.test(k)) return;
+    if (!(k in jar)) order.push(k);
+    jar[k] = pair.slice(i + 1).trim();
+  };
+  String(oldStr || '').split(';').forEach(put);
+  // Set-Cookie 里 Expires 含逗号，不能简单按逗号切；先按 ';' 切再过滤属性段
+  String(setCookieStr || '').split(';').forEach(put);
+  return order.map((k) => `${k}=${jar[k]}`).join('; ');
+}
+
+function jsessionId(cookie) {
+  const m = String(cookie || '').match(/JSESSIONID=([^;]+)/);
+  return m ? m[1] : '';
+}
+
+// 从响应里收 Set-Cookie（合并，不整串覆盖）
 function absorbSetCookie(ctx, headers) {
   const sc = String(getHeader(headers, 'set-cookie') || '').trim();
-  if (sc && /JSESSIONID=/i.test(sc) && ctx.storage.get(STORE.cookie) !== sc) {
-    ctx.storage.set(STORE.cookie, sc);
+  if (!sc || !/JSESSIONID=/i.test(sc)) return false;
+  const merged = mergeCookie(ctx.storage.get(STORE.cookie) || '', sc);
+  if (merged && merged !== ctx.storage.get(STORE.cookie)) {
+    ctx.storage.set(STORE.cookie, merged);
     return true;
   }
   return false;
@@ -709,6 +749,8 @@ async function autoRefreshSession(ctx, proactive) {
   const body = ctx.storage.get(STORE.paramsEnc) || '';
   if (!url || !body) return false;
   const last = parseInt(ctx.storage.get(STORE.refreshTs) || '0', 10);
+  // 成功续期后 5 分钟内不重复；上次失败则只等 1 分钟（refreshTs 失败时回拨），
+  // 免得一次网络抖动把续期锁死 5 分钟、会话在这期间真过期
   if (Date.now() - last < 5 * 60 * 1000) return false;
   ctx.storage.set(STORE.refreshTs, String(Date.now()));
   let base = {};
@@ -738,7 +780,7 @@ async function autoRefreshSession(ctx, proactive) {
   for (const v of variants) {
     try {
       const headers = resignHeaders(base, url, xk, v.j);
-      const resp = await ctx.http.post(url, { headers, body: v.b, timeout: 15000 });
+      const resp = await ctx.http.post(url, { headers, body: v.b, timeout: 8000 });
       // 先不落盘：报错响应下发的匿名 JSESSIONID 不能覆盖现有会话，判定成功后再吸收
       const sc = resp ? String(getHeader(resp.headers, 'set-cookie') || '').trim() : '';
       const got = !!sc && /JSESSIONID=/i.test(sc) && ctx.storage.get(STORE.cookie) !== sc;
@@ -753,7 +795,7 @@ async function autoRefreshSession(ctx, proactive) {
       tries.push({ v: v.n, http: resp ? resp.status : 0, cookie: got, rc, rd: rc === 'undecodable' ? raw : rd });
       dlog(ctx, `自动续期[${v.n}] HTTP=${resp ? resp.status : 'no-resp'} 新Cookie=${got} ret=${rc}`);
       if (resp && resp.status === 200 && renewOk(rc, got)) {
-        if (got) ctx.storage.set(STORE.cookie, sc);
+        if (got) ctx.storage.set(STORE.cookie, mergeCookie(oldCookie, sc));
         ctx.storage.set('cm_renew_ok_ts', String(Date.now()));
         ctx.storage.set('cm_renew_variant', v.n);
         CM_DIAG.renew = { proactive: !!proactive, ok: true, tries };
@@ -765,29 +807,32 @@ async function autoRefreshSession(ctx, proactive) {
       tries.push({ v: v.n, err: String((e && e.message) || e).slice(0, 40) });
     }
   }
+  // 失败回拨限流时间戳：1 分钟后可再试，而不是锁满 5 分钟
+  ctx.storage.set(STORE.refreshTs, String(Date.now() - 4 * 60 * 1000));
   CM_DIAG.renew = { proactive: !!proactive, ok: false, tries };
   return false;
 }
 
-// 会话还有效时也定期续期（距上次成功续期超 1 小时；移动会话寿命只有几小时，8 小时太晚），赶在服务端时效到期前刷新
+// 会话还有效时也定期续期（距上次成功续期超 30 分钟；移动会话寿命只有几小时，赶在到期前多次滚动刷新），赶在服务端时效到期前刷新
 async function maybeProactiveRenew(ctx) {
   const lastOk = parseInt(ctx.storage.get('cm_renew_ok_ts') || '0', 10);
   const loginTs = parseInt(ctx.storage.get(STORE.loginTs) || '0', 10);
   const since = Date.now() - Math.max(lastOk, loginTs);
-  if (since < 1 * 3600 * 1000) return;
+  if (since < 30 * 60 * 1000) return;
   await autoRefreshSession(ctx, true);
 }
 
 async function queryKind(ctx, kind) {
   const params = decryptParams(ctx);
   const q = buildQuery(ctx, params, kind);
-  const resp = await ctx.http.post(q.url, { headers: q.headers, body: q.body, timeout: 15000 });
+  const resp = await ctx.http.post(q.url, { headers: q.headers, body: q.body, timeout: 8000 });
   if (!resp || resp.status !== 200) {
     const e = new Error(`HTTP ${resp ? resp.status : 'no-response'}`);
     e.stage = 'network';
     throw e;
   }
-  absorbSetCookie(ctx, resp.headers);
+  // 不在这里吸收 Set-Cookie：过期/报错响应会下发匿名 JSESSIONID，
+  // 先吸收就把好会话覆盖了。等 loadData 判定数据有效后再吸收。
   const text = typeof resp.text === 'function' ? await resp.text() : String(resp.body || '');
   if (ctx.env.CM_DEBUG === 'true') ctx.storage.set(STORE.rawDebug, text.slice(0, 300));
 
@@ -822,6 +867,7 @@ async function queryKind(ctx, kind) {
       ctx.storage.set(STORE.planDebug, `top:[${String(keys).slice(0, 120)}] rspBody:[${String(innerKeys).slice(0, 150)}] res:[${String(resKeys).slice(0, 200)}] ret:${rc}/${String(rd).slice(0, 60)}`);
     }
   } catch (e) {}
+  data.__respHeaders = resp.headers;
   return data;
 }
 
@@ -957,25 +1003,27 @@ async function loadData(ctx) {
   if (!hasParams) return { configured: false, reason: 'capture', debug };
   if (!/^\d{11}$/.test(phone)) return { configured: false, reason: 'phone', debug };
 
-  // 实时刷新 token：查数据前先看会话年龄，距上次成功续期/登录超 1 小时
-  // 就先重放 autoLogin 换新会话再查。maybeProactiveRenew 内部有 1 小时
+  // 实时刷新 token：查数据前先看会话年龄，距上次成功续期/登录超 30 分钟
+  // 就先重放 autoLogin 换新会话再查。maybeProactiveRenew 内部有 30 分钟
   // 门槛和 5 分钟限流，平时直接返回，不多花请求；失败也不阻塞，直接去查。
   try { await maybeProactiveRenew(ctx); } catch (e) {}
 
   const fetchAll = async () => {
     const feeData = await queryKind(ctx, 'fee');
     const planData = await queryKind(ctx, 'plan');
+    const feeHeaders = feeData.__respHeaders, planHeaders = planData.__respHeaders;
+    delete feeData.__respHeaders; delete planData.__respHeaders;
     const ds = parseMobile(feeData, planData);
-    return { feeData, planData, ds };
+    return { feeData, planData, ds, feeHeaders, planHeaders };
   };
   try {
     CM_DIAG = {};
     const rcOf = (d) => String((d && (d.retCode || (d.body && d.body.retCode))) || '');
-    let { feeData, planData, ds } = await fetchAll();
+    let { feeData, planData, ds, feeHeaders, planHeaders } = await fetchAll();
     CM_DIAG.first = { valid: !!ds.valid, fee: rcOf(feeData), plan: rcOf(planData) };
     // 登录过期 → 自动重放登录续期，成功就再查一次
     if (!ds.valid && await autoRefreshSession(ctx)) {
-      ({ feeData, planData, ds } = await fetchAll());
+      ({ feeData, planData, ds, feeHeaders, planHeaders } = await fetchAll());
       CM_DIAG.second = { valid: !!ds.valid, fee: rcOf(feeData), plan: rcOf(planData) };
     }
     // 接口返回 200 但内容是错误（多为登录态过期）：不覆盖缓存，回退旧数据
@@ -986,6 +1034,9 @@ async function loadData(ctx) {
       err.stage = 'session';
       throw err;
     }
+    // 数据有效才吸收响应 Cookie（滚动续命）；空壳/报错响应的匿名 Cookie 不碰
+    absorbSetCookie(ctx, feeHeaders);
+    absorbSetCookie(ctx, planHeaders);
     delete ds.valid;
     if (debug) ds.planDebug = ctx.storage.get(STORE.planDebug) || '';
     ctx.storage.setJSON(STORE.datasource, ds);
@@ -1311,7 +1362,7 @@ function statsStrip(ins, sparkW) {
   ], { padding: [6, 9], borderRadius: 12, gap: 0 });
 }
 
-function refresh30() { return new Date(Date.now() + 30 * 60 * 1000).toISOString(); }
+function refresh30() { return new Date(Date.now() + 15 * 60 * 1000).toISOString(); }
 
 function buildSmall(title, ds, fromCache, ctx) {
   const ins = insights(ctx, ds);
@@ -1535,7 +1586,6 @@ async function handleKeepAlive(ctx) {
   const r = await loadData(ctx);
   const expired = r.configured && (r.stage === 'session' || !r.ds || r.fromCache);
   dlog(ctx, `保活 ${expired ? '失败:' + (r.error || '') : '成功'}`);
-  if (!expired) { try { await maybeProactiveRenew(ctx); } catch (e) {} }
   if (expired && r.stage === 'session') {
     // 连续 3 次（约 1 小时）都判过期才提醒，避免接口偶发空壳误报
     const fails = parseInt(ctx.storage.get('cm_expire_fails') || '0', 10) + 1;
