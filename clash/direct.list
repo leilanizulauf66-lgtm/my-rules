@@ -1,0 +1,63 @@
+# NAME: 直连规则集 (Clash/mihomo classical)
+# AUTHOR: leilanizulauf66-lgtm
+# REPO: https://github.com/leilanizulauf66-lgtm/my-rules
+# SOURCE: direct/shadowrocket-direct.list
+# TOTAL: 56
+# 说明: Clash Verge / mihomo rule-providers classical 格式,behavior: classical, format: text
+
+DOMAIN,qiaoying.riroro.com
+DOMAIN,goemby.entertang.work
+DOMAIN,emby.taotu.ink
+DOMAIN,emby.dijia.de
+DOMAIN,zxngw-direct.gxwplay.top
+DOMAIN,play.eoos.top
+DOMAIN-SUFFIX,k8v4dh4.app
+DOMAIN-SUFFIX,zzzb.tv
+DOMAIN-SUFFIX,zzzb93vip.app
+DOMAIN-SUFFIX,zzzb138vip.app
+DOMAIN-SUFFIX,9939.com
+DOMAIN-SUFFIX,9939zb4.app
+DOMAIN,music.163.com
+DOMAIN,c.y.qq.com
+DOMAIN,m.kugou.com
+DOMAIN,m.kuwo.cn
+DOMAIN,api.injahow.cn
+DOMAIN,paste.c-net.org
+DOMAIN,litterbox.catbox.moe
+DOMAIN,litter.catbox.moe
+DOMAIN,cn8.91short.com
+DOMAIN,img.dd.frcfwb.cn
+DOMAIN,cdn2.dd.frcfwb.cn
+DOMAIN,ha2.dd.frcfwb.cn
+DOMAIN,ehapp2.dd.frcfwb.cn
+DOMAIN,image.zhihuishu.com
+DOMAIN-SUFFIX,microsoftstore.com.cn
+DOMAIN-SUFFIX,fqnovel.com
+DOMAIN-SUFFIX,fqnovelpic.com
+DOMAIN-SUFFIX,snssdk.com
+DOMAIN-SUFFIX,amemv.com
+DOMAIN-SUFFIX,douyin.com
+DOMAIN-SUFFIX,iesdouyin.com
+DOMAIN-SUFFIX,douyinvod.com
+DOMAIN-SUFFIX,douyinpic.com
+DOMAIN-SUFFIX,byteimg.com
+DOMAIN-SUFFIX,bytegecko.com
+DOMAIN-SUFFIX,bytednsdoc.com
+DOMAIN-SUFFIX,qmplaylet.com
+DOMAIN-SUFFIX,wtzw.com
+DOMAIN-SUFFIX,whjzjx.cn
+DOMAIN-SUFFIX,shytkjgs.com
+DOMAIN-SUFFIX,xingya.com.cn
+DOMAIN-SUFFIX,rongjuwh.cn
+DOMAIN-SUFFIX,kuaishou.com
+DOMAIN-SUFFIX,adukwai.com
+DOMAIN-SUFFIX,zqqds.cn
+DOMAIN-SUFFIX,kuaikaw.cn
+DOMAIN-SUFFIX,cbread.cn
+DOMAIN-SUFFIX,video.qq.com
+DOMAIN-SUFFIX,manju.v.qq.com
+DOMAIN-SUFFIX,qpic.cn
+DOMAIN,sv.baidu.com
+DOMAIN,yo.baidu.com
+DOMAIN-SUFFIX,bdstatic.com
+DOMAIN-SUFFIX,9ddm.com

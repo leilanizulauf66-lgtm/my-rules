@@ -28,7 +28,7 @@ DOMAIN,sacfedge.com
 DOMAIN,doppiocdn.org
 DOMAIN,doppiocdn.com
 DOMAIN,growcdnssedge.com
-DOMAIN，github.com
+DOMAIN,github.com
 DOMAIN-SUFFIX,stripchat.com,PROXY
 DOMAIN-SUFFIX,stripchat.global,PROXY
 DOMAIN-SUFFIX,mavrtracktor.com,PROXY
