@@ -37,3 +37,13 @@ prepend-rules:
   - RULE-SET,my-ai,AI
   - RULE-SET,my-proxy,PROXY
 ```
+
+## 独立服务规则集 (2026-12-12 新增,来源 blackmatrix7/ios_rule_script)
+
+- clash/clash-spotify.list (30 条)
+- clash/clash-tiktok.list (35 条)
+- clash/clash-youtube.list (183 条)
+- clash/clash-google.list (701 条)
+- clash/clash-telegram.list (46 条)
+
+各自独立策略组: Spotify / TikTok / YouTube / Google / Telegram,规则顺序在代理集之前 (YouTube 在 Google 之前)。
