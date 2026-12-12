@@ -13,22 +13,22 @@ rule-providers:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/clash/ai-proxy.list
-    path: ./ruleset/my-ai.list
+    url: https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/clash/clash-ai-proxy.list
+    path: ./ruleset/clash-ai-proxy.list
     interval: 86400
   my-direct:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/clash/direct.list
-    path: ./ruleset/my-direct.list
+    url: https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/clash/clash-direct.list
+    path: ./ruleset/clash-direct.list
     interval: 86400
   my-proxy:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/clash/proxy.list
-    path: ./ruleset/my-proxy.list
+    url: https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/clash/clash-proxy.list
+    path: ./ruleset/clash-proxy.list
     interval: 86400
 
 prepend-rules:
