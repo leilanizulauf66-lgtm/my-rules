@@ -1,0 +1,8 @@
+# NAME: Tailscale 内网 (Egern YAML)
+# AUTHOR: leilanizulauf66-lgtm
+# REPO: https://github.com/leilanizulauf66-lgtm/my-rules
+# TOTAL: 1
+# 说明: tailnet 网段,策略须选自建 VPS 节点(该 VPS 已加入 tailnet),经 VPS 转发进内网
+no_resolve: true
+ip_cidr_set:
+- 100.64.0.0/10
