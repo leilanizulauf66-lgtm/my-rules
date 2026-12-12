@@ -2,6 +2,7 @@
 
 Clash Verge (mihomo 内核) 专用副本,由 ai/direct/proxy 三个规则集的 .list 版本转换而来(classical 格式,已去掉策略后缀)。
 原规则集的 Shadowrocket / Egern / Karing 格式保持不变。
+2026-12-12 已补全 Clash 副本域名: clash-ai-proxy 558 条、clash-direct 261 条、clash-proxy 580 条(来源 MetaCubeX/meta-rules-dat geosite、blackmatrix7/ios_rule_script 及官方域名核对);原 ai/direct/proxy 规则集未改动。
 
 ## 加载方法 (Clash Verge)
 

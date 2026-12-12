@@ -2,7 +2,7 @@
 # AUTHOR: leilanizulauf66-lgtm
 # REPO: https://github.com/leilanizulauf66-lgtm/my-rules
 # SOURCE: ai/Ai-shadowrocket-proxy.list
-# TOTAL: 500
+# TOTAL: 558
 # 说明: Clash Verge / mihomo rule-providers classical 格式,behavior: classical, format: text
 
 DOMAIN,ai-gateway.vercel.sh
@@ -505,3 +505,63 @@ IP-CIDR,24.199.123.28/32,no-resolve
 IP-CIDR,64.23.132.171/32,no-resolve
 IP-ASN,AS14061,no-resolve
 IP-ASN,AS20473,no-resolve
+
+# ======== 2026-12-12 AI 主流服务补全 (来源: MetaCubeX/meta-rules-dat geosite + blackmatrix7/ios_rule_script + 官方域名核对) 新增 58 条 ========
+DOMAIN,appsgenaiserver-pa.clients.google.com
+DOMAIN,appsgenaiserver-pa.clients6.google.com
+DOMAIN,appsgenaiserver-pa.googleapis.com
+DOMAIN,openaiassets.blob.core.windows.net
+DOMAIN,production-copilot-host-westus.webpubsub.azure.com
+DOMAIN-SUFFIX,aicode.googleapis.com
+DOMAIN-SUFFIX,aida.googleapis.com
+DOMAIN-SUFFIX,aider.chat
+DOMAIN-SUFFIX,aisandbox-pa.googleapis.com
+DOMAIN-SUFFIX,ant.dev
+DOMAIN-SUFFIX,anthropic.team
+DOMAIN-SUFFIX,antspace.dev
+DOMAIN-SUFFIX,bing.com
+DOMAIN-SUFFIX,blackbox.ai
+DOMAIN-SUFFIX,chatbotclaude.com
+DOMAIN-SUFFIX,clau.de
+DOMAIN-SUFFIX,claude.app
+DOMAIN-SUFFIX,claude.new
+DOMAIN-SUFFIX,claudeacademy.com
+DOMAIN-SUFFIX,claudepages.dev
+DOMAIN-SUFFIX,claudestudio.com
+DOMAIN-SUFFIX,cody.dev
+DOMAIN-SUFFIX,consensus.app
+DOMAIN-SUFFIX,copilot.microsoft.com
+DOMAIN-SUFFIX,elevenlabsusercontent.com
+DOMAIN-SUFFIX,elicit.com
+DOMAIN-SUFFIX,exafunction.com
+DOMAIN-SUFFIX,geller-pa.googleapis.com
+DOMAIN-SUFFIX,gemini.gstatic.com
+DOMAIN-SUFFIX,gemma.ai
+DOMAIN-SUFFIX,generativelanguage.googleapis.com
+DOMAIN-SUFFIX,grok.x.com
+DOMAIN-SUFFIX,grokbot.com
+DOMAIN-SUFFIX,hailuoai.video
+DOMAIN-SUFFIX,klingai.com
+DOMAIN-SUFFIX,labstailwind.pa.googleapis.com
+DOMAIN-SUFFIX,lovo.ai
+DOMAIN-SUFFIX,magnific.ai
+DOMAIN-SUFFIX,makersuite.google.com
+DOMAIN-SUFFIX,napkin.ai
+DOMAIN-SUFFIX,naturalreaders.com
+DOMAIN-SUFFIX,openai.org
+DOMAIN-SUFFIX,openaimerge.com
+DOMAIN-SUFFIX,reflect.app
+DOMAIN-SUFFIX,researchrabbit.ai
+DOMAIN-SUFFIX,robinfrontend-pa.googleapis.com
+DOMAIN-SUFFIX,scite.ai
+DOMAIN-SUFFIX,searchgpt.com
+DOMAIN-SUFFIX,semantic-scholar.org
+DOMAIN-SUFFIX,semanticscholar.org
+DOMAIN-SUFFIX,slidesai.io
+DOMAIN-SUFFIX,stackblitz.com
+DOMAIN-SUFFIX,tome.app
+DOMAIN-SUFFIX,vercel.ai
+DOMAIN-SUFFIX,wellsaid.com
+DOMAIN-SUFFIX,whimsical.com
+IP-ASN,14061,no-resolve
+IP-ASN,20473,no-resolve
