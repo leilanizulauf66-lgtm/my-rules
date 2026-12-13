@@ -95,6 +95,8 @@ domain_suffix_set:
 - capcutstatic.com
 - marscode.com
 - ttwebview.com
+- isnssdk.com
+- sgsnssdk.com
 asn_set:
 - '11983'
 - '138699'

@@ -92,3 +92,5 @@ DOMAIN-SUFFIX,marscode.com
 DOMAIN-SUFFIX,ttwebview.com
 IP-ASN,11983,no-resolve
 IP-ASN,138699,no-resolve
+DOMAIN-SUFFIX,isnssdk.com
+DOMAIN-SUFFIX,sgsnssdk.com
