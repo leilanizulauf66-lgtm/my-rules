@@ -1,7 +1,7 @@
 # NAME: AI 分流「AIGC」规则 (Egern YAML)
 # AUTHOR: leilanizulauf66-lgtm
 # REPO: https://github.com/leilanizulauf66-lgtm/my-rules
-# TOTAL: 490
+# TOTAL: 537
 # 说明: Egern 原生 YAML 规则集,远程 rule_set 引用,policy 指向 AI 策略组,由 ai/Ai-shadowrocket-proxy.list 同步生成
 # 数据来源: OverseasAI (viewer12), 上游 blackmatrix7/ios_rule_script
 no_resolve: true
@@ -85,6 +85,8 @@ domain_set:
 - waa-pa.clients6.google.com
 - webchannel-alkalimakersuite-pa.clients6.google.com
 - www.bing.com
+- api.tokenlab.amd.com
+- tokenlab.amd.com
 domain_suffix_set:
 - abacus.ai
 - agentclientprotocol.com
@@ -484,6 +486,51 @@ domain_suffix_set:
 - youmind.site
 - zed.dev
 - zenrows.com
+- deepseek.com
+- kimi.com
+- moonshot.cn
+- moonshot.ai
+- qwen.ai
+- dashscope.aliyuncs.com
+- siliconflow.cn
+- siliconflow.com
+- doubao.com
+- volcengine.com
+- volces.com
+- bigmodel.cn
+- zhipuai.cn
+- stepfun.com
+- minimax.io
+- minimaxi.com
+- baichuan-ai.com
+- lingyiwanwu.com
+- 01.ai
+- hunyuan.tencent.com
+- qianfan.baidubce.com
+- ernie.baidu.com
+- spark.xfyun.cn
+- xfyun.cn
+- trae.ai
+- trae.com.cn
+- qoder.com
+- codebuddy.cn
+- codebuddy.ai
+- aider.chat
+- parasail.io
+- lambdalabs.com
+- klingai.com
+- kling.ai
+- hailuoai.video
+- playht.com
+- consensus.app
+- elicit.com
+- tome.app
+- janitorai.com
+- spicychat.ai
+- xingchiapi.com
+- omniai.cc
+- keyruo.com
+- solare.cc
 domain_keyword_set:
 - bedrock
 - bedrock-runtime

@@ -2,7 +2,7 @@
 # AUTHOR: leilanizulauf66-lgtm
 # REPO: https://github.com/leilanizulauf66-lgtm/my-rules
 # UPDATED: 2026-12-04
-# TOTAL: 490
+# TOTAL: 537
 # 说明: 适用于 Egern 的 AI 分流规则集,远程 rule_set 引用,policy 指向 AI 策略组
 # 数据来源: OverseasAI (viewer12), 上游 blackmatrix7/ios_rule_script
 
@@ -488,6 +488,53 @@ DOMAIN-SUFFIX,zed.dev
 DOMAIN-SUFFIX,zenrows.com
 
 # ======== 域名关键词 (11) ========
+DOMAIN-SUFFIX,deepseek.com
+DOMAIN-SUFFIX,kimi.com
+DOMAIN-SUFFIX,moonshot.cn
+DOMAIN-SUFFIX,moonshot.ai
+DOMAIN-SUFFIX,qwen.ai
+DOMAIN-SUFFIX,dashscope.aliyuncs.com
+DOMAIN-SUFFIX,siliconflow.cn
+DOMAIN-SUFFIX,siliconflow.com
+DOMAIN-SUFFIX,doubao.com
+DOMAIN-SUFFIX,volcengine.com
+DOMAIN-SUFFIX,volces.com
+DOMAIN-SUFFIX,bigmodel.cn
+DOMAIN-SUFFIX,zhipuai.cn
+DOMAIN-SUFFIX,stepfun.com
+DOMAIN-SUFFIX,minimax.io
+DOMAIN-SUFFIX,minimaxi.com
+DOMAIN-SUFFIX,baichuan-ai.com
+DOMAIN-SUFFIX,lingyiwanwu.com
+DOMAIN-SUFFIX,01.ai
+DOMAIN-SUFFIX,hunyuan.tencent.com
+DOMAIN-SUFFIX,qianfan.baidubce.com
+DOMAIN-SUFFIX,ernie.baidu.com
+DOMAIN-SUFFIX,spark.xfyun.cn
+DOMAIN-SUFFIX,xfyun.cn
+DOMAIN-SUFFIX,trae.ai
+DOMAIN-SUFFIX,trae.com.cn
+DOMAIN-SUFFIX,qoder.com
+DOMAIN-SUFFIX,codebuddy.cn
+DOMAIN-SUFFIX,codebuddy.ai
+DOMAIN-SUFFIX,aider.chat
+DOMAIN-SUFFIX,parasail.io
+DOMAIN-SUFFIX,lambdalabs.com
+DOMAIN-SUFFIX,klingai.com
+DOMAIN-SUFFIX,kling.ai
+DOMAIN-SUFFIX,hailuoai.video
+DOMAIN-SUFFIX,playht.com
+DOMAIN-SUFFIX,consensus.app
+DOMAIN-SUFFIX,elicit.com
+DOMAIN-SUFFIX,tome.app
+DOMAIN-SUFFIX,janitorai.com
+DOMAIN-SUFFIX,spicychat.ai
+DOMAIN-SUFFIX,xingchiapi.com
+DOMAIN-SUFFIX,omniai.cc
+DOMAIN-SUFFIX,keyruo.com
+DOMAIN-SUFFIX,solare.cc
+DOMAIN,api.tokenlab.amd.com
+DOMAIN,tokenlab.amd.com
 DOMAIN-KEYWORD,bedrock
 DOMAIN-KEYWORD,bedrock-runtime
 DOMAIN-KEYWORD,chatgpt-async-webps
