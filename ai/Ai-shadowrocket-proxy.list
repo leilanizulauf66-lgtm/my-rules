@@ -2,7 +2,7 @@
 # AUTHOR: leilanizulauf66-lgtm
 # REPO: https://github.com/leilanizulauf66-lgtm/my-rules
 # UPDATED: 2026-12-04
-# TOTAL: 514
+# TOTAL: 522
 # 说明: 适用于 Egern 的 AI 分流规则集,远程 rule_set 引用,policy 指向 AI 策略组
 # 数据来源: OverseasAI (viewer12), 上游 blackmatrix7/ios_rule_script
 
@@ -529,3 +529,11 @@ IP-CIDR,64.23.132.171/32,no-resolve
 # ======== ASN (2) ========
 IP-ASN,AS14061,no-resolve
 IP-ASN,AS20473,no-resolve
+DOMAIN,api.githubcopilot.com
+DOMAIN,api.jetbrains.ai
+DOMAIN,api.nvidia.com
+DOMAIN,api.statsig.com
+DOMAIN,auth.grazie.ai
+DOMAIN,integrate.api.nvidia.com
+DOMAIN-SUFFIX,business.gemini.google
+DOMAIN-SUFFIX,windsurf-telemetry.codeium.com

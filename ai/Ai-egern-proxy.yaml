@@ -1,7 +1,7 @@
 # NAME: AI 分流「AIGC」规则 (Egern YAML)
 # AUTHOR: leilanizulauf66-lgtm
 # REPO: https://github.com/leilanizulauf66-lgtm/my-rules
-# TOTAL: 514
+# TOTAL: 522
 # 说明: Egern 原生 YAML 规则集,远程 rule_set 引用,policy 指向 AI 策略组,由 ai/Ai-shadowrocket-proxy.list 同步生成
 # 数据来源: OverseasAI (viewer12), 上游 blackmatrix7/ios_rule_script
 no_resolve: true
@@ -87,6 +87,12 @@ domain_set:
 - www.bing.com
 - api.tokenlab.amd.com
 - tokenlab.amd.com
+- api.githubcopilot.com
+- api.jetbrains.ai
+- api.nvidia.com
+- api.statsig.com
+- auth.grazie.ai
+- integrate.api.nvidia.com
 domain_suffix_set:
 - abacus.ai
 - agentclientprotocol.com
@@ -508,6 +514,8 @@ domain_suffix_set:
 - omniai.cc
 - keyruo.com
 - solare.cc
+- business.gemini.google
+- windsurf-telemetry.codeium.com
 domain_keyword_set:
 - bedrock
 - bedrock-runtime
