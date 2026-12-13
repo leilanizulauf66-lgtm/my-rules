@@ -1,5 +1,5 @@
 name: "中国移动去广告"
-description: "v3：拦截开屏/弹窗广告接口（explorePage、init/startInit、getAdverList、dropsAdver、homepagePopup、detainment、facePopup、livePopup、emotionMarket、积分商城广告位）+ 开屏资源目录 + 移动广告 SDK/埋点域名，返回空响应。需开启 MITM 并信任证书。装好后须强退中国移动 App 并清缓存再冷启动测试，旧开屏素材有缓存。首页轮播为加密接口下发，本模块拦接口级广告，轮播楼层可能仍在。"
+description: "v4：拦截开屏/弹窗广告接口（explorePage、init/startInit、getAdverList、dropsAdver、homepagePopup、detainment、facePopup、livePopup、emotionMarket、积分商城广告位）+ 开屏资源目录 + 移动广告 SDK/埋点域名，返回空响应。需开启 MITM 并信任证书。装好后须强退中国移动 App 并清缓存再冷启动测试，旧开屏素材有缓存。首页轮播为加密接口下发，本模块拦接口级广告，轮播楼层可能仍在。"
 author: "Muse"
 icon: "shield.fill"
 mitm:
@@ -9,6 +9,7 @@ mitm:
     - "app.10086.cn"
     - "app.jf.10086.cn"
     - "res.app.coc.10086.cn"
+    - "res.coc.10086.cn"
 rules:
   - domain_suffix:
       match: "ad.mcloud.139.com"
@@ -57,5 +58,8 @@ map_locals:
     status_code: 200
     body: "{}"
   - match: "^https?://(client|h)\\.app\\.coc\\.10086\\.cn/biz-orange/DA/baseServiceFunction/getAdverList(\\?.*)?$"
+    status_code: 200
+    body: "{}"
+  - match: "^https?://res\\.coc\\.10086\\.cn/.*prd-mgcenter/"
     status_code: 200
     body: "{}"
