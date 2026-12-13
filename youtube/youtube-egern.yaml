@@ -1,0 +1,32 @@
+# NAME: YouTube 规则 (Egern YAML)
+# AUTHOR: leilanizulauf66-lgtm
+# REPO: https://github.com/leilanizulauf66-lgtm/my-rules
+# SOURCE: Repcz/Tool + blackmatrix7 补齐 (各国域名由关键词 youtube 覆盖)
+# TOTAL: 22
+no_resolve: true
+domain_set:
+- youtubei.googleapis.com
+- yt3.ggpht.com
+domain_keyword_set:
+- youtube
+domain_suffix_set:
+- googlevideo.com
+- gvt1.com
+- gvt2.com
+- ggpht.cn
+- ggpht.com
+- video.google.com
+- withyoutube.com
+- youtu.be
+- youtube-nocookie.com
+- youtube.com
+- youtubeeducation.com
+- youtubegaming.com
+- youtubekids.com
+- yt.be
+- ytimg.com
+- youtube.googleapis.com
+- youtubeembeddedplayer.googleapis.com
+ip_cidr_set:
+- 172.110.32.0/21
+- 216.73.80.0/20
