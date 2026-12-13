@@ -1,10 +1,40 @@
 name: "中国移动去广告"
-description: "拦截中国移动开屏广告资源目录 res.app.coc.10086.cn/qwhdcdn_cmcc-cs_cn/prd-mgcenter/，返回空响应。需 MITM 并信任证书。首页广告为服务器下发楼层，代理层只能拦开屏资源。"
+description: "v2：拦截开屏/弹窗广告接口（explorePage、dropsAdver、homepagePopup、detainment、facePopup、livePopup、emotionMarket、积分商城广告位）+ 开屏资源目录 + 移动广告 SDK/埋点域名，返回空响应。需开启 MITM 并信任证书。装好后须强退中国移动 App 并清缓存再冷启动测试，旧开屏素材有缓存。首页轮播为加密接口下发，本模块拦接口级广告，轮播楼层可能仍在。"
 author: "Muse"
+icon: "shield.fill"
 mitm:
   hostnames:
+    - "client.app.coc.10086.cn"
+    - "h.app.coc.10086.cn"
+    - "app.10086.cn"
+    - "app.jf.10086.cn"
     - "res.app.coc.10086.cn"
+rules:
+  - domain_suffix:
+      match: "ad.mcloud.139.com"
+      policy: REJECT
+  - domain_suffix:
+      match: "cmicapm.com"
+      policy: REJECT
+  - domain_suffix:
+      match: "jiguang.coc.10086.cn"
+      policy: REJECT
+  - domain_suffix:
+      match: "yxfk.market.chinamobile.com"
+      policy: REJECT
+  - domain_suffix:
+      match: "mtm.online-cmcc.cn"
+      policy: REJECT
 map_locals:
+  - match: "^https?://(client\\.app\\.coc|app)\\.10086\\.cn/biz-orange/(DN|DA)/(explorePage/.*|emotionMarket)(\\?.*)?$"
+    status_code: 200
+    body: "{}"
+  - match: "^https?://client\\.app\\.coc\\.10086\\.cn/biz-orange/(DN/(dropsAdver.*|homepagePopup/getSortInfo|homePage/getPopupInfo|detainment/.*)|DH/(detainment/.*|facePopup/.*|livePopup/.*)|DA/liveSuspension/getPageCode)(\\?.*)?$"
+    status_code: 200
+    body: "{}"
+  - match: "^https?://app\\.jf\\.10086\\.cn/cmcc-h5-shop/cms/(advertisePosition|advertisePage|globalIcon)(\\?.*)?$"
+    status_code: 200
+    body: "{}"
   - match: "^https?://res\\.app\\.coc\\.10086\\.cn/qwhdcdn_cmcc-cs_cn/prd-mgcenter/"
     status_code: 200
     body: "{}"
