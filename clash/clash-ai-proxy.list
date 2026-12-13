@@ -1,10 +1,5 @@
-# NAME: AI 分流「AIGC」规则 (Clash/mihomo classical)
-# AUTHOR: leilanizulauf66-lgtm
-# REPO: https://github.com/leilanizulauf66-lgtm/my-rules
-# SOURCE: ai/Ai-shadowrocket-proxy.list
-# TOTAL: 558
-# 说明: Clash Verge / mihomo rule-providers classical 格式,behavior: classical, format: text
-
+# clash-ai-proxy.list synced from ai/Ai-shadowrocket-proxy.list 2026-12-13
+# TOTAL: 521
 DOMAIN,ai-gateway.vercel.sh
 DOMAIN,ai.google.dev
 DOMAIN,aicode.googleapis.com
@@ -15,14 +10,9 @@ DOMAIN,alkalimakersuite-pa.clients6.google.com
 DOMAIN,antigravity-pa.googleapis.com
 DOMAIN,antigravity.googleapis.com
 DOMAIN,api.cloudflare.com
-DOMAIN,api.githubcopilot.com
-DOMAIN,api.jetbrains.ai
 DOMAIN,api.msn.com
 DOMAIN,api.ngc.nvidia.com
-DOMAIN,api.nvidia.com
-DOMAIN,api.statsig.com
 DOMAIN,assets.msn.com
-DOMAIN,auth.grazie.ai
 DOMAIN,auth.meta.com
 DOMAIN,aws-language-servers.us-east-1.amazonaws.com
 DOMAIN,aws-toolkit-language-servers.amazonaws.com
@@ -61,7 +51,6 @@ DOMAIN,identitytoolkit.googleapis.com
 DOMAIN,idetoolkits-hostedfiles.amazonaws.com
 DOMAIN,idetoolkits.amazonwebservices.com
 DOMAIN,in.appcenter.ms
-DOMAIN,integrate.api.nvidia.com
 DOMAIN,labstailwind.pa.googleapis.com
 DOMAIN,location.microsoft.com
 DOMAIN,makersuite.google.com
@@ -140,7 +129,6 @@ DOMAIN-SUFFIX,braintrust.dev
 DOMAIN-SUFFIX,brightdata.com
 DOMAIN-SUFFIX,browserbase.com
 DOMAIN-SUFFIX,browserless.io
-DOMAIN-SUFFIX,business.gemini.google
 DOMAIN-SUFFIX,captions.ai
 DOMAIN-SUFFIX,cartesia.ai
 DOMAIN-SUFFIX,cerebras.ai
@@ -399,7 +387,6 @@ DOMAIN-SUFFIX,qodo.ai
 DOMAIN-SUFFIX,qpoe.com
 DOMAIN-SUFFIX,quillbot.com
 DOMAIN-SUFFIX,read.ai
-DOMAIN-SUFFIX,recaptcha.net
 DOMAIN-SUFFIX,recraft.ai
 DOMAIN-SUFFIX,refact.ai
 DOMAIN-SUFFIX,reka.ai
@@ -474,7 +461,6 @@ DOMAIN-SUFFIX,watsonx.ai
 DOMAIN-SUFFIX,weaviate.io
 DOMAIN-SUFFIX,wellsaid.io
 DOMAIN-SUFFIX,wellsaidlabs.com
-DOMAIN-SUFFIX,windsurf-telemetry.codeium.com
 DOMAIN-SUFFIX,windsurf.ai
 DOMAIN-SUFFIX,windsurf.build
 DOMAIN-SUFFIX,windsurf.com
@@ -490,6 +476,30 @@ DOMAIN-SUFFIX,youmind.com
 DOMAIN-SUFFIX,youmind.site
 DOMAIN-SUFFIX,zed.dev
 DOMAIN-SUFFIX,zenrows.com
+DOMAIN-SUFFIX,moonshot.ai
+DOMAIN-SUFFIX,siliconflow.com
+DOMAIN-SUFFIX,minimax.io
+DOMAIN-SUFFIX,01.ai
+DOMAIN-SUFFIX,trae.ai
+DOMAIN-SUFFIX,qoder.com
+DOMAIN-SUFFIX,codebuddy.ai
+DOMAIN-SUFFIX,aider.chat
+DOMAIN-SUFFIX,parasail.io
+DOMAIN-SUFFIX,lambdalabs.com
+DOMAIN-SUFFIX,kling.ai
+DOMAIN-SUFFIX,hailuoai.video
+DOMAIN-SUFFIX,playht.com
+DOMAIN-SUFFIX,consensus.app
+DOMAIN-SUFFIX,elicit.com
+DOMAIN-SUFFIX,tome.app
+DOMAIN-SUFFIX,janitorai.com
+DOMAIN-SUFFIX,spicychat.ai
+DOMAIN-SUFFIX,xingchiapi.com
+DOMAIN-SUFFIX,omniai.cc
+DOMAIN-SUFFIX,keyruo.com
+DOMAIN-SUFFIX,solare.cc
+DOMAIN,api.tokenlab.amd.com
+DOMAIN,tokenlab.amd.com
 DOMAIN-KEYWORD,bedrock
 DOMAIN-KEYWORD,bedrock-runtime
 DOMAIN-KEYWORD,chatgpt-async-webps
@@ -499,69 +509,15 @@ DOMAIN-KEYWORD,generativeai
 DOMAIN-KEYWORD,generativelanguage
 DOMAIN-KEYWORD,openai
 DOMAIN-KEYWORD,openaicom-api
-DOMAIN-KEYWORD,paypal
-DOMAIN-KEYWORD,stripe
 IP-CIDR,24.199.123.28/32,no-resolve
 IP-CIDR,64.23.132.171/32,no-resolve
 IP-ASN,AS14061,no-resolve
 IP-ASN,AS20473,no-resolve
-
-# ======== 2026-12-12 AI 主流服务补全 (来源: MetaCubeX/meta-rules-dat geosite + blackmatrix7/ios_rule_script + 官方域名核对) 新增 58 条 ========
-DOMAIN,appsgenaiserver-pa.clients.google.com
-DOMAIN,appsgenaiserver-pa.clients6.google.com
-DOMAIN,appsgenaiserver-pa.googleapis.com
-DOMAIN,openaiassets.blob.core.windows.net
-DOMAIN,production-copilot-host-westus.webpubsub.azure.com
-DOMAIN-SUFFIX,aicode.googleapis.com
-DOMAIN-SUFFIX,aida.googleapis.com
-DOMAIN-SUFFIX,aider.chat
-DOMAIN-SUFFIX,aisandbox-pa.googleapis.com
-DOMAIN-SUFFIX,ant.dev
-DOMAIN-SUFFIX,anthropic.team
-DOMAIN-SUFFIX,antspace.dev
-DOMAIN-SUFFIX,bing.com
-DOMAIN-SUFFIX,blackbox.ai
-DOMAIN-SUFFIX,chatbotclaude.com
-DOMAIN-SUFFIX,clau.de
-DOMAIN-SUFFIX,claude.app
-DOMAIN-SUFFIX,claude.new
-DOMAIN-SUFFIX,claudeacademy.com
-DOMAIN-SUFFIX,claudepages.dev
-DOMAIN-SUFFIX,claudestudio.com
-DOMAIN-SUFFIX,cody.dev
-DOMAIN-SUFFIX,consensus.app
-DOMAIN-SUFFIX,copilot.microsoft.com
-DOMAIN-SUFFIX,elevenlabsusercontent.com
-DOMAIN-SUFFIX,elicit.com
-DOMAIN-SUFFIX,exafunction.com
-DOMAIN-SUFFIX,geller-pa.googleapis.com
-DOMAIN-SUFFIX,gemini.gstatic.com
-DOMAIN-SUFFIX,gemma.ai
-DOMAIN-SUFFIX,generativelanguage.googleapis.com
-DOMAIN-SUFFIX,grok.x.com
-DOMAIN-SUFFIX,grokbot.com
-DOMAIN-SUFFIX,hailuoai.video
-DOMAIN-SUFFIX,klingai.com
-DOMAIN-SUFFIX,labstailwind.pa.googleapis.com
-DOMAIN-SUFFIX,lovo.ai
-DOMAIN-SUFFIX,magnific.ai
-DOMAIN-SUFFIX,makersuite.google.com
-DOMAIN-SUFFIX,napkin.ai
-DOMAIN-SUFFIX,naturalreaders.com
-DOMAIN-SUFFIX,openai.org
-DOMAIN-SUFFIX,openaimerge.com
-DOMAIN-SUFFIX,reflect.app
-DOMAIN-SUFFIX,researchrabbit.ai
-DOMAIN-SUFFIX,robinfrontend-pa.googleapis.com
-DOMAIN-SUFFIX,scite.ai
-DOMAIN-SUFFIX,searchgpt.com
-DOMAIN-SUFFIX,semantic-scholar.org
-DOMAIN-SUFFIX,semanticscholar.org
-DOMAIN-SUFFIX,slidesai.io
-DOMAIN-SUFFIX,stackblitz.com
-DOMAIN-SUFFIX,tome.app
-DOMAIN-SUFFIX,vercel.ai
-DOMAIN-SUFFIX,wellsaid.com
-DOMAIN-SUFFIX,whimsical.com
-IP-ASN,14061,no-resolve
-IP-ASN,20473,no-resolve
+DOMAIN,api.githubcopilot.com
+DOMAIN,api.jetbrains.ai
+DOMAIN,api.nvidia.com
+DOMAIN,api.statsig.com
+DOMAIN,auth.grazie.ai
+DOMAIN,integrate.api.nvidia.com
+DOMAIN-SUFFIX,business.gemini.google
+DOMAIN-SUFFIX,windsurf-telemetry.codeium.com

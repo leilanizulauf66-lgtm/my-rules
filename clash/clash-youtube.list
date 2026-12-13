@@ -1,10 +1,8 @@
-# NAME: YouTube 规则集 (Clash/mihomo classical)
-# AUTHOR: leilanizulauf66-lgtm
-# REPO: https://github.com/leilanizulauf66-lgtm/my-rules
-# SOURCE: blackmatrix7/ios_rule_script rule/Clash/YouTube
-# UPDATED: 2026-12-12
-# TOTAL: 183
-
+# clash-youtube.list synced from youtube/youtube-shadowrocket.list 2026-12-13
+# TOTAL: 184
+DOMAIN,youtubei.googleapis.com
+DOMAIN,yt3.ggpht.com
+DOMAIN-KEYWORD,youtube
 DOMAIN-SUFFIX,ggpht.cn
 DOMAIN-SUFFIX,ggpht.com
 DOMAIN-SUFFIX,googlevideo.com
@@ -184,7 +182,5 @@ DOMAIN-SUFFIX,youtubekids.com
 DOMAIN-SUFFIX,youtubemobilesupport.com
 DOMAIN-SUFFIX,yt.be
 DOMAIN-SUFFIX,ytimg.com
-DOMAIN-KEYWORD,youtube
 IP-CIDR,172.110.32.0/21,no-resolve
 IP-CIDR,216.73.80.0/20,no-resolve
-IP-CIDR6,2620:120:e000::/40,no-resolve
