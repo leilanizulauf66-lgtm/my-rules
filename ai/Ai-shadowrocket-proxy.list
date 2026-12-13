@@ -2,11 +2,11 @@
 # AUTHOR: leilanizulauf66-lgtm
 # REPO: https://github.com/leilanizulauf66-lgtm/my-rules
 # UPDATED: 2026-12-04
-# TOTAL: 499
+# TOTAL: 490
 # 说明: 适用于 Egern 的 AI 分流规则集,远程 rule_set 引用,policy 指向 AI 策略组
 # 数据来源: OverseasAI (viewer12), 上游 blackmatrix7/ios_rule_script
 
-# ======== 精确域名 (85) ========
+# ======== 精确域名 (79) ========
 DOMAIN,ai-gateway.vercel.sh
 DOMAIN,ai.google.dev
 DOMAIN,aicode.googleapis.com
@@ -17,14 +17,9 @@ DOMAIN,alkalimakersuite-pa.clients6.google.com
 DOMAIN,antigravity-pa.googleapis.com
 DOMAIN,antigravity.googleapis.com
 DOMAIN,api.cloudflare.com
-DOMAIN,api.githubcopilot.com
-DOMAIN,api.jetbrains.ai
 DOMAIN,api.msn.com
 DOMAIN,api.ngc.nvidia.com
-DOMAIN,api.nvidia.com
-DOMAIN,api.statsig.com
 DOMAIN,assets.msn.com
-DOMAIN,auth.grazie.ai
 DOMAIN,auth.meta.com
 DOMAIN,aws-language-servers.us-east-1.amazonaws.com
 DOMAIN,aws-toolkit-language-servers.amazonaws.com
@@ -63,7 +58,6 @@ DOMAIN,identitytoolkit.googleapis.com
 DOMAIN,idetoolkits-hostedfiles.amazonaws.com
 DOMAIN,idetoolkits.amazonwebservices.com
 DOMAIN,in.appcenter.ms
-DOMAIN,integrate.api.nvidia.com
 DOMAIN,labstailwind.pa.googleapis.com
 DOMAIN,location.microsoft.com
 DOMAIN,makersuite.google.com
@@ -144,7 +138,6 @@ DOMAIN-SUFFIX,braintrust.dev
 DOMAIN-SUFFIX,brightdata.com
 DOMAIN-SUFFIX,browserbase.com
 DOMAIN-SUFFIX,browserless.io
-DOMAIN-SUFFIX,business.gemini.google
 DOMAIN-SUFFIX,captions.ai
 DOMAIN-SUFFIX,cartesia.ai
 DOMAIN-SUFFIX,cerebras.ai
@@ -478,7 +471,6 @@ DOMAIN-SUFFIX,watsonx.ai
 DOMAIN-SUFFIX,weaviate.io
 DOMAIN-SUFFIX,wellsaid.io
 DOMAIN-SUFFIX,wellsaidlabs.com
-DOMAIN-SUFFIX,windsurf-telemetry.codeium.com
 DOMAIN-SUFFIX,windsurf.ai
 DOMAIN-SUFFIX,windsurf.build
 DOMAIN-SUFFIX,windsurf.com
@@ -505,8 +497,6 @@ DOMAIN-KEYWORD,generativeai
 DOMAIN-KEYWORD,generativelanguage
 DOMAIN-KEYWORD,openai
 DOMAIN-KEYWORD,openaicom-api
-DOMAIN-KEYWORD,paypal
-DOMAIN-KEYWORD,stripe
 
 # ======== IP 段 (2) ========
 IP-CIDR,24.199.123.28/32,no-resolve

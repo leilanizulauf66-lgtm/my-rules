@@ -1,7 +1,7 @@
 # NAME: AI 分流「AIGC」规则 (Egern YAML)
 # AUTHOR: leilanizulauf66-lgtm
 # REPO: https://github.com/leilanizulauf66-lgtm/my-rules
-# TOTAL: 500
+# TOTAL: 490
 # 说明: Egern 原生 YAML 规则集,远程 rule_set 引用,policy 指向 AI 策略组,由 ai/Ai-shadowrocket-proxy.list 同步生成
 # 数据来源: OverseasAI (viewer12), 上游 blackmatrix7/ios_rule_script
 no_resolve: true
@@ -16,14 +16,9 @@ domain_set:
 - antigravity-pa.googleapis.com
 - antigravity.googleapis.com
 - api.cloudflare.com
-- api.githubcopilot.com
-- api.jetbrains.ai
 - api.msn.com
 - api.ngc.nvidia.com
-- api.nvidia.com
-- api.statsig.com
 - assets.msn.com
-- auth.grazie.ai
 - auth.meta.com
 - aws-language-servers.us-east-1.amazonaws.com
 - aws-toolkit-language-servers.amazonaws.com
@@ -62,7 +57,6 @@ domain_set:
 - idetoolkits-hostedfiles.amazonaws.com
 - idetoolkits.amazonwebservices.com
 - in.appcenter.ms
-- integrate.api.nvidia.com
 - labstailwind.pa.googleapis.com
 - location.microsoft.com
 - makersuite.google.com
@@ -142,7 +136,6 @@ domain_suffix_set:
 - brightdata.com
 - browserbase.com
 - browserless.io
-- business.gemini.google
 - captions.ai
 - cartesia.ai
 - cerebras.ai
@@ -476,7 +469,6 @@ domain_suffix_set:
 - weaviate.io
 - wellsaid.io
 - wellsaidlabs.com
-- windsurf-telemetry.codeium.com
 - windsurf.ai
 - windsurf.build
 - windsurf.com
@@ -502,8 +494,6 @@ domain_keyword_set:
 - generativelanguage
 - openai
 - openaicom-api
-- paypal
-- stripe
 ip_cidr_set:
 - 24.199.123.28/32
 - 64.23.132.171/32

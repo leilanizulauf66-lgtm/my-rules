@@ -1,17 +1,10 @@
 # NAME: 代理规则 (Egern YAML)
 # AUTHOR: leilanizulauf66-lgtm
 # REPO: https://github.com/leilanizulauf66-lgtm/my-rules
-# TOTAL: 44
+# TOTAL: 37
 # 说明: Egern 原生 YAML 规则集,由 proxy/proxy-shadowrocket.list 同步生成
 no_resolve: true
 domain_set:
-- stripchat.global
-- mavrtracktor.com
-- sacfedge.com
-- doppiocdn.org
-- doppiocdn.com
-- growcdnssedge.com
-- stripchat.com
 - github.com
 domain_suffix_set:
 - stripchat.com
