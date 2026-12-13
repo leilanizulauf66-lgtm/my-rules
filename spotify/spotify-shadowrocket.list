@@ -1,7 +1,7 @@
 # NAME: Spotify 规则 (Shadowrocket)
 # AUTHOR: leilanizulauf66-lgtm
 # SOURCE: Repcz/Tool Egern Spotify
-# TOTAL: 19
+# TOTAL: 32
 DOMAIN-KEYWORD,-spotify-com
 DOMAIN-SUFFIX,audio-ak-spotify-com.akamaized.net
 DOMAIN-SUFFIX,byspotify.com
@@ -21,3 +21,16 @@ DOMAIN-SUFFIX,spotifycodes.com
 DOMAIN-SUFFIX,spotifyforbrands.com
 DOMAIN-SUFFIX,spotifyjobs.com
 IP-CIDR,35.186.224.47/32,no-resolve
+DOMAIN,audio4-ak-spotify-com.akamaized.net
+DOMAIN,cdn-spotify-experiments.conductrics.com
+DOMAIN,heads-ak-spotify-com.akamaized.net
+DOMAIN,spotify.com.edgesuite.net
+DOMAIN,spotify.map.fastly.net
+DOMAIN,spotify.map.fastlylb.net
+DOMAIN-SUFFIX,spotifynewsroom.jp
+DOMAIN-SUFFIX,spotilocal.com
+DOMAIN-SUFFIX,tospotify.com
+DOMAIN-SUFFIX,lifeatspotify.com
+DOMAIN-SUFFIX,spotify.link
+DOMAIN-SUFFIX,spotifyforvendors.com
+IP-CIDR,104.154.127.126/32,no-resolve
