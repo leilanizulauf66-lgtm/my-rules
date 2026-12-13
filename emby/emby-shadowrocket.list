@@ -1,5 +1,5 @@
 # NAME: Emby (Shadowrocket)
-# TOTAL: 30
+# TOTAL: 31
 DOMAIN,ca.montahd.com
 DOMAIN,cf.miorina.com
 DOMAIN,cf.sfcj.org
@@ -30,3 +30,4 @@ DOMAIN,xying1314.xyz
 DOMAIN,yykx.top
 DOMAIN-SUFFIX,emby.media
 DOMAIN-SUFFIX,mediabrowser.tv
+DOMAIN,qiaoying.riroro.com
