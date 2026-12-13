@@ -1,7 +1,7 @@
 # NAME: 代理规则 (Egern YAML)
 # AUTHOR: leilanizulauf66-lgtm
 # REPO: https://github.com/leilanizulauf66-lgtm/my-rules
-# TOTAL: 64
+# TOTAL: 63
 # 说明: Egern 原生 YAML 规则集,由 proxy/proxy-shadowrocket.list 同步生成
 no_resolve: true
 domain_set:
@@ -22,7 +22,6 @@ domain_suffix_set:
 - de.ftp2.eu.org
 - fr.ftp2.eu.org
 - ch1.ftp2.eu.org
-- vipdc.covh.eu.org
 - javbus.com
 - javdb.com
 - 51jav.com
