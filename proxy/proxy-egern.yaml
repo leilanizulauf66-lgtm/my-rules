@@ -1,7 +1,7 @@
 # NAME: 代理规则 (Egern YAML)
 # AUTHOR: leilanizulauf66-lgtm
 # REPO: https://github.com/leilanizulauf66-lgtm/my-rules
-# TOTAL: 39
+# TOTAL: 35
 # 说明: Egern 原生 YAML 规则集,由 proxy/proxy-shadowrocket.list 同步生成
 no_resolve: true
 domain_set:
@@ -33,10 +33,6 @@ domain_suffix_set:
 - redtube.com
 - chigua.com
 - hermes.com
-- spotify.com
-- scdn.co
-- pscdn.co
-- spotifycdn.com
 domain_keyword_set:
 - tik.porn
 - fyptt
