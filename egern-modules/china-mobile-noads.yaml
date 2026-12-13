@@ -1,5 +1,5 @@
 name: "中国移动去广告"
-description: "v2：拦截开屏/弹窗广告接口（explorePage、dropsAdver、homepagePopup、detainment、facePopup、livePopup、emotionMarket、积分商城广告位）+ 开屏资源目录 + 移动广告 SDK/埋点域名，返回空响应。需开启 MITM 并信任证书。装好后须强退中国移动 App 并清缓存再冷启动测试，旧开屏素材有缓存。首页轮播为加密接口下发，本模块拦接口级广告，轮播楼层可能仍在。"
+description: "v3：拦截开屏/弹窗广告接口（explorePage、init/startInit、getAdverList、dropsAdver、homepagePopup、detainment、facePopup、livePopup、emotionMarket、积分商城广告位）+ 开屏资源目录 + 移动广告 SDK/埋点域名，返回空响应。需开启 MITM 并信任证书。装好后须强退中国移动 App 并清缓存再冷启动测试，旧开屏素材有缓存。首页轮播为加密接口下发，本模块拦接口级广告，轮播楼层可能仍在。"
 author: "Muse"
 icon: "shield.fill"
 mitm:
@@ -25,6 +25,21 @@ rules:
   - domain_suffix:
       match: "mtm.online-cmcc.cn"
       policy: REJECT
+  - domain_suffix:
+      match: "gdt.qq.com"
+      policy: REJECT
+  - domain_suffix:
+      match: "e.qq.com"
+      policy: REJECT
+  - domain_suffix:
+      match: "pangolin-sdk-toutiao.com"
+      policy: REJECT
+  - domain_suffix:
+      match: "pglstatp-toutiao.com"
+      policy: REJECT
+  - domain_suffix:
+      match: "bytegoofy.com"
+      policy: REJECT
 map_locals:
   - match: "^https?://(client\\.app\\.coc|app)\\.10086\\.cn/biz-orange/(DN|DA)/(explorePage/.*|emotionMarket)(\\?.*)?$"
     status_code: 200
@@ -36,5 +51,11 @@ map_locals:
     status_code: 200
     body: "{}"
   - match: "^https?://res\\.app\\.coc\\.10086\\.cn/qwhdcdn_cmcc-cs_cn/prd-mgcenter/"
+    status_code: 200
+    body: "{}"
+  - match: "^https?://client\\.app\\.coc\\.10086\\.cn/biz-orange/DN/init/startInit(\\?.*)?$"
+    status_code: 200
+    body: "{}"
+  - match: "^https?://(client|h)\\.app\\.coc\\.10086\\.cn/biz-orange/DA/baseServiceFunction/getAdverList(\\?.*)?$"
     status_code: 200
     body: "{}"
