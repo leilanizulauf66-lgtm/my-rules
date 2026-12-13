@@ -1,7 +1,7 @@
 # NAME: 直连规则 (Egern YAML)
 # AUTHOR: leilanizulauf66-lgtm
 # REPO: https://github.com/leilanizulauf66-lgtm/my-rules
-# TOTAL: 56
+# TOTAL: 83
 # 说明: Egern 原生 YAML 规则集,由 direct/shadowrocket-direct.list 同步生成
 no_resolve: true
 domain_set:
@@ -62,3 +62,30 @@ domain_suffix_set:
 - qpic.cn
 - bdstatic.com
 - 9ddm.com
+- bilibili.com
+- bilivideo.com
+- hdslb.com
+- qq.com
+- tencent.com
+- wechat.com
+- taobao.com
+- tmall.com
+- alicdn.com
+- alipay.com
+- jd.com
+- pinduoduo.com
+- meituan.com
+- ele.me
+- ctrip.com
+- baidu.com
+- zhihu.com
+- weibo.com
+- xiaohongshu.com
+- xhscdn.com
+- 163.com
+- iqiyi.com
+- youku.com
+- mgtv.com
+- apple.com.cn
+- microsoft.com.cn
+- cn
