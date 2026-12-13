@@ -1,7 +1,7 @@
 # NAME: TikTok 规则 (Shadowrocket)
 # AUTHOR: leilanizulauf66-lgtm
 # SOURCE: Repcz/Tool + blackmatrix7 合并补齐
-# TOTAL: 93
+# TOTAL: 92
 DOMAIN,api.snapkit.com
 DOMAIN,cocacola.co.jp
 DOMAIN,courses.snapsolve.com
@@ -49,13 +49,11 @@ DOMAIN-SUFFIX,capcut.com
 DOMAIN-SUFFIX,ibytedtos.com
 DOMAIN-SUFFIX,ibyteimg.com
 DOMAIN-SUFFIX,ipstatp.com
-DOMAIN-SUFFIX,isnssdk.com
 DOMAIN-SUFFIX,muscdn.com
 DOMAIN-SUFFIX,musemuse.cn
 DOMAIN-SUFFIX,musical.ly
 DOMAIN-SUFFIX,pstatp.com
 DOMAIN-SUFFIX,sgpstatp.com
-DOMAIN-SUFFIX,sgsnssdk.com
 DOMAIN-SUFFIX,tik-tokapi.com
 DOMAIN-SUFFIX,tiktok-usts.net
 DOMAIN-SUFFIX,tiktok.com
@@ -91,7 +89,6 @@ DOMAIN-SUFFIX,capcutapi.com
 DOMAIN-SUFFIX,capcutapi.us
 DOMAIN-SUFFIX,capcutstatic.com
 DOMAIN-SUFFIX,marscode.com
-DOMAIN-SUFFIX,snssdk.com
 DOMAIN-SUFFIX,ttwebview.com
 IP-ASN,11983,no-resolve
 IP-ASN,138699,no-resolve

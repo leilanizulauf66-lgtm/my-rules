@@ -2,7 +2,7 @@
 # AUTHOR: leilanizulauf66-lgtm
 # REPO: https://github.com/leilanizulauf66-lgtm/my-rules
 # SOURCE: Repcz/Tool + blackmatrix7 合并补齐
-# TOTAL: 93
+# TOTAL: 92
 no_resolve: true
 domain_set:
 - api.snapkit.com
@@ -54,13 +54,11 @@ domain_suffix_set:
 - ibytedtos.com
 - ibyteimg.com
 - ipstatp.com
-- isnssdk.com
 - muscdn.com
 - musemuse.cn
 - musical.ly
 - pstatp.com
 - sgpstatp.com
-- sgsnssdk.com
 - tik-tokapi.com
 - tiktok-usts.net
 - tiktok.com
@@ -96,7 +94,6 @@ domain_suffix_set:
 - capcutapi.us
 - capcutstatic.com
 - marscode.com
-- snssdk.com
 - ttwebview.com
 asn_set:
 - '11983'

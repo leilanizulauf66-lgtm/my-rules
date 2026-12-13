@@ -1,7 +1,7 @@
 # NAME: AI 分流「AIGC」规则 (Egern YAML)
 # AUTHOR: leilanizulauf66-lgtm
 # REPO: https://github.com/leilanizulauf66-lgtm/my-rules
-# TOTAL: 522
+# TOTAL: 521
 # 说明: Egern 原生 YAML 规则集,远程 rule_set 引用,policy 指向 AI 策略组,由 ai/Ai-shadowrocket-proxy.list 同步生成
 # 数据来源: OverseasAI (viewer12), 上游 blackmatrix7/ios_rule_script
 no_resolve: true
@@ -402,7 +402,6 @@ domain_suffix_set:
 - qpoe.com
 - quillbot.com
 - read.ai
-- recaptcha.net
 - recraft.ai
 - refact.ai
 - reka.ai

@@ -2,7 +2,7 @@
 # AUTHOR: leilanizulauf66-lgtm
 # REPO: https://github.com/leilanizulauf66-lgtm/my-rules
 # UPDATED: 2026-12-04
-# TOTAL: 522
+# TOTAL: 521
 # 说明: 适用于 Egern 的 AI 分流规则集,远程 rule_set 引用,policy 指向 AI 策略组
 # 数据来源: OverseasAI (viewer12), 上游 blackmatrix7/ios_rule_script
 
@@ -396,7 +396,6 @@ DOMAIN-SUFFIX,qodo.ai
 DOMAIN-SUFFIX,qpoe.com
 DOMAIN-SUFFIX,quillbot.com
 DOMAIN-SUFFIX,read.ai
-DOMAIN-SUFFIX,recaptcha.net
 DOMAIN-SUFFIX,recraft.ai
 DOMAIN-SUFFIX,refact.ai
 DOMAIN-SUFFIX,reka.ai

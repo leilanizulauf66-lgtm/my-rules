@@ -2,7 +2,7 @@
 # AUTHOR: leilanizulauf66-lgtm
 # REPO: https://github.com/leilanizulauf66-lgtm/my-rules
 # SOURCE: blackmatrix7 全量 + Repcz (YouTube 域名已剔除,归 youtube 集)
-# TOTAL: 694
+# TOTAL: 691
 no_resolve: true
 domain_set:
 - voice.telephony.goog
@@ -198,7 +198,6 @@ domain_suffix_set:
 - dataliberation.org
 - debug.com
 - debugproject.com
-- deepmind.com
 - deja.com
 - deps.dev
 - deps.info
@@ -698,7 +697,5 @@ domain_suffix_set:
 - googledrive.com
 - googleusercontent.com
 ip_cidr_set:
-- 172.110.32.0/21
 - 173.194.0.0/16
-- 216.73.80.0/20
 - 74.125.0.0/16
