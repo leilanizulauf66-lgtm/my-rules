@@ -1,5 +1,5 @@
 # NAME: Emby (Egern YAML)
-# TOTAL: 31
+# TOTAL: 32
 no_resolve: true
 domain_set:
 - ca.montahd.com
@@ -31,6 +31,7 @@ domain_set:
 - xying1314.xyz
 - yykx.top
 - qiaoying.riroro.com
+- zxngw-direct.gxwplay.top
 domain_suffix_set:
 - emby.media
 - mediabrowser.tv
