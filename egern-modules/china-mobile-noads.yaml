@@ -1,0 +1,10 @@
+name: "中国移动去广告"
+description: "拦截中国移动开屏广告资源目录 res.app.coc.10086.cn/qwhdcdn_cmcc-cs_cn/prd-mgcenter/，返回空响应。需 MITM 并信任证书。首页广告为服务器下发楼层，代理层只能拦开屏资源。"
+author: "Muse"
+mitm:
+  hostnames:
+    - "res.app.coc.10086.cn"
+map_locals:
+  - match: "^https?://res\\.app\\.coc\\.10086\\.cn/qwhdcdn_cmcc-cs_cn/prd-mgcenter/"
+    status_code: 200
+    body: "{}"
