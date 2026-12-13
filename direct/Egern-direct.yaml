@@ -1,6 +1,6 @@
 # NAME: direct (Egern YAML)
 # SOURCE: blackmatrix7 China full + custom
-# TOTAL: 3756
+# TOTAL: 3759
 no_resolve: true
 domain_set:
 - qiaoying.riroro.com
@@ -39,6 +39,9 @@ domain_set:
 - weixin.com
 - www.libvideo.com
 - www.yxssp.com
+- goemby.entertang.work
+- emby.taotu.ink
+- emby.dijia.de
 domain_suffix_set:
 - k8v4dh4.app
 - zzzb.tv

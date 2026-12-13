@@ -1,7 +1,7 @@
 # NAME: 代理规则 (Egern YAML)
 # AUTHOR: leilanizulauf66-lgtm
 # REPO: https://github.com/leilanizulauf66-lgtm/my-rules
-# TOTAL: 63
+# TOTAL: 64
 # 说明: Egern 原生 YAML 规则集,由 proxy/proxy-shadowrocket.list 同步生成
 no_resolve: true
 domain_set:
@@ -32,6 +32,7 @@ domain_suffix_set:
 - redtube.com
 - chigua.com
 - hermes.com
+- vipdc.covh.eu.org
 domain_keyword_set:
 - github.io
 - githubusercontent.com

@@ -1,5 +1,5 @@
 # NAME: direct (Shadowrocket)
-# TOTAL: 3756
+# TOTAL: 3759
 DOMAIN,qiaoying.riroro.com
 DOMAIN,zxngw-direct.gxwplay.top
 DOMAIN,play.eoos.top
@@ -3756,3 +3756,6 @@ IP-CIDR,185.188.34.0/24,no-resolve
 IP-CIDR,185.188.35.0/24,no-resolve
 IP-CIDR,203.205.238.0/23,no-resolve
 IP-CIDR,203.205.254.0/23,no-resolve
+DOMAIN,goemby.entertang.work
+DOMAIN,emby.taotu.ink
+DOMAIN,emby.dijia.de
