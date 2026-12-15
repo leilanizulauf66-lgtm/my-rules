@@ -141,28 +141,28 @@ scriptings:
   - http_request:
       name: "Siri 大模型（对话/撰写/视觉）"
       match: "^https://prod-yabuli\\.qianwen\\.com/v1/sessions/responses(?:\\?.*)?$"
-      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/siri-llm-request-v11.js"
-      timeout: 20
+      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/siri-llm-request-v12.js"
+      timeout: 90
       body_required: true
       max_size: 4194304
   - http_request:
       name: "Siri 大模型（账号名）"
       match: "^https://oauth2-open\\.qianwen\\.com/gateway/oauth2/me(?:\\?.*)?$"
-      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/siri-llm-account-v11.js"
+      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/siri-llm-account-v12.js"
       timeout: 30
   - http_request:
       name: "Siri 大模型（画图图片）"
       match: "^https://yabuli-sh-prod\\.oss-cn-shanghai\\.aliyuncs\\.com/yabuli/image-generation/prod/final/siri-llm/[0-9a-f]+\\.(?:png|jpg|webp)(?:\\?.*)?$"
-      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/siri-llm-image-v11.js"
+      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/siri-llm-image-v12.js"
       timeout: 30
   - http_request:
       name: "Siri 大模型（设置面板）"
       match: "^https://oauth2-open\\.qianwen\\.com(?:/gateway/oauth/banned(?:\\?.*)?|/siri-llm/.*)$"
-      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/siri-llm-web-v11.js"
+      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/siri-llm-web-v12.js"
       timeout: 70
       body_required: true
       max_size: 262144
   - generic:
       name: "Siri 大模型（状态）"
-      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/siri-llm-panel-v11.js"
+      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/siri-llm-panel-v12.js"
       timeout: 30
