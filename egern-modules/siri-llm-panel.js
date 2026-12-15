@@ -21,7 +21,7 @@ export default async function (ctx) {
       }
     } catch (e) { /* ignore */ }
     let body = '';
-    try { body = await ctx.request.text(); } catch (e) { body = ''; }
+    try { body = await Promise.race([ctx.request.text(), new Promise(r => setTimeout(() => r(''), 3000))]); } catch (e) { body = ''; }
     g.$request = { url: ctx.request.url, method: ctx.request.method, headers: headers, body: body };
   }
   // $persistentStore -> ctx.storage
@@ -85,7 +85,7 @@ Azure \u6CA1\u6CD5\u5217\u51FA\u90E8\u7F72\uFF0C\u6240\u4EE5\u6CA1\u6709\u300C\u
 `),style:i}}async function Ce(){try{let e=Ie();ue(e.LogLevel);let t=Re(e),o=globalThis.$trigger==="button";t.ok&&o&&fe(await Oe(t,{timeout:Math.min(t.timeout,Ht)}));let r=t.ok?await ye(t,{force:o}):void 0;W(Jt(t,A(),r))}catch(e){N.error(e?.message??e),W({title:Le,content:`\u9762\u677F\u51FA\u9519\u4E86\uFF1A${e?.message??e}`,style:"error"})}}Ce();})();
 
   // ===== 原版脚本结束 =====
-  const result = await donePromise;
+  const result = await Promise.race([donePromise, new Promise(r => setTimeout(() => r({}), 25000))]);
   if (result && result.response) {
     return ctx.respond({ status: result.response.status || 200,
       headers: result.response.headers || {}, body: result.response.body });

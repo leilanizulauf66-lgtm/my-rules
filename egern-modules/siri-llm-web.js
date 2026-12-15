@@ -21,7 +21,7 @@ export default async function (ctx) {
       }
     } catch (e) { /* ignore */ }
     let body = '';
-    try { body = await ctx.request.text(); } catch (e) { body = ''; }
+    try { body = await Promise.race([ctx.request.text(), new Promise(r => setTimeout(() => r(''), 3000))]); } catch (e) { body = ''; }
     g.$request = { url: ctx.request.url, method: ctx.request.method, headers: headers, body: body };
   }
   // $persistentStore -> ctx.storage
@@ -475,7 +475,7 @@ ${Xa}
 <script nonce="${t}">(${sn.toString()})(${JSON.stringify({token:e,app:Ft})});<\/script>`})}var Qo=({heading:e,lines:t,nonce:o})=>Ja({nonce:o,heading:e,lines:t});var Ya="x-siri-token",Qa=["\u56DE\u5230 iOS \u8BBE\u7F6E\uFF0C\u70B9\u5343\u95EE\u7684\u300C\u53CD\u9988\u4E0E\u7533\u8BC9\u300D\u3002","\u4F1A\u91CD\u65B0\u6253\u5F00\u8BBE\u7F6E\u9762\u677F\u3002"],gn=e=>e?.message??String(e);function Za(e){let t=/^https:\/\/[^/?#]+(\/[^?#]*)(?:\?([^#]*))?/.exec(e);if(!t)return{kind:"missing"};let[,o,n=""]=t;return o===ko?{kind:"entry"}:o===ct?{kind:"page",token:/(?:^|&)t=([0-9a-f]+)(?:&|$)/.exec(n)?.[1]??""}:o.startsWith(`${ct}api/`)?{kind:"api",action:o.slice(ct.length+4)}:{kind:"missing"}}var co=(e,t,o)=>({response:{status:e,headers:t,body:o}}),Zo=(e,t,o,n=!1)=>co(e,un(t,{script:n}),o),ht=(e,t)=>co(e,{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"},JSON.stringify(t)),hn=()=>Jo(16);function es(){let e=`https://${qt}${ct}?t=${an()}`;return Be.info("\u5DF2\u8DF3\u8F6C\u5230\u8BBE\u7F6E\u9762\u677F"),co(302,{Location:e,"Cache-Control":"no-store"},"")}function ts(e){let t=hn();return Yo(e)?Zo(200,t,mn({token:e,nonce:t}),!0):(Be.warn("\u9762\u677F\u94FE\u63A5\u5DF2\u8FC7\u671F\u6216\u4EE4\u724C\u4E0D\u5BF9"),Zo(403,t,Qo({heading:"\u94FE\u63A5\u5DF2\u8FC7\u671F",lines:Qa,nonce:t})))}async function os(e,t){if(e.method!=="POST")return ht(405,{ok:!1,error:"\u53EA\u652F\u6301 POST\u3002"});let o=ze(e.headers,"sec-fetch-site");if(o&&o!=="same-origin")return ht(403,{ok:!1,error:"\u4E0D\u5141\u8BB8\u4ECE\u522B\u7684\u7F51\u9875\u8C03\u7528\u3002"});if(!Yo(ze(e.headers,Ya)))return ht(401,{ok:!1,error:"\u94FE\u63A5\u5DF2\u8FC7\u671F\uFF0C\u8BF7\u56DE\u5230\u8BBE\u7F6E\u91CC\u91CD\u65B0\u6253\u5F00\u3002"});try{return ht(200,await rn(t,e.body))}catch(n){if(n instanceof Ee)return ht(n.status,{ok:!1,error:n.message});throw n}}async function bn(){let e={kind:"missing"};try{Jt(Ke().LogLevel);let t=globalThis.$request??{};if(e=Za(t.url??""),Be.debug(`\u8BBE\u7F6E\u9762\u677F\u8BF7\u6C42\uFF1A${t.method} ${e.kind}`),e.kind==="entry")return He(es());if(e.kind==="page")return He(ts(e.token));if(e.kind==="api")return He(await os(t,e.action));He(co(404,{"Content-Type":"text/plain; charset=utf-8"},"Not Found"))}catch(t){Be.error(gn(t));let o=`\u9762\u677F\u51FA\u9519\u4E86\uFF1A${gn(t)}`,n=hn();He(e.kind==="api"?ht(500,{ok:!1,error:o}):Zo(500,n,Qo({heading:"\u51FA\u9519\u4E86",lines:[o],nonce:n})))}}bn();})();
 
   // ===== 原版脚本结束 =====
-  const result = await donePromise;
+  const result = await Promise.race([donePromise, new Promise(r => setTimeout(() => r({}), 60000))]);
   if (result && result.response) {
     return ctx.respond({ status: result.response.status || 200,
       headers: result.response.headers || {}, body: result.response.body });
