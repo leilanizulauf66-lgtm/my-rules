@@ -145,7 +145,7 @@ scriptings:
   - http_request:
       name: "Siri 大模型（账号名）"
       match: "^https://oauth2-open\\.qianwen\\.com/gateway/oauth2/me(?:\\?.*)?$"
-      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/siri-llm-account-v4.js"
+      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/siri-llm-account-v5.js"
       timeout: 30
   - http_request:
       name: "Siri 大模型（画图图片）"
