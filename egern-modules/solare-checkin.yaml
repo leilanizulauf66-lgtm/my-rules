@@ -1,0 +1,22 @@
+name: "Solare 每日签到"
+description: "每天自动在 me.solare.cc 领取每日奖励 Sun。走手机直连出口调接口，避开机房 IP 的 hCaptcha 图片题。在模块设置里填 Solare 用户名和密码，装好后先点一次「Solare 立即签到」验证；若通知说仍被要求人机验证，说明这条路走不通，删掉模块即可。"
+author: "Muse"
+homepage: "https://me.solare.cc/store"
+icon: "sun.max.fill"
+env_schema:
+  USERNAME:
+    name: 用户名
+    description: "Solare 登录用户名。"
+  PASSWORD:
+    name: 密码
+    description: "Solare 登录密码。只保存在手机 Egern 的模块设置里。"
+scriptings:
+  - schedule:
+      name: "Solare 每日签到"
+      cron: "40 8 * * *"
+      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/solare-checkin.js"
+      timeout: 60
+  - generic:
+      name: "Solare 立即签到"
+      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/solare-checkin.js"
+      timeout: 60
