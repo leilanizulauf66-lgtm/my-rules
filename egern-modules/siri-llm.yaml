@@ -6,13 +6,13 @@ icon: "https://raw.githubusercontent.com/githubdulong/Script/master/BabyBackup/i
 env_schema:
   Provider:
     name: "[对话] 现在用哪一家"
-    description: "grok / claude / openai / gemini / deepseek / relay（普通中转，OpenAI 兼容）。想换一家只改这一项。"
-    default_value: "relay"
+    description: "接自建网关选 openai（2026-12-16 实测：选 openai 有效且不弹超时，不要选 relay），中转地址/密钥/模型照填下面三项。grok / claude / gemini / deepseek 为官方直连。"
+    default_value: "openai"
     options:
+      - "openai"
       - "relay"
       - "grok"
       - "claude"
-      - "openai"
       - "gemini"
       - "deepseek"
   RelayURL:
