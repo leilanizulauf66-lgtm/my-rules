@@ -1,5 +1,5 @@
 # NAME: direct (Shadowrocket)
-# TOTAL: 3758
+# TOTAL: 3778
 DOMAIN,zxngw-direct.gxwplay.top
 DOMAIN,play.eoos.top
 DOMAIN,music.163.com
@@ -3758,3 +3758,23 @@ IP-CIDR,203.205.254.0/23,no-resolve
 DOMAIN,goemby.entertang.work
 DOMAIN,emby.taotu.ink
 DOMAIN,emby.dijia.de
+DOMAIN-SUFFIX,idouyinvod.com
+DOMAIN-SUFFIX,idouyinpic.com
+DOMAIN-SUFFIX,idouyinstatic.com
+DOMAIN-SUFFIX,douyinpay.com
+DOMAIN-SUFFIX,bytecdn.com
+DOMAIN-SUFFIX,byteeffecttos.com
+DOMAIN-SUFFIX,bytemastatic.com
+DOMAIN-SUFFIX,ecombdimg.com
+DOMAIN-SUFFIX,ecombdstatic.com
+DOMAIN-SUFFIX,ecombdvod.com
+DOMAIN-SUFFIX,douyinact.com
+DOMAIN-SUFFIX,awemeughun.com
+DOMAIN-SUFFIX,byteacctimg.com
+DOMAIN-SUFFIX,douyinec.com
+DOMAIN-SUFFIX,iesdouyin.net
+DOMAIN-SUFFIX,amemv.net
+DOMAIN-SUFFIX,bytedance.org
+DOMAIN-SUFFIX,zjurl.cn
+DOMAIN-SUFFIX,bytecdntp.com
+DOMAIN-SUFFIX,volccdn.com

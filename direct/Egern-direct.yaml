@@ -1,6 +1,6 @@
 # NAME: direct (Egern YAML)
 # SOURCE: blackmatrix7 China full + custom
-# TOTAL: 3758
+# TOTAL: 3778
 no_resolve: true
 domain_set:
 - zxngw-direct.gxwplay.top
@@ -3737,6 +3737,26 @@ domain_suffix_set:
 - zybang.com
 - zyh365.com
 - zzdtec.com
+- idouyinvod.com
+- idouyinpic.com
+- idouyinstatic.com
+- douyinpay.com
+- bytecdn.com
+- byteeffecttos.com
+- bytemastatic.com
+- ecombdimg.com
+- ecombdstatic.com
+- ecombdvod.com
+- douyinact.com
+- awemeughun.com
+- byteacctimg.com
+- douyinec.com
+- iesdouyin.net
+- amemv.net
+- bytedance.org
+- zjurl.cn
+- bytecdntp.com
+- volccdn.com
 domain_keyword_set:
 - .tmall.com
 - alicdn

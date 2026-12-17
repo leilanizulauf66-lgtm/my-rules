@@ -2,7 +2,7 @@
 # AUTHOR: leilanizulauf66-lgtm
 # REPO: https://github.com/leilanizulauf66-lgtm/my-rules
 # SOURCE: Repcz/Tool + blackmatrix7 合并补齐
-# TOTAL: 92
+# TOTAL: 86
 no_resolve: true
 domain_set:
 - api.snapkit.com
@@ -36,9 +36,6 @@ domain_keyword_set:
 - ttlivecdn.com.
 - tiktok
 domain_suffix_set:
-- bytedance.com
-- bytedance.net
-- bytedapm.com
 - bytefcdn-oversea.com
 - bytefcdn-ttpeu.com
 - bytegecko-i18n.com
@@ -46,7 +43,6 @@ domain_suffix_set:
 - byteicdn.com
 - byteigtm.com
 - byteintl.com
-- byteintl.net
 - byteoversea.com
 - byteoversea.net
 - bytetcdn.com
@@ -57,7 +53,6 @@ domain_suffix_set:
 - muscdn.com
 - musemuse.cn
 - musical.ly
-- pstatp.com
 - sgpstatp.com
 - tik-tokapi.com
 - tiktok-usts.net
@@ -79,7 +74,6 @@ domain_suffix_set:
 - tiktokv.eu
 - tiktokv.us
 - tiktokw.us
-- tlivecdn.com
 - tlivepush.com
 - ttadsmanager.com
 - ttapis.com

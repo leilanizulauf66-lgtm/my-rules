@@ -1,5 +1,5 @@
 # clash-tiktok.list synced from tiktok/tiktok-shadowrocket.list 2026-12-13
-# TOTAL: 92
+# TOTAL: 86
 DOMAIN,api.snapkit.com
 DOMAIN,cocacola.co.jp
 DOMAIN,courses.snapsolve.com
@@ -29,9 +29,6 @@ DOMAIN-KEYWORD,tiktokv.com.
 DOMAIN-KEYWORD,ttcdn-tos.
 DOMAIN-KEYWORD,ttlivecdn.com.
 DOMAIN-KEYWORD,tiktok
-DOMAIN-SUFFIX,bytedance.com
-DOMAIN-SUFFIX,bytedance.net
-DOMAIN-SUFFIX,bytedapm.com
 DOMAIN-SUFFIX,bytefcdn-oversea.com
 DOMAIN-SUFFIX,bytefcdn-ttpeu.com
 DOMAIN-SUFFIX,bytegecko-i18n.com
@@ -39,7 +36,6 @@ DOMAIN-SUFFIX,byteglb.com
 DOMAIN-SUFFIX,byteicdn.com
 DOMAIN-SUFFIX,byteigtm.com
 DOMAIN-SUFFIX,byteintl.com
-DOMAIN-SUFFIX,byteintl.net
 DOMAIN-SUFFIX,byteoversea.com
 DOMAIN-SUFFIX,byteoversea.net
 DOMAIN-SUFFIX,bytetcdn.com
@@ -50,7 +46,6 @@ DOMAIN-SUFFIX,ipstatp.com
 DOMAIN-SUFFIX,muscdn.com
 DOMAIN-SUFFIX,musemuse.cn
 DOMAIN-SUFFIX,musical.ly
-DOMAIN-SUFFIX,pstatp.com
 DOMAIN-SUFFIX,sgpstatp.com
 DOMAIN-SUFFIX,tik-tokapi.com
 DOMAIN-SUFFIX,tiktok-usts.net
@@ -72,7 +67,6 @@ DOMAIN-SUFFIX,tiktokv.com
 DOMAIN-SUFFIX,tiktokv.eu
 DOMAIN-SUFFIX,tiktokv.us
 DOMAIN-SUFFIX,tiktokw.us
-DOMAIN-SUFFIX,tlivecdn.com
 DOMAIN-SUFFIX,tlivepush.com
 DOMAIN-SUFFIX,ttadsmanager.com
 DOMAIN-SUFFIX,ttapis.com
