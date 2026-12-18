@@ -1,37 +1,53 @@
 # NAME: Emby (Egern YAML)
-# TOTAL: 32
+# TOTAL: 47
 no_resolve: true
 domain_set:
+- 13.yusen.cyou
+- ask.ash.yt
 - ca.montahd.com
 - cf.miorina.com
 - cf.sfcj.org
+- eco.potdot.de
 - emby.111449.xyz
 - emby.605305.xyz
+- emby.bangumi.ca
 - emby.dijia.de
+- emby.guabitv.online
 - emby.hellohk.me
 - emby.ichinosekotomi.com
 - emby.kingemby.com
 - emby.taotu.ink
+- emby.zhouzhou00.dpdns.org
 - emby1.5671234.xyz
 - emby18.5671234.xyz
+- faemby.vip
 - gcf.betop.uk
 - goemby.entertang.work
 - gy.meowfly.de
+- hehuan.riroro.com
 - jf.dqx99999.shop
 - link00.okemby.org
 - live.chapanda.sbs
+- ltx.niubi.us.kg
+- m.wenjian.de
+- mygo.agagag.eu.org
 - mygo3.agagag.eu.org
 - nay.007.us.kg
+- psq4e9rvblza.niubi.us.kg
+- qiaoying.riroro.com
 - thxnk.cc
 - us.chilledmelon.com
 - vipdc.covh.eu.org
 - watch.vegatela.com
+- www.eoos.top
 - xg.yuntv.de
 - xn--inrt1kowsjwjkrdbt8b.ibukifuko.tech
 - xying1314.xyz
+- yq.riroro.com
 - yykx.top
-- qiaoying.riroro.com
 - zxngw-direct.gxwplay.top
 domain_suffix_set:
 - emby.media
 - mediabrowser.tv
+ip_cidr_set:
+- 152.70.110.194/32
