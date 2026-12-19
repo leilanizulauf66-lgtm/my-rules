@@ -1,5 +1,5 @@
 # NAME: Emby (Egern YAML)
-# TOTAL: 47
+# TOTAL: 48
 no_resolve: true
 domain_set:
 - 13.yusen.cyou
@@ -44,6 +44,7 @@ domain_set:
 - xn--inrt1kowsjwjkrdbt8b.ibukifuko.tech
 - xying1314.xyz
 - yq.riroro.com
+- yuchu.tv
 - yykx.top
 - zxngw-direct.gxwplay.top
 domain_suffix_set:
