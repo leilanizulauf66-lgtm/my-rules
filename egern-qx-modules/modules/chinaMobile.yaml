@@ -5,7 +5,7 @@ scriptings:
   - http_response:
       name: 'chinaMobile-1'
       match: '^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/(DN\/init\/getNavigation|DN\/bottomNavigationService\/getNavigationInfo|DN\/homePage\/getTopAreaList|DN\/multipleInterfaces\/aggregationData|DN\/myPageNew\/getMyPageNew|DN\/mypage\/getMyPageWaterFall|SHS\/codeTable\/getHomeCodeTableList|SHS\/codeTable\/getPointConfiqUration|DH\/toast\/august\/getToast|DH\/message_query\/index\/getLatestPushMsg|DH\/msg\/ph\/unReadTotal|DN\/searchWord\/getSearchWordInfo)(\?|$)'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/cmcc-ad-clean.js'
+      script_url: 'https://surge.168434.xyz/qx/js/cmcc-ad-clean.js'
       body_required: true
       timeout: 30
   - http_request:

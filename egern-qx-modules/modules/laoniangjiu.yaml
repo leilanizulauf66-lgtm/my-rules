@@ -5,17 +5,17 @@ scriptings:
   - http_request:
       name: 'laoniangjiu-1'
       match: '^https?:\/\/(?:webapi|qmwebapi)\.qmai\.cn\/web\/.*'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/laoniangjiu.js'
+      script_url: 'https://surge.168434.xyz/qx/js/laoniangjiu.js'
       timeout: 30
   - schedule:
       name: 'laoniangjiu-cron-1'
       cron: '10 0,2,4,6,8,10,12,14,16,18,20,22 * * *'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/laoniangjiu.js'
+      script_url: 'https://surge.168434.xyz/qx/js/laoniangjiu.js'
       timeout: 120
   - http_response:
       name: 'laoniangjiu-2'
       match: '^https?:\/\/(?:webapi|qmwebapi)\.qmai\.cn\/web\/account-center\/oauth\/mini-app-login'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/laoniangjiu.js'
+      script_url: 'https://surge.168434.xyz/qx/js/laoniangjiu.js'
       body_required: true
       timeout: 30
 mitm:

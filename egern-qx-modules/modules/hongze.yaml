@@ -5,12 +5,12 @@ scriptings:
   - http_request:
       name: 'hongze-1'
       match: '^https:\/\/app\.hongze\.net\/mag\/user\/v1\/User\/getUserInfo'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/hongze.js'
+      script_url: 'https://surge.168434.xyz/qx/js/hongze.js'
       timeout: 30
   - schedule:
       name: 'hongze-cron-1'
       cron: '8 1 * * *'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/hongze.js'
+      script_url: 'https://surge.168434.xyz/qx/js/hongze.js'
       timeout: 120
 mitm:
   hostnames:

@@ -5,12 +5,12 @@ scriptings:
   - http_request:
       name: 'teld-1'
       match: '^https:\/\/sgi\.teld\.(?:cn|cc)\/api\/[Ii]nvoke'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/teld.js'
+      script_url: 'https://surge.168434.xyz/qx/js/teld.js'
       timeout: 30
   - schedule:
       name: 'teld-cron-1'
       cron: '25 8 * * *'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/teld.js'
+      script_url: 'https://surge.168434.xyz/qx/js/teld.js'
       timeout: 120
 mitm:
   hostnames:

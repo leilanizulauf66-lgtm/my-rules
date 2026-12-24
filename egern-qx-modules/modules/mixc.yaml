@@ -5,13 +5,13 @@ scriptings:
   - http_request:
       name: 'mixc-1'
       match: '^https?:\/\/app\.mixcapp\.com\/mixc\/gateway'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/mixc_signin.js'
+      script_url: 'https://surge.168434.xyz/qx/js/mixc_signin.js'
       body_required: true
       timeout: 30
   - schedule:
       name: 'mixc-cron-1'
       cron: '1 0 * * *'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/mixc_signin.js'
+      script_url: 'https://surge.168434.xyz/qx/js/mixc_signin.js'
       timeout: 120
 mitm:
   hostnames:

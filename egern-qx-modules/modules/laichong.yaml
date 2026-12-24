@@ -5,12 +5,12 @@ scriptings:
   - http_request:
       name: 'laichong-1'
       match: '^https:\/\/saas\.laichon\.com\/api\/app\/.*'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/LaiChong.js'
+      script_url: 'https://surge.168434.xyz/qx/js/LaiChong.js'
       timeout: 30
   - schedule:
       name: 'laichong-cron-1'
       cron: '45 8 * * *'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/LaiChong.js'
+      script_url: 'https://surge.168434.xyz/qx/js/LaiChong.js'
       timeout: 120
 mitm:
   hostnames:

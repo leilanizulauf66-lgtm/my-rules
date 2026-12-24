@@ -8,31 +8,31 @@ scriptings:
   - http_request:
       name: 'TxvideoAD-1'
       match: '^https?:\/\/i\.video\.qq\.com\/(?:\?.*)?$'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/Txvideoad.js'
+      script_url: 'https://surge.168434.xyz/qx/js/Txvideoad.js'
       body_required: true
       timeout: 30
   - http_response:
       name: 'TxvideoAD-2'
       match: '^https?:\/\/i\.video\.qq\.com\/(?:\?.*)?$'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/Txvideoad.js'
+      script_url: 'https://surge.168434.xyz/qx/js/Txvideoad.js'
       body_required: true
       timeout: 30
   - http_response:
       name: 'TxvideoAD-3'
       match: '^https?:\/\/iacc\.qq\.com\/(?:\?.*)?$'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/Txvideoad.js'
+      script_url: 'https://surge.168434.xyz/qx/js/Txvideoad.js'
       body_required: true
       timeout: 30
   - http_response:
       name: 'TxvideoAD-4'
       match: '^https?:\/\/config\.ab\.qq\.com\/tab\/GetTabRemoteConfig(?:\?.*)?$'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/Txvideoad.js'
+      script_url: 'https://surge.168434.xyz/qx/js/Txvideoad.js'
       body_required: true
       timeout: 30
   - http_response:
       name: 'TxvideoAD-5'
       match: '^https:\/\/rdelivery\.qq\.com\/v1\/sdkconfig\/get(?:\?.*)?$'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/Txvideoad.js'
+      script_url: 'https://surge.168434.xyz/qx/js/Txvideoad.js'
       body_required: true
       timeout: 30
 mitm:

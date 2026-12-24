@@ -5,18 +5,18 @@ scriptings:
   - http_response:
       name: 'wanxiaoneng-1'
       match: '^https:\/\/(?:ahzhyy|ahzhyy-xcx)\.ahcce\.com\/(?:api\/+)?recharge-(mini-program\/mt|mobile\/app)\/auth\/(appletLogin|token|appAuth)'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/wxnwhchd.js'
+      script_url: 'https://surge.168434.xyz/qx/js/wxnwhchd.js'
       body_required: true
       timeout: 30
   - schedule:
       name: 'wanxiaoneng-cron-1'
       cron: '35 8 * * *'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/wxnwhchd.js'
+      script_url: 'https://surge.168434.xyz/qx/js/wxnwhchd.js'
       timeout: 120
   - http_request:
       name: 'wanxiaoneng-2'
       match: '^https:\/\/(?:ahzhyy|ahzhyy-xcx)\.ahcce\.com\/(?:api\/+)?recharge-(mini-program\/mt|mobile\/app)\/'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/wxnwhchd.js'
+      script_url: 'https://surge.168434.xyz/qx/js/wxnwhchd.js'
       timeout: 30
 mitm:
   hostnames:

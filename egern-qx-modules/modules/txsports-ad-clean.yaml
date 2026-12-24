@@ -5,49 +5,49 @@ scriptings:
   - http_response:
       name: 'txsports-ad-clean-1'
       match: '^https:\/\/config\.ab\.qq\.com\/tab\/GetTabRemoteConfig(?:\?.*)?$'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/txsports-ad-clean.js'
+      script_url: 'https://surge.168434.xyz/qx/js/txsports-ad-clean.js'
       body_required: true
       timeout: 30
   - http_response:
       name: 'txsports-ad-clean-2'
       match: '^https:\/\/k\.ssp\.qq\.com\/getsdkconfig(?:\?.*)?$'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/txsports-ad-clean.js'
+      script_url: 'https://surge.168434.xyz/qx/js/txsports-ad-clean.js'
       body_required: true
       timeout: 30
   - http_response:
       name: 'txsports-ad-clean-3'
       match: '^https:\/\/app\.sports\.qq\.com\/init\/config(?:\?.*)?$'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/txsports-ad-clean.js'
+      script_url: 'https://surge.168434.xyz/qx/js/txsports-ad-clean.js'
       body_required: true
       timeout: 30
   - http_response:
       name: 'txsports-ad-clean-4'
       match: '^https:\/\/app\.sports\.qq\.com\/user\/homePageV2(?:\?.*)?$'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/txsports-ad-clean.js'
+      script_url: 'https://surge.168434.xyz/qx/js/txsports-ad-clean.js'
       body_required: true
       timeout: 30
   - http_response:
       name: 'txsports-ad-clean-5'
       match: '^https:\/\/app\.sports\.qq\.com\/m\/match\/liveSum(?:\?.*)?$'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/txsports-ad-clean.js'
+      script_url: 'https://surge.168434.xyz/qx/js/txsports-ad-clean.js'
       body_required: true
       timeout: 30
   - http_response:
       name: 'txsports-ad-clean-6'
       match: '^https:\/\/app\.sports\.qq\.com\/match\/multiUpdate(?:\?.*)?$'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/txsports-ad-clean.js'
+      script_url: 'https://surge.168434.xyz/qx/js/txsports-ad-clean.js'
       body_required: true
       timeout: 30
   - http_response:
       name: 'txsports-ad-clean-7'
       match: '^https:\/\/app\.sports\.qq\.com\/feeds\/(?:home|list)(?:\?.*)?$'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/txsports-ad-clean.js'
+      script_url: 'https://surge.168434.xyz/qx/js/txsports-ad-clean.js'
       body_required: true
       timeout: 30
   - http_response:
       name: 'txsports-ad-clean-8'
       match: '^https:\/\/sports\.ssp\.qq\.com\/app(?:\?.*)?$'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/txsports-ad-clean.js'
+      script_url: 'https://surge.168434.xyz/qx/js/txsports-ad-clean.js'
       body_required: true
       timeout: 30
 mitm:

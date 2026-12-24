@@ -1,0 +1,62 @@
+name: "星驰每日签到"
+description: "每天自动帮你在星驰 API 公益站（xingchiapi.com）签到领额度，签到结果用通知告诉你。Token 自动抓取：装好模块后用 Egern 打开一次星驰网站，脚本会自动从请求里抓取登录 token 存下来；懒得等也可以在模块设置里手动填 Access Token 和 Refresh Token。注意：自动抓取需要对 xingchiapi.com 开 MITM，手机上必须已安装并信任 Egern 证书，否则网站会打不开。"
+author: "Muse"
+homepage: "https://xingchiapi.com"
+icon: "gift.fill"
+env_schema:
+  USERNAME:
+    name: 邮箱
+    description: "星驰登录邮箱。注意：站点登录有人机验证（Turnstile），脚本直接登录会被拦下，这组账号密码目前只是预留；日常签到仍靠 token 抓取加自动续期。"
+  PASSWORD:
+    name: 密码
+    description: "星驰登录密码（预留，原因见“邮箱”一项的说明）。"
+  ACCESS_TOKEN:
+    name: Access Token
+    description: "手动填写用：浏览器 localStorage 里的 auth_token。不填也可以，装好模块后打开一次星驰网站会自动抓取。"
+  REFRESH_TOKEN:
+    name: Refresh Token
+    description: "手动填写用：浏览器 localStorage 里的 refresh_token（access_token 过期时脚本用它自动换新的）。"
+  CAPTURE_ENABLED:
+    name: 自动抓取 Token
+    description: "打开后，打开星驰网站时自动抓取登录 token；关闭后不再抓取任何 token（已抓到的 token 仍保留，签到照常用）。"
+    default_value: "true"
+    options:
+      - "true"
+      - "false"
+  NOTIFY:
+    name: 推送通知
+    description: "签到成功或失败时发 iOS 通知。"
+    options:
+      - "true"
+      - "false"
+mitm:
+  hostnames:
+    - "xingchiapi.com"
+scriptings:
+  - http_request:
+      name: "星驰 token 抓取（请求）"
+      match: "^https://xingchiapi\\.com/api/v1/"
+      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/xingchi-capture.js"
+      timeout: 10
+  - http_request:
+      name: "星驰 token 抓取（刷新请求体）"
+      match: "^https://xingchiapi\\.com/api/v1/auth/refresh"
+      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/xingchi-capture.js"
+      body_required: true
+      timeout: 10
+  - http_response:
+      name: "星驰 token 抓取（响应）"
+      match: "^https://xingchiapi\\.com/api/v1/auth/(login|refresh)"
+      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/xingchi-capture.js"
+      body_required: true
+      timeout: 10
+  - schedule:
+      # 与机器人签到同一个随机时间（08:00-12:00）：每 5 分钟轮询一次共享时间，到点才签；手动“立即签到”不受影响。
+      name: "星驰每日签到"
+      cron: "*/5 8-12 * * *"
+      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/xingchi-checkin.js"
+      timeout: 30
+  - generic:
+      name: "星驰立即签到"
+      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/xingchi-checkin.js"
+      timeout: 30

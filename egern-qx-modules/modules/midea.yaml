@@ -5,23 +5,23 @@ scriptings:
   - http_response:
       name: 'midea-1'
       match: '^https:\/\/mcsp\.midea\.com\/api\/cms_bff\/mcsp-uc-mvip-bff\/app\/login\/wx\/mini\/getLoginInfo\.do'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/midea.js'
+      script_url: 'https://surge.168434.xyz/qx/js/midea.js'
       body_required: true
       timeout: 30
   - schedule:
       name: 'midea-cron-1'
       cron: '10 9 * * *'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/midea.js'
+      script_url: 'https://surge.168434.xyz/qx/js/midea.js'
       timeout: 120
   - http_request:
       name: 'midea-2'
       match: '^https:\/\/mcsp\.midea\.com\/api\/'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/midea.js'
+      script_url: 'https://surge.168434.xyz/qx/js/midea.js'
       timeout: 30
   - http_request:
       name: 'midea-3'
       match: '^https:\/\/mcsp-api\.midea\.com\/api\/'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/midea.js'
+      script_url: 'https://surge.168434.xyz/qx/js/midea.js'
       timeout: 30
 mitm:
   hostnames:

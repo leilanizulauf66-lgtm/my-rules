@@ -1,0 +1,61 @@
+name: "周三晚签到"
+description: "每天自动帮你在 thxnk.cc（练习生的日常）签到领积分，签到结果用通知告诉你。会话自动抓取：装好模块后用 Egern 打开一次 thxnk.cc 网站（保持登录），脚本会自动从请求里抓取登录 Cookie 和 CSRF token 存下来；懒得等也可以在模块设置里手动填 Cookie 和 CSRF token。注意：自动抓取需要对 thxnk.cc 开 MITM，手机上必须已安装并信任 Egern 证书，否则网站会打不开。抓取只针对 thxnk.cc 这一个站。另有每 4 小时一次的会话保活，拿存的会话 ping 一下网站防止按“多久没活动”过期；保活救不回已经死了的会话，死了还是要重新打开一次网站抓取。"
+author: "Muse"
+homepage: "https://thxnk.cc"
+icon: "gift.fill"
+env_schema:
+  USERNAME:
+    name: 账号
+    description: "thxnk.cc 登录账号名。填了账号和密码后，没会话或会话过期时脚本自动登录拿新会话，不用再手动打开网站抓取。"
+  PASSWORD:
+    name: 密码
+    description: "thxnk.cc 登录密码。只保存在手机 Egern 的模块设置里。"
+  COOKIE:
+    name: Cookie
+    description: "手动填写用：浏览器里 thxnk.cc 的 Cookie 请求头整行。不填也可以，装好模块后打开一次网站会自动抓取。"
+  CSRF_TOKEN:
+    name: CSRF Token
+    description: "手动填写用：请求头里的 X-CSRF-Token（就是 next_csrf 这个 Cookie 的值）。不填也可以，自动抓取会一起抓。"
+  CAPTURE_ENABLED:
+    name: 自动抓取会话
+    description: "打开后，打开 thxnk.cc 网站时自动抓取登录 Cookie 和 CSRF token；关闭后不再抓取任何信息（已抓到的会话仍保留，签到照常用）。"
+    default_value: "true"
+    options:
+      - "true"
+      - "false"
+  NOTIFY:
+    name: 推送通知
+    description: "签到成功或失败时发 iOS 通知。"
+    options:
+      - "true"
+      - "false"
+mitm:
+  hostnames:
+    - "thxnk.cc"
+scriptings:
+  - http_request:
+      name: "thxnk 会话抓取（请求）"
+      match: "^https://thxnk\\.cc/api/v1/"
+      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/thxnk-capture.js"
+      timeout: 10
+  - http_response:
+      name: "thxnk 会话抓取（响应）"
+      match: "^https://thxnk\\.cc/"
+      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/thxnk-capture.js"
+      timeout: 10
+  - schedule:
+      # 与机器人签到同一个随机时间（08:00-12:00）：每 5 分钟轮询一次共享时间，到点才签；手动“立即签到”不受影响。
+      name: "周三晚签到"
+      cron: "*/5 8-12 * * *"
+      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/thxnk-checkin.js"
+      timeout: 30
+  - schedule:
+      # 会话保活（2026-12-03）：每 4 小时 ping 一次 /auth/session，让服务端觉得会话还在用，防止按“多久没活动”过期；顺便接住轮换下来的新会话/CSRF。会话已死时一天只通知一次。
+      name: "周三晚会话保活"
+      cron: "0 */4 * * *"
+      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/thxnk-keepalive.js"
+      timeout: 30
+  - generic:
+      name: "周三晚立即签到"
+      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/thxnk-checkin.js"
+      timeout: 30

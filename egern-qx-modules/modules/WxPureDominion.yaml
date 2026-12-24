@@ -173,13 +173,13 @@ scriptings:
   - http_response:
       name: 'WxPureDominion-29'
       match: '^https:\/\/web\.meituan\.com\/api\/miniprogram\/tabbar\/all\/query'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/MeiTuanNoAd.js'
+      script_url: 'https://surge.168434.xyz/qx/js/MeiTuanNoAd.js'
       body_required: true
       timeout: 30
   - http_response:
       name: 'WxPureDominion-30'
       match: '^https:\/\/web\.meituan\.com\/api\/miniprogram\/index\/aggregate'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/MeiTuanNoAd.js'
+      script_url: 'https://surge.168434.xyz/qx/js/MeiTuanNoAd.js'
       body_required: true
       timeout: 30
   - http_request:

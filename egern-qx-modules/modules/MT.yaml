@@ -64,49 +64,49 @@ scriptings:
   - http_response:
       name: 'MT-3'
       match: '^https?:\/\/apimobile\.meituan\.com\/aggroup\/indexTab'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/MT.js'
+      script_url: 'https://surge.168434.xyz/qx/js/MT.js'
       body_required: true
       timeout: 30
   - http_response:
       name: 'MT-4'
       match: '^https?:\/\/feedguess\.meituan\.com\/lycoris\/scene\/(gwc_feed1_2265|personalcenter_2154)(\?|$)'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/MT.js'
+      script_url: 'https://surge.168434.xyz/qx/js/MT.js'
       body_required: true
       timeout: 30
   - http_response:
       name: 'MT-5'
       match: '^https?:\/\/mt-personalcenter\.meituan\.com\/usercenter\/display'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/MT.js'
+      script_url: 'https://surge.168434.xyz/qx/js/MT.js'
       body_required: true
       timeout: 30
   - http_response:
       name: 'MT-6'
       match: '^https?:\/\/apimobile\.meituan\.com\/group\/v1\/deal\/searchpage\/defaultword'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/MT.js'
+      script_url: 'https://surge.168434.xyz/qx/js/MT.js'
       body_required: true
       timeout: 30
   - http_response:
       name: 'MT-7'
       match: '^https?:\/\/apimobile\.meituan\.com\/group\/v1\/deal\/searchpage\/hotword\/city\/divide\/hotrecommend\/'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/MT.js'
+      script_url: 'https://surge.168434.xyz/qx/js/MT.js'
       body_required: true
       timeout: 30
   - http_response:
       name: 'MT-8'
       match: '^https?:\/\/assistify\.meituan\.com\/assistant\/getAppClientHornConfig'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/MT.js'
+      script_url: 'https://surge.168434.xyz/qx/js/MT.js'
       body_required: true
       timeout: 30
   - http_response:
       name: 'MT-9'
       match: '^https?:\/\/mop\.meituan\.com\/mop\/entry\/shoppingCartEntry'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/MT.js'
+      script_url: 'https://surge.168434.xyz/qx/js/MT.js'
       body_required: true
       timeout: 30
   - http_response:
       name: 'MT-10'
       match: '^https?:\/\/mop\.meituan\.com\/api\/entryModule\/startupPicture'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/MT.js'
+      script_url: 'https://surge.168434.xyz/qx/js/MT.js'
       body_required: true
       timeout: 30
 mitm:

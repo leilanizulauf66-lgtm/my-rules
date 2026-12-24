@@ -5,7 +5,7 @@ scriptings:
   - http_request:
       name: 'mgtv_vip-1'
       match: '^https?:\/\/mobile-stream\.api\.mgtv\.com\/v1\/video\/source'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/mgtv_vip.js'
+      script_url: 'https://surge.168434.xyz/qx/js/mgtv_vip.js'
       timeout: 30
 mitm:
   hostnames:

@@ -1,0 +1,21 @@
+# Egern 去广告模块（Sukka 全量强力版）
+# 用法：Egern -> 模块 -> 从 URL / 文件导入本文件，启用即可；不需要 MITM。
+# 规则来源：Sukka 广告/追踪规则集的 Egern YAML 版（jovinleung/Rules 转换维护，约 15 万条）。
+# 说明：只拦广告/追踪域名请求；和内容同域名的信息流广告拦不掉。
+# 误杀时：在下面 REJECT 规则之前加一条 domain_suffix DIRECT 放行，并把域名发给 QQ 维护。
+
+name: "QQ 去广告·强力版"
+description: "Sukka 全量广告与追踪域名 REJECT（约15万条），无需 MITM"
+author: "QQ"
+icon: "shield.fill"
+
+rules:
+  # 白名单示例（误杀时取消注释并改域名，必须放在 REJECT 之前）：
+  # - domain_suffix:
+  #     match: "example.com"
+  #     policy: DIRECT
+
+  - rule_set:
+      match: "https://raw.githubusercontent.com/jovinleung/Rules/main/Egern/Rules/Ads_SukkaW.yaml"
+      policy: REJECT
+      update_interval: 86400

@@ -5,7 +5,7 @@ scriptings:
   - http_response:
       name: 'xhey-ad-clean-1'
       match: '^https?:\/\/abtest-tx-beijing-01\.saas\.sensorsdata\.cn\/api\/v2\/abtest\/online\/results\?project-key=(?:0E6053C30A799D63EFA48959776B2EE2EDC81359|EE39C73914ED208E6EBE24A7333CAF5C3FE2E89D)'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/xhey-ad-clean.js'
+      script_url: 'https://surge.168434.xyz/qx/js/xhey-ad-clean.js'
       body_required: true
       timeout: 30
   - http_request:
@@ -101,7 +101,7 @@ scriptings:
   - http_response:
       name: 'xhey-ad-clean-17'
       match: '^https?:\/\/jt-sdk-ios\.oss-cn-beijing\.aliyuncs\.com\/iOSConfig\.txt(?:\?.*)?$'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/xhey-ad-clean.js'
+      script_url: 'https://surge.168434.xyz/qx/js/xhey-ad-clean.js'
       body_required: true
       timeout: 30
 mitm:

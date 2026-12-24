@@ -5,22 +5,22 @@ scriptings:
   - http_request:
       name: 'pdd-1'
       match: '^https:\/\/m\.pinduoduo\.net\/'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/pdddk.js'
+      script_url: 'https://surge.168434.xyz/qx/js/pdddk.js'
       timeout: 30
   - schedule:
       name: 'pdd-cron-1'
       cron: '18 8 * * *'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/pdddk.js'
+      script_url: 'https://surge.168434.xyz/qx/js/pdddk.js'
       timeout: 120
   - http_request:
       name: 'pdd-2'
       match: '^https:\/\/api\.pinduoduo\.com\/api\/'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/pdddk.js'
+      script_url: 'https://surge.168434.xyz/qx/js/pdddk.js'
       timeout: 30
   - http_request:
       name: 'pdd-3'
       match: '^https:\/\/mobile\.yangkeduo\.com\/'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/pdddk.js'
+      script_url: 'https://surge.168434.xyz/qx/js/pdddk.js'
       timeout: 30
 mitm:
   hostnames:

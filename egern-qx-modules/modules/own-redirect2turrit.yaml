@@ -1,0 +1,49 @@
+name: 'TG外链接跳转Turrit Pro'
+description: 'TG外链接跳转Turrit·优化版：补齐 telegram.me/telegram.dog/tx.me，邀请链、机器人start、帖子直达、代理链按 tg:// 标准语法分开处理（Egern 转换版，上游 ZenmoFeiShi QX / jiuyueqingcheng Surge）'
+author: 'ddgksf2013（原版） / zen 优化'
+url_rewrites:
+  - match: '^https?:\/\/(t\.me|telegram\.me|telegram\.dog|tx\.me)\/proxy\?(.+)'
+    location: 'turrit://proxy?$2'
+    status_code: 307
+  - match: '^https?:\/\/(t\.me|telegram\.me|telegram\.dog|tx\.me)\/socks\?(.+)'
+    location: 'turrit://socks?$2'
+    status_code: 307
+  - match: '^https?:\/\/(t\.me|telegram\.me|telegram\.dog|tx\.me)\/share\/url\?(.+)'
+    location: 'turrit://msg_url?$2'
+    status_code: 307
+  - match: '^https?:\/\/(t\.me|telegram\.me|telegram\.dog|tx\.me)\/\+([A-Za-z0-9_-]+)'
+    location: 'turrit://join?invite=$2'
+    status_code: 307
+  - match: '^https?:\/\/(t\.me|telegram\.me|telegram\.dog|tx\.me)\/joinchat\/([A-Za-z0-9_-]+)'
+    location: 'turrit://join?invite=$2'
+    status_code: 307
+  - match: '^https?:\/\/(t\.me|telegram\.me|telegram\.dog|tx\.me)\/c\/(\d+)\/(\d+)'
+    location: 'turrit://privatepost?channel=$2&post=$3'
+    status_code: 307
+  - match: '^https?:\/\/(t\.me|telegram\.me|telegram\.dog|tx\.me)\/s\/([A-Za-z0-9_]+)\/(\d+)'
+    location: 'turrit://resolve?domain=$2&post=$3'
+    status_code: 307
+  - match: '^https?:\/\/(t\.me|telegram\.me|telegram\.dog|tx\.me)\/s\/([A-Za-z0-9_]+)'
+    location: 'turrit://resolve?domain=$2'
+    status_code: 307
+  - match: '^https?:\/\/(t\.me|telegram\.me|telegram\.dog|tx\.me)\/([A-Za-z0-9_]+)\?start=([A-Za-z0-9_=-]+)'
+    location: 'turrit://resolve?domain=$2&start=$3'
+    status_code: 307
+  - match: '^https?:\/\/(t\.me|telegram\.me|telegram\.dog|tx\.me)\/([A-Za-z0-9_]+)\?startgroup=([A-Za-z0-9_=-]+)'
+    location: 'turrit://resolve?domain=$2&startgroup=$3'
+    status_code: 307
+  - match: '^https?:\/\/(t\.me|telegram\.me|telegram\.dog|tx\.me)\/([A-Za-z0-9_]+)\/(\d+)\?comment=(\d+)'
+    location: 'turrit://resolve?domain=$2&post=$3&comment=$4'
+    status_code: 307
+  - match: '^https?:\/\/(t\.me|telegram\.me|telegram\.dog|tx\.me)\/([A-Za-z0-9_]+)\/(\d+)'
+    location: 'turrit://resolve?domain=$2&post=$3'
+    status_code: 307
+  - match: '^https?:\/\/(t\.me|telegram\.me|telegram\.dog|tx\.me)\/(.+)'
+    location: 'turrit://resolve?domain=$2'
+    status_code: 307
+mitm:
+  hostnames:
+    - 't.me'
+    - 'telegram.me'
+    - 'telegram.dog'
+    - 'tx.me'

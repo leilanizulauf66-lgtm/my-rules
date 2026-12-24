@@ -9,19 +9,19 @@ scriptings:
   - http_response:
       name: 'hlwxx_remove_ads-2'
       match: '^https?:\/\/(?:www\.)?(?:heiliao|hlwxx|hlwj\d*|hlcx\d*)\.com\/(?:api\/ssp\/config|html\/pgx-feed\.json|html\/popup-feed\.json|index\/popup_gate)(?:\?.*)?$'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/hlwxx_remove_ads.js'
+      script_url: 'https://surge.168434.xyz/qx/js/hlwxx_remove_ads.js'
       body_required: true
       timeout: 30
   - http_response:
       name: 'hlwxx_remove_ads-4'
       match: '^https?:\/\/(?:www\.)?(?:heiliao|hlwxx|hlwj\d*|hlcx\d*)\.com\/(?!static\/|favicon|api\/|index\/|uploads\/|html\/pgx-feed|html\/popup-feed)'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/hlwxx_remove_ads.js'
+      script_url: 'https://surge.168434.xyz/qx/js/hlwxx_remove_ads.js'
       body_required: true
       timeout: 30
   - http_response:
       name: 'hlwxx_remove_ads-6'
       match: '^https?:\/\/(?:www\.)?97baoliao\.com\/(?!usr\/|storage\/|api\/|favicon\.ico)'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/hlwxx_remove_ads.js'
+      script_url: 'https://surge.168434.xyz/qx/js/hlwxx_remove_ads.js'
       body_required: true
       timeout: 30
   - http_request:

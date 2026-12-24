@@ -8,31 +8,31 @@ scriptings:
   - http_response:
       name: 'bili_view_ad_rewrite-1'
       match: '^https:\/\/app\.bilibili\.com\/bilibili\.app\.viewunite\.v1\.View\/View$'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/bili_view_ad.js'
+      script_url: 'https://surge.168434.xyz/qx/js/bili_view_ad.js'
       body_required: true
       timeout: 30
   - http_response:
       name: 'bili_view_ad_rewrite-2'
       match: '^https:\/\/app\.bilibili\.com\/bilibili\.app\.playerunite\.v1\.Player\/PlayViewUnite$'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/bili_view_ad.js'
+      script_url: 'https://surge.168434.xyz/qx/js/bili_view_ad.js'
       body_required: true
       timeout: 30
   - http_response:
       name: 'bili_view_ad_rewrite-3'
       match: '^https:\/\/app\.bilibili\.com\/bilibili\.app\.interface\.v1\.Search\/DefaultWords$'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/bili_view_ad.js'
+      script_url: 'https://surge.168434.xyz/qx/js/bili_view_ad.js'
       body_required: true
       timeout: 30
   - http_response:
       name: 'bili_view_ad_rewrite-4'
       match: '^https:\/\/app\.bilibili\.com\/bilibili\.app\.show\.v1\.Popular\/Index$'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/bili_view_ad.js'
+      script_url: 'https://surge.168434.xyz/qx/js/bili_view_ad.js'
       body_required: true
       timeout: 30
   - http_response:
       name: 'bili_view_ad_rewrite-5'
       match: '^https:\/\/app\.bilibili\.com\/bilibili\.app\.dynamic\.v2\.Dynamic\/DynAll$'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/bili_view_ad.js'
+      script_url: 'https://surge.168434.xyz/qx/js/bili_view_ad.js'
       body_required: true
       timeout: 30
   - http_request:

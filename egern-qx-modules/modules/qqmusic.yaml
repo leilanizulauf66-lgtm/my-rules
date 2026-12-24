@@ -5,13 +5,13 @@ scriptings:
   - http_request:
       name: 'qqmusic-1'
       match: '^https:\/\/u6\.y\.qq\.com\/cgi-bin\/musics\.fcg\?(?:[^&]*&)*_webcgikey=GetSignInSummary(?:_[A-Za-z0-9_]+)?(?:&|$)'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/qqmusic.js'
+      script_url: 'https://surge.168434.xyz/qx/js/qqmusic.js'
       body_required: true
       timeout: 30
   - schedule:
       name: 'qqmusic-cron-1'
       cron: '0,5,10,15,20,25,30,35,40,45,50,55 * * * *'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/qqmusic.js'
+      script_url: 'https://surge.168434.xyz/qx/js/qqmusic.js'
       timeout: 120
 mitm:
   hostnames:

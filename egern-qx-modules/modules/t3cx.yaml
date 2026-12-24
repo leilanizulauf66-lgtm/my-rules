@@ -5,18 +5,18 @@ scriptings:
   - http_request:
       name: 't3cx-1'
       match: '^https:\/\/passenger\.t3go\.cn\/'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/t3.js'
+      script_url: 'https://surge.168434.xyz/qx/js/t3.js'
       body_required: true
       timeout: 30
   - schedule:
       name: 't3cx-cron-1'
       cron: '18 9 * * *'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/t3.js'
+      script_url: 'https://surge.168434.xyz/qx/js/t3.js'
       timeout: 120
   - http_response:
       name: 't3cx-2'
       match: '^https:\/\/passenger\.t3go\.cn\/cua-user-api-c\/api\/passenger\/v1\/wpn\/checkLogin'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/t3.js'
+      script_url: 'https://surge.168434.xyz/qx/js/t3.js'
       body_required: true
       timeout: 30
 mitm:

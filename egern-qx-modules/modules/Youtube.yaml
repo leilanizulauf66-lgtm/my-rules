@@ -39,48 +39,48 @@ scriptings:
   - http_request:
       name: 'Youtube-7'
       match: '^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/log_event(?:\?.*)?$'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/yt-auto-header.js'
+      script_url: 'https://surge.168434.xyz/qx/js/yt-auto-header.js'
       timeout: 30
   - http_request:
       name: 'Youtube-8'
       match: '^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/player(?:\?.*)?$'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/yt-auto-request.js'
+      script_url: 'https://surge.168434.xyz/qx/js/yt-auto-request.js'
       body_required: true
       timeout: 30
   - http_request:
       name: 'Youtube-9'
       match: '^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback(?:\?.*)?$'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/yt-auto-request.js'
+      script_url: 'https://surge.168434.xyz/qx/js/yt-auto-request.js'
       body_required: true
       timeout: 30
   - http_request:
       name: 'Youtube-10'
       match: '^https?:\/\/[\w-]+\.googlevideo\.com\/videoplayback(?:\?.*)?$'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/yt-auto-request.js'
+      script_url: 'https://surge.168434.xyz/qx/js/yt-auto-request.js'
       body_required: true
       timeout: 30
   - http_response:
       name: 'Youtube-11'
       match: '^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(navigation\/resolve_url|browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|offline\/get_download_action|get_watch|config|log_event)(?:\?.*)?$'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/yt-auto-response.js'
+      script_url: 'https://surge.168434.xyz/qx/js/yt-auto-response.js'
       body_required: true
       timeout: 30
   - http_response:
       name: 'Youtube-12'
       match: '^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback(?:\?.*)?$'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/yt-auto-response.js'
+      script_url: 'https://surge.168434.xyz/qx/js/yt-auto-response.js'
       body_required: true
       timeout: 30
   - http_response:
       name: 'Youtube-13'
       match: '^https?:\/\/(?:(?:www|m)\.)?youtube\.com\/api\/timedtext\?(?:.*&)?ytqx_translate=zh-Hans(?:&|$)'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/yt-auto-response.js'
+      script_url: 'https://surge.168434.xyz/qx/js/yt-auto-response.js'
       body_required: true
       timeout: 30
   - schedule:
       name: 'Youtube-cron-1'
       cron: '* * * * *'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/yt-caption-worker.js'
+      script_url: 'https://surge.168434.xyz/qx/js/yt-caption-worker.js'
       timeout: 60
 mitm:
   hostnames:

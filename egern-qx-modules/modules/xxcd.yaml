@@ -5,12 +5,12 @@ scriptings:
   - http_request:
       name: 'xxcd-1'
       match: '^https:\/\/gateway\.(sccncdn\.com|starcharge\.com)\/apph5\/.*'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/XXCD.js'
+      script_url: 'https://surge.168434.xyz/qx/js/XXCD.js'
       timeout: 30
   - schedule:
       name: 'xxcd-cron-1'
       cron: '50 8 * * *'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/XXCD.js'
+      script_url: 'https://surge.168434.xyz/qx/js/XXCD.js'
       timeout: 120
 mitm:
   hostnames:

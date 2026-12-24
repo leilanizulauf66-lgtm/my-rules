@@ -5,25 +5,25 @@ scriptings:
   - http_response:
       name: 'xzimu-unlock-1'
       match: '^http:\/\/apps\.tltgame\.com\/api\/user\/updateStatus'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/xzimu-unlock.js'
+      script_url: 'https://surge.168434.xyz/qx/js/xzimu-unlock.js'
       body_required: true
       timeout: 30
   - http_request:
       name: 'xzimu-unlock-2'
       match: '^http:\/\/apps\.tltgame\.com\/api\/task\/offline\/post'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/xzimu-unlock.js'
+      script_url: 'https://surge.168434.xyz/qx/js/xzimu-unlock.js'
       body_required: true
       timeout: 30
   - http_response:
       name: 'xzimu-unlock-3'
       match: '^http:\/\/apps\.tltgame\.com\/api\/task\/offline\/post'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/xzimu-unlock.js'
+      script_url: 'https://surge.168434.xyz/qx/js/xzimu-unlock.js'
       body_required: true
       timeout: 30
   - http_request:
       name: 'xzimu-unlock-4'
       match: '^http:\/\/47\.251\.39\.178:18080\/task\/runSegment'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/xzimu-unlock.js'
+      script_url: 'https://surge.168434.xyz/qx/js/xzimu-unlock.js'
       body_required: true
       timeout: 30
 mitm:

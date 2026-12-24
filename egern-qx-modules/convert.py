@@ -52,10 +52,13 @@ def convert(text):
             else: skipped.append(line)
         elif section=='URL Rewrite':
             p=line.rsplit(' ',2)
-            if len(p)==3: urlrw.append((p[0],p[1],p[2]))
+            if len(p)==3 and p[1]=='-' and p[2].startswith('reject'):
+                rules.append(('url_regex',p[0],'REJECT'))
+            elif len(p)==3: urlrw.append((p[0],p[1],p[2]))
         elif section=='Header Rewrite':
-            m=re.match(r'http-(request|response)\s+(\S+)\s+header-(add|replace|delete)\s+(\S+)(?:\s+(.*))?$',line)
-            if m: headrw.append(m.groups())
+            m=re.match(r'http-(request|response)\s+(\S+)\s+header-(add|replace|delete|del)\s+(\S+)(?:\s+(.*))?$',line)
+            if m:
+                g=list(m.groups()); g[2]={'del':'delete'}.get(g[2],g[2]); headrw.append(tuple(g))
             else: skipped.append(line)
         elif section: skipped.append(f'[{section}] {line}')
     out=[]
@@ -97,6 +100,42 @@ def convert(text):
         out.append('mitm:\n  hostnames:')
         for h in hosts: out.append(f"    - {q(h)}")
     return '\n'.join(out)+'\n', meta, skipped
+
+OWN=[
+ # (源文件(egern-modules下), 输出名, 名称, 说明, 标签)
+ ('siri-llm.yaml','own-siri-llm.yaml','Siri 大模型','Siri/写作工具/视觉智能接自建网关大模型，模块设置填 Z 钥匙，Provider 选 openai','AI'),
+ ('kotomi-checkin.yaml','own-kotomi-checkin.yaml','Kotomi 每日签到','琴美 Emby 管理站每日签到，填账号密码自动登录','签到'),
+ ('thxnk-checkin.yaml','own-thxnk-checkin.yaml','周三晚签到','thxnk.cc 每日签到，填账号密码自动登录','签到'),
+ ('omn-checkin.yaml','own-omn-checkin.yaml','OmniAI 每日签到','OmniAI 每日签到，填邮箱密码自动登录','签到'),
+ ('xingchi-checkin.yaml','own-xingchi-checkin.yaml','星驰每日签到','星驰签到（抓 token+refresh，VPS 已自动签，手机版备用）','签到'),
+ ('china-mobile-noads.yaml','own-china-mobile-noads.yaml','中国移动去广告','拦截移动 App 开屏/弹窗广告接口，需 MITM，装后清缓存冷启动','去广告'),
+ ('china-mobile-widget.yaml','own-china-mobile-widget.yaml','中国移动小组件','移动话费/流量桌面小组件，打开 App 自动抓登录信息','小组件'),
+ ('adblock-sukka.yaml','own-adblock-sukka.yaml','去广告·强力版','Sukka 全量广告追踪域名 REJECT，无需 MITM','去广告'),
+ ('Redirect2Turrit-Pro.sgmodule','own-redirect2turrit.yaml','TG外链跳转Turrit Pro','t.me 等外链跳转 Turrit，邀请/机器人/帖子直达','工具'),
+ ('Spotify.sgmodule','own-spotify-pro.yaml','Spotify 解锁 Pro','部分解锁 Premium：去广告、去随机播放（音质/下载无效）','会员'),
+ ('Spotify-Lyrics.sgmodule','own-spotify-lyrics.yaml','Spotify 歌词增强','外语歌词翻译简体中文双语显示，网易云补全','工具'),
+]
+OWN_EXTERNAL=[
+ ('yandere.yaml','yande.re 动漫图','Egern 动漫图小组件：yande.re/Konachan 取图放桌面/锁屏，默认30分钟换图、擦边分级 q 默认开，放桌面建议关 q','小组件','https://raw.githubusercontent.com/a13609y/yandere-widget/main/yandere.yaml'),
+ ('rex-hub','rex-hub 模块站','自建 Rex 模块管理站（Rex 格式模块收集同步，每天07:00），点开站点管理挑选，非 Egern 导入','工具','https://rex-hub.leilanizulauf66.workers.dev/'),
+]
+def own_modules(today):
+    src_dir=os.path.join(os.path.dirname(ROOT),'egern-modules'); out=[]
+    for src,yname,name,desc,tag in OWN:
+        sp=os.path.join(src_dir,src)
+        if not os.path.exists(sp):
+            out.append({'file':src,'name':name,'category':'我的模块','schedule':tag,'desc':desc,'update':today,'status':'失效','yaml':None,'synced':today}); continue
+        text=open(sp,encoding='utf-8',errors='replace').read()
+        if src.endswith('.sgmodule'):
+            ytext,meta,skipped=convert(text)
+        else:
+            ytext,skipped=text,[]
+        open(os.path.join(ROOT,'modules',yname),'w',encoding='utf-8').write(ytext)
+        out.append({'file':src,'name':name,'category':'我的模块','schedule':tag,'desc':desc,'update':today,'status':'正常','yaml':yname,'skipped':skipped,'synced':today,'own':True})
+    for file,name,desc,tag,url in OWN_EXTERNAL:
+        out.append({'file':file,'name':name,'category':'我的模块','schedule':tag,'desc':desc,'update':today,'status':'正常','yaml':None,'url':url,'synced':today,'own':True})
+    return out
+
 def main():
     sync()
     catalog=json.load(open(os.path.join(UP,'qx/catalog.json')))
@@ -110,6 +149,7 @@ def main():
         yname=item['file'].replace('.sgmodule','.yaml')
         open(os.path.join(ROOT,'modules',yname),'w',encoding='utf-8').write(yaml_text)
         index.append({**item,'status':'正常','yaml':yname,'skipped':skipped,'synced':today})
+    index=own_modules(today)+index
     json.dump(index,open(os.path.join(ROOT,'modules.json'),'w'),ensure_ascii=False,indent=1)
     print(f"converted {sum(1 for i in index if i['status']=='正常')}/{len(index)}")
 if __name__=='__main__': main()

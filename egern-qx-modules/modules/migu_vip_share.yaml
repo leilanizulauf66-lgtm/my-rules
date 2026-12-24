@@ -5,12 +5,12 @@ scriptings:
   - http_request:
       name: 'migu_vip_share-1'
       match: '^https?:\/\/(play|play-pre|v|v[0-9]?-sc|vmesh|app-sc|vms-sc|display(-sc)?|common-sc|program-sc|d[0-9]-sc|fs-sc|fsdv-sc|mp-user|recommend-dy|chat|chat-wx|public-deliver[0-9]?|public-operbiz[0-9]?|public-img)\.miguvideo\.com\/.+'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/migu_vip.js'
+      script_url: 'https://surge.168434.xyz/qx/js/migu_vip.js'
       timeout: 30
   - http_request:
       name: 'migu_vip_share-2'
       match: '^https?:\/\/(passport|uem|push|jadeite|jadeiteapp|hound|feedback|rcsdk)\.migu\.cn\/.+'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/migu_vip.js'
+      script_url: 'https://surge.168434.xyz/qx/js/migu_vip.js'
       timeout: 30
 mitm:
   hostnames:

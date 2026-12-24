@@ -5,7 +5,7 @@ scriptings:
   - http_response:
       name: 'mtb-1'
       match: '^https:\/\/motibang\.com:8001\/api\/1\/user\/info'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/MTB.js'
+      script_url: 'https://surge.168434.xyz/qx/js/MTB.js'
       body_required: true
       timeout: 30
 mitm:

@@ -5,40 +5,40 @@ scriptings:
   - http_request:
       name: 'cmcc-sign-1'
       match: '^https:\/\/wx\.10086\.cn\/qwhdhub\/api\/mark\/'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/cmcc_sign.js'
+      script_url: 'https://surge.168434.xyz/qx/js/cmcc_sign.js'
       timeout: 30
   - schedule:
       name: 'cmcc-sign-cron-1'
       cron: '5 8 * * *'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/cmcc_sign.js'
+      script_url: 'https://surge.168434.xyz/qx/js/cmcc_sign.js'
       timeout: 120
   - http_response:
       name: 'cmcc-sign-2'
       match: '^https:\/\/wx\.10086\.cn\/qwhdhub\/qwhdmark\/'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/cmcc_sign.js'
+      script_url: 'https://surge.168434.xyz/qx/js/cmcc_sign.js'
       timeout: 30
   - http_request:
       name: 'cmcc-sign-3'
       match: '^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/cmcc_sign.js'
+      script_url: 'https://surge.168434.xyz/qx/js/cmcc_sign.js'
       body_required: true
       timeout: 30
   - http_response:
       name: 'cmcc-sign-4'
       match: '^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/cmcc_sign.js'
+      script_url: 'https://surge.168434.xyz/qx/js/cmcc_sign.js'
       body_required: true
       timeout: 30
   - http_request:
       name: 'cmcc-sign-5'
       match: '^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/cmcc_sign.js'
+      script_url: 'https://surge.168434.xyz/qx/js/cmcc_sign.js'
       body_required: true
       timeout: 30
   - http_response:
       name: 'cmcc-sign-6'
       match: '^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/cmcc_sign.js'
+      script_url: 'https://surge.168434.xyz/qx/js/cmcc_sign.js'
       body_required: true
       timeout: 30
 mitm:

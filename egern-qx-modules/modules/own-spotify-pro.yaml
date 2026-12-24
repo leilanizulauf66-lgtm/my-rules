@@ -1,0 +1,45 @@
+name: 'Spotify 解锁 Pro'
+description: '部分解锁premium：去广告、去随机播放、歌手/专辑正常展示；适配新版App（9.1.98+/9.2.x）；音质不能设超高，下载无效（建议重新登录后开模块，重启App等生效）（Egern 转换版，上游 ZenmoFeiShi QX / jiuyueqingcheng Surge）'
+author: 'devchristian1337（原版） / zen 修复版'
+rules:
+  - domain: {match: 'aet.spotify.com', policy: REJECT}
+  - url_regex: {match: '^https:\/\/(spclient\.wg|.*-spclient)\.spotify\.com(:443)?\/pendragon', policy: REJECT}
+  - url_regex: {match: '^https:\/\/(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?\/(?:ads\/|ad-logic\/|[^?#]*\/ad-on-app-open|premium-marketing\/upsellOffer)', policy: REJECT}
+header_rewrites:
+  - delete: {match: '^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/user-customization-service\/v1\/customize', name: '''if-none-match''', value: '', type: request}
+  - delete: {match: '^https:\/\/(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?\/(?:remote-config-resolver\/v\d+\/configuration|nebula\/v\d+\/configuration\/attributes)(?:\?[^#]*)?$', name: '''if-none-match''', value: '', type: request}
+scriptings:
+  - http_request:
+      name: 'Spotify gabo'
+      match: '^https:\/\/(.*-spclient\.spotify\.com(:443)?|spclient\.wg\.spotify\.com)\/gabo-receiver-service'
+      script_url: 'https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/Spotify/spot-gabo.js'
+      timeout: 10
+  - http_response:
+      name: 'Spotify search ads'
+      match: '^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/browsita\/v.\/browse'
+      script_url: 'https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/Spotify/spot-NoSearchAd.js'
+      timeout: 10
+  - http_response:
+      name: 'Spotify home ads'
+      match: '^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/casita\/v.\/home\/'
+      script_url: 'https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/Spotify/spot-NoHomeAd.js'
+      timeout: 10
+  - http_response:
+      name: 'Spotify scroll ads'
+      match: '^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/scrollsita\/v.\/scroll\/spotify'
+      script_url: 'https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/Spotify/spot-NoScrollAd.js'
+      timeout: 10
+  - http_response:
+      name: 'Spotify protobuf (bootstrap and customize)'
+      match: '^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/(bootstrap\/v1\/bootstrap|user-customization-service\/v1\/customize)(\?.*)?$'
+      script_url: 'https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/Spotify/spot-proto-ev3.js'
+      timeout: 10
+  - http_response:
+      name: 'Spotify protobuf (app 9.1.98+ configuration and attributes)'
+      match: '^https:\/\/(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?\/(?:remote-config-resolver\/v\d+\/configuration|nebula\/v\d+\/configuration\/attributes)(?:\?[^#]*)?$'
+      script_url: 'https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/Spotify/spot-proto-ev3.js'
+      timeout: 10
+mitm:
+  hostnames:
+    - 'spclient.wg.spotify.com'
+    - '*spclient.spotify.com'

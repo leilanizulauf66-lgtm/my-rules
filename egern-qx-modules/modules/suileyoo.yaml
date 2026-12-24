@@ -5,12 +5,12 @@ scriptings:
   - http_request:
       name: 'suileyoo-1'
       match: '^https:\/\/m\.suileyoo\.com\/api\/user\/profile'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/SLY.js'
+      script_url: 'https://surge.168434.xyz/qx/js/SLY.js'
       timeout: 30
   - schedule:
       name: 'suileyoo-cron-1'
       cron: '1 0 * * *'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/SLY.js'
+      script_url: 'https://surge.168434.xyz/qx/js/SLY.js'
       timeout: 120
 mitm:
   hostnames:

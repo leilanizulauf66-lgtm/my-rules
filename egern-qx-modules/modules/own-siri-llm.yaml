@@ -1,0 +1,168 @@
+name: "Siri 大模型"
+description: "把 Siri 的通用问答和画图改成用你自己的大模型，写作工具「撰写」和视觉智能也一并接管，每一项都能单独开关，关掉的原样交给千问。支持 Grok、Claude、GPT、Gemini、DeepSeek，以及 OpenAI 兼容和 Claude 格式的中转（可接自建 Agent2API 网关）。原版作者 baby（Surge/Loon/Quantumult X/Stash 版），本版为 Egern 适配：原版脚本未改逻辑，外加一层兼容垫片。装好并开启 MITM 后，打开 iOS 设置 → 千问 → 反馈与申诉，浏览器会打开设置面板，模型、密钥、提示词和开关都在里面改；也可以直接在模块设置里填。注意：需要对千问的三个域名开 MITM，手机上必须已安装并信任 Egern 证书。"
+author: "baby（Egern 适配：Muse）"
+homepage: "https://github.com/githubdulong/Script/tree/master/BabyBackup/siri-llm"
+icon: "https://raw.githubusercontent.com/githubdulong/Script/master/BabyBackup/icons/siri-llm.png"
+env_schema:
+  Provider:
+    name: "[对话] 现在用哪一家"
+    description: "接自建网关选 openai（2026-12-16 实测：选 openai 有效且不弹超时，不要选 relay），中转地址/密钥/模型照填下面三项。grok / claude / gemini / deepseek 为官方直连。"
+    default_value: "openai"
+    options:
+      - "openai"
+      - "relay"
+      - "grok"
+      - "claude"
+      - "gemini"
+      - "deepseek"
+  RelayURL:
+    name: "[中转] 地址"
+    default_value: "http://100.80.229.94:3065/v1"
+    description: "写到 /v1 为止，例如 https://example.com/v1。只写域名时会自动补上 /v1。接自建网关填 http://100.80.229.94:3065/v1（IP 版，留空默认就是这个；ts.net 域名手机 DNS 解析不了，别填）。"
+  RelayKey:
+    name: "[中转] 密钥"
+    description: "中转的 API 密钥。自建中转不需要密钥时可以留空。"
+  RelayModel:
+    name: "[中转] 模型名称"
+    default_value: "WorkBuddy-国内版-deepseek-v4-pro"
+    description: "按中转给的名称填写，必填。接自建网关留空默认 WorkBuddy-国内版-deepseek-v4-pro。"
+  RelayFormat:
+    name: "[中转] 接口格式"
+    description: "openai（绝大多数中转）/ anthropic（Claude 格式）。不确定就保持 openai。"
+    default_value: "openai"
+    options:
+      - "openai"
+      - "anthropic"
+  GrokKey:
+    name: "[Grok] 密钥"
+    description: "在官方开发者平台创建，网页版订阅登录不能用。"
+  GrokModel:
+    name: "[Grok] 模型名称"
+    default_value: "grok-4"
+  ClaudeKey:
+    name: "[Claude] 密钥"
+    description: "在官方开发者平台创建，网页版订阅登录不能用。"
+  ClaudeModel:
+    name: "[Claude] 模型名称"
+    default_value: "claude-sonnet-5-5"
+  OpenAIKey:
+    name: "[GPT] 密钥"
+    description: "在官方开发者平台创建，网页版订阅登录不能用。"
+  OpenAIModel:
+    name: "[GPT] 模型名称"
+    default_value: "gpt-5"
+  GeminiKey:
+    name: "[Gemini] 密钥"
+    description: "在官方开发者平台创建，网页版订阅登录不能用。"
+  GeminiModel:
+    name: "[Gemini] 模型名称"
+    default_value: "gemini-2.5-flash"
+  DeepSeekKey:
+    name: "[DeepSeek] 密钥"
+    description: "在官方开发者平台创建，网页版订阅登录不能用。"
+  DeepSeekModel:
+    name: "[DeepSeek] 模型名称"
+    default_value: "deepseek-chat"
+  ImageProvider:
+    name: "[画图] 用哪一家画图"
+    description: "grok / openai / gemini / relay（用中转的地址和密钥）。留空表示不画图。对话模型需要支持工具调用。"
+  ImageModel:
+    name: "[画图] 模型名称"
+    description: "留空用默认。用 relay 画图时必填。"
+  SystemPrompt:
+    name: "[通用] 系统提示词"
+    description: "留空用内置的。里面不要出现英文双引号。"
+  ComposePrompt:
+    name: "[创作] 系统提示词"
+    description: "写作工具「撰写」用，留空用内置的。不要出现英文双引号。"
+  VisionPrompt:
+    name: "[视觉智能] 系统提示词"
+    description: "相机识图用，留空用内置的。不要出现英文双引号。模型必须能识图。"
+  MaxTokens:
+    name: "[通用] 回答最多多少 token"
+    description: "默认 400，太长 Siri 会等超时。"
+    default_value: "400"
+  Timeout:
+    name: "[通用] 最多等多少秒"
+    description: "要等模型写完才会显示，画图更慢。范围 10 到 110，默认 60。"
+    default_value: "60"
+  Policy:
+    name: "[通用] 请求模型时走哪个策略"
+    description: "留空按规则自动选。连不上时填你的代理策略组名称。"
+  AccountText:
+    name: "[设置页] 账号名处显示的文字"
+    description: "可用 {provider} 服务商、{model} 模型名、{balance} 余额。目前只有 DeepSeek 能查余额。"
+    default_value: "{model} · {balance}"
+  EnableChat:
+    name: "[接管] Siri 对话"
+    description: "1 用你的模型回答，0 原样交给千问。"
+    default_value: "1"
+    options:
+      - "1"
+      - "0"
+  EnableCompose:
+    name: "[接管] 写作工具「撰写」"
+    description: "1 用你的模型来写，0 原样交给千问。"
+    default_value: "1"
+    options:
+      - "1"
+      - "0"
+  EnableVision:
+    name: "[接管] 视觉智能（相机识图）"
+    description: "1 用你的模型识图（模型必须能识图），0 原样交给千问。"
+    default_value: "1"
+    options:
+      - "1"
+      - "0"
+  EnableAccount:
+    name: "[接管] 设置页账号名"
+    description: "1 显示「模型名 · 余额」，0 显示千问原来的账号。"
+    default_value: "1"
+    options:
+      - "1"
+      - "0"
+  LogLevel:
+    name: "[调试] 日志等级"
+    description: "OFF / ERROR / WARN / INFO / DEBUG / ALL，默认 WARN。"
+    default_value: "WARN"
+    options:
+      - "OFF"
+      - "ERROR"
+      - "WARN"
+      - "INFO"
+      - "DEBUG"
+      - "ALL"
+mitm:
+  hostnames:
+    - "prod-yabuli.qianwen.com"
+    - "oauth2-open.qianwen.com"
+    - "yabuli-sh-prod.oss-cn-shanghai.aliyuncs.com"
+scriptings:
+  - http_request:
+      name: "Siri 大模型（对话/撰写/视觉）"
+      match: "^https://prod-yabuli\\.qianwen\\.com/v1/sessions/responses(?:\\?.*)?$"
+      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/siri-llm-request-v12.js"
+      timeout: 90
+      body_required: true
+      max_size: 4194304
+  - http_request:
+      name: "Siri 大模型（账号名）"
+      match: "^https://oauth2-open\\.qianwen\\.com/gateway/oauth2/me(?:\\?.*)?$"
+      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/siri-llm-account-v12.js"
+      timeout: 30
+  - http_request:
+      name: "Siri 大模型（画图图片）"
+      match: "^https://yabuli-sh-prod\\.oss-cn-shanghai\\.aliyuncs\\.com/yabuli/image-generation/prod/final/siri-llm/[0-9a-f]+\\.(?:png|jpg|webp)(?:\\?.*)?$"
+      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/siri-llm-image-v12.js"
+      timeout: 30
+  - http_request:
+      name: "Siri 大模型（设置面板）"
+      match: "^https://oauth2-open\\.qianwen\\.com(?:/gateway/oauth/banned(?:\\?.*)?|/siri-llm/.*)$"
+      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/siri-llm-web-v12.js"
+      timeout: 70
+      body_required: true
+      max_size: 262144
+  - generic:
+      name: "Siri 大模型（状态）"
+      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/siri-llm-panel-v12.js"
+      timeout: 30

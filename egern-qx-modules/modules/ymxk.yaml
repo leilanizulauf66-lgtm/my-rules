@@ -5,29 +5,29 @@ scriptings:
   - http_request:
       name: 'ymxk-1'
       match: '^https:\/\/appapi\.changan-mazda\.com\.cn\/'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/ymxk.js'
+      script_url: 'https://surge.168434.xyz/qx/js/ymxk.js'
       timeout: 30
   - schedule:
       name: 'ymxk-cron-1'
       cron: '30 8 * * *'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/ymxk.js'
+      script_url: 'https://surge.168434.xyz/qx/js/ymxk.js'
       timeout: 120
   - http_response:
       name: 'ymxk-2'
       match: '^https:\/\/appapi\.changan-mazda\.com\.cn\/api-auth\/oauth\/mobile\/mobileLogin(?:V2)?'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/ymxk.js'
+      script_url: 'https://surge.168434.xyz/qx/js/ymxk.js'
       body_required: true
       timeout: 30
   - http_response:
       name: 'ymxk-3'
       match: '^https:\/\/appapi\.changan-mazda\.com\.cn\/api-auth\/oauth\/current\/user'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/ymxk.js'
+      script_url: 'https://surge.168434.xyz/qx/js/ymxk.js'
       body_required: true
       timeout: 30
   - http_response:
       name: 'ymxk-4'
       match: '^https:\/\/appapi\.changan-mazda\.com\.cn\/api-user\/user\/usernameForWxV2'
-      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/ymxk.js'
+      script_url: 'https://surge.168434.xyz/qx/js/ymxk.js'
       body_required: true
       timeout: 30
 mitm:
