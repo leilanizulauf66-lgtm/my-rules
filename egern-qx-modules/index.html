@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>小松鼠 Egern 模块库</title><style>
+:root{--bg:#f4f6fb;--card:#fff;--text:#1a1d26;--muted:#7a8095;--accent:#3b6ef6;--border:#e6e9f2;--chip:#eef2fe;--ok:#16a34a;--bad:#dc2626}
+@media(prefers-color-scheme:dark){:root{--bg:#10121a;--card:#1a1d29;--text:#eceef6;--muted:#9aa1b8;--accent:#6b8fff;--border:#262b3d;--chip:#232a42}}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:-apple-system,"PingFang SC",sans-serif;background:var(--bg);color:var(--text);padding:20px 16px 48px;max-width:860px;margin:auto}
+header{text-align:center;padding:18px 0 8px}h1{font-size:28px}.sub{color:var(--muted);margin-top:6px;font-size:14px}
+.note{color:var(--muted);font-size:13px;line-height:1.7;margin:12px auto;max-width:640px;text-align:center}
+.search{width:100%;padding:12px 16px;border:1px solid var(--border);border-radius:14px;background:var(--card);color:var(--text);font-size:15px;outline:none;margin:14px 0 12px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.tab{padding:7px 16px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--muted);font-size:14px;cursor:pointer}
+.tab.on{background:var(--accent);color:#fff;font-weight:600}.grid{display:grid;grid-template-columns:1fr;gap:12px}@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.name{font-size:16px;font-weight:700}.meta{display:flex;gap:6px;flex-wrap:wrap}.chip{background:var(--chip);color:var(--accent);font-size:12px;padding:3px 9px;border-radius:999px}
+.chip.gray{background:var(--bg);color:var(--muted)}.chip.ok{color:var(--ok)}.chip.bad{color:var(--bad)}
+.desc{color:var(--muted);font-size:13px;line-height:1.65;flex:1}.actions{display:flex;gap:8px}
+.import{flex:1;text-align:center;background:var(--accent);color:#fff;border:0;font-weight:600;font-size:14px;padding:10px;border-radius:12px;cursor:pointer}
+.copy{padding:10px 14px;border:1px solid var(--border);background:transparent;color:var(--muted);border-radius:12px;cursor:pointer}
+footer{text-align:center;color:var(--muted);font-size:12px;line-height:1.8;margin-top:32px}a{color:var(--accent)}
+</style></head><body>
+<header><h1>🐿️ 小松鼠 Egern 模块库</h1><div class="sub" id="count"></div>
+<p class="note">由 ZenmoFeiShi QX 规则经 Surge 版自动转换为 Egern YAML，每日跟随上游更新。点「复制导入链接」，到 Egern「工具 → 模块」粘贴添加；需开启 MITM 并信任证书。勾选「我的清单」可收藏挑选（保存在本机浏览器）。</p></header>
+<input class="search" id="q" type="search" placeholder="搜索应用、规则或功能">
+<div class="tabs" id="tabs"></div><div class="grid" id="grid"></div>
+<footer>原作者 ZenmoFeiShi · 上游 <a href="https://github.com/jiuyueqingcheng/surge/tree/main/qx">jiuyueqingcheng/surge</a> · 每日自动同步转换</footer>
+<script>
+const RAW=location.origin+location.pathname.replace(/[^/]*$/,'')+'modules/';
+let DATA=[],cat='全部';const fav=JSON.parse(localStorage.getItem('fav')||'[]');
+fetch('modules.json').then(r=>r.json()).then(d=>{DATA=d;render()});
+function tabs(){const cats=['全部','我的清单',...new Set(DATA.map(x=>x.category))];
+ document.getElementById('tabs').innerHTML=cats.map(c=>`<button class="tab ${c==cat?'on':''}" onclick="cat='${c}';render()">${c}</button>`).join('')}
+function render(){tabs();const q=document.getElementById('q').value.toLowerCase();
+ const list=DATA.filter(x=>(cat=='全部'||(cat=='我的清单'?fav.includes(x.file):x.category==cat))&&(x.name+x.desc).toLowerCase().includes(q));
+ document.getElementById('count').textContent=`共 ${DATA.length} 个模块 · 已收藏 ${fav.length} · 同步于 ${DATA[0]?.synced||''}`;
+ document.getElementById('grid').innerHTML=list.map(x=>`<div class="card"><div class="name">${x.name}</div>
+ <div class="meta"><span class="chip">${x.category}</span><span class="chip gray">${x.schedule}</span>
+ <span class="chip ${x.status=='正常'?'ok':'bad'}">${x.status}</span><span class="chip gray">上游更新 ${x.update}</span></div>
+ <div class="desc">${x.desc}</div><div class="actions">
+ <button class="import" onclick="copyUrl('${x.yaml}')">复制导入链接</button>
+ <button class="copy" onclick="toggleFav('${x.file}')">${fav.includes(x.file)?'★ 已收藏':'☆ 收藏'}</button></div></div>`).join('')||'<p style="color:var(--muted)">没有匹配的模块</p>'}
+function copyUrl(y){navigator.clipboard.writeText(RAW+y).then(()=>alert('已复制，到 Egern 工具→模块 粘贴添加'))}
+function toggleFav(f){const i=fav.indexOf(f);i>=0?fav.splice(i,1):fav.push(f);localStorage.setItem('fav',JSON.stringify(fav));render()}
+document.getElementById('q').oninput=render;
+</script></body></html>

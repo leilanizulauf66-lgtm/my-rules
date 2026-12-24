@@ -1,0 +1,83 @@
+name: 'T3 出行净化'
+description: '广告弹窗、推送、负一屏、首页菜单精简。（由 QX 规则转换，原作者 ZenmoFeiShi）（Egern 转换版，上游 ZenmoFeiShi QX / jiuyueqingcheng Surge）'
+author: 'ZenmoFeiShi（Surge 转换）'
+body_rewrites:
+  - response_jq: {match: '^https:\/\/passenger\.t3go\.cn(:\d+)?\/solution-passenger-api\/notoken\/trip\/api\/solution\/passenger\/open\/getHomeMenuList', filter: '.data.baseMenuList |= map(select(.menuId == "100001" or .menuId == "100018" or .menuId == "100046")) | .data.subMenuList = []'}
+  - response_jq: {match: '^https:\/\/passenger\.t3go\.cn(:\d+)?\/passenger-activity-api\/notoken\/api\/v\d\/ad\/getNegativescreen', filter: '.data = null'}
+  - response_jq: {match: '^https:\/\/passenger\.t3go\.cn(:\d+)?\/passenger-activity-api\/notoken\/api\/v\d\/ad\/getActivityPopup', filter: '.data = null'}
+  - response_jq: {match: '^https:\/\/passenger\.t3go\.cn(:\d+)?\/passenger-activity-api\/notoken\/api\/v\d\/ad\/getNotices', filter: '.data = null'}
+  - response_jq: {match: '^https:\/\/passenger\.t3go\.cn(:\d+)?\/passenger-activity-api\/notoken\/api\/v\d\/resourceLocation\/floating', filter: '.data = null'}
+scriptings:
+  - http_request:
+      name: 'T3-1'
+      match: '^https:\/\/passenger\.t3go\.cn(:\d+)?\/passenger-activity-api\/api\/ad\/act\/v1\/notoken\/popup'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'T3-2'
+      match: '^https:\/\/passenger\.t3go\.cn(:\d+)?\/passenger-activity-api\/api\/ad\/act\/v1\/notoken\/negativeScreen'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'T3-3'
+      match: '^https:\/\/passenger\.t3go\.cn(:\d+)?\/open-app-api\/api\/intime\/push\/offline\/pull'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'T3-4'
+      match: '^https:\/\/passenger\.t3go\.cn(:\d+)?\/passenger-activity-api\/api\/ad\/act\/v1\/notoken\/addressUp'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'T3-5'
+      match: '^https:\/\/passenger\.t3go\.cn(:\d+)?\/passenger-activity-api\/api\/v1\/ad\/getNotices'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'T3-6'
+      match: '^https:\/\/passenger\.t3go\.cn(:\d+)?\/passenger-activity-api\/notoken\/api\/v1\/resource\/getPageSceneListData'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'T3-7'
+      match: '^https:\/\/passenger\.t3go\.cn(:\d+)?\/passenger-activity-api\/api\/v1\/resource\/getTripRemind'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'T3-8'
+      match: '^https:\/\/passenger\.t3go\.cn(:\d+)?\/common-app-api\/api\/passenger\/v1\/getCardInfo'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'T3-9'
+      match: '^https:\/\/passenger\.t3go\.cn(:\d+)?\/passenger-activity-api\/api\/v3\/resource\/bottom'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'T3-10'
+      match: '^https:\/\/passenger\.t3go\.cn(:\d+)?\/passenger-app-api\/notoken\/api\/home\/v\d\/leftmenu'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'T3-11'
+      match: '^http:\/\/.+\/resolve'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject'}
+mitm:
+  hostnames:
+    - '*.t3go.cn'
+    - '124.71.144.189'
+    - '123.60.34.69'
+    - '121.36.220.180'
+    - '121.37.134.39'

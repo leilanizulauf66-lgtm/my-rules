@@ -1,0 +1,126 @@
+name: '黑料不打烊净化'
+description: '网页净化：SSP 广告层、信息流与详情页广告、悬浮轮播、底部与首页弹窗、添加到主屏幕横幅、播放器前后贴与暂停广告。（由 QX 规则转换，原作者 ZenmoFeiShi）（Egern 转换版，上游 ZenmoFeiShi QX / jiuyueqingcheng Surge）'
+author: 'ZenmoFeiShi（Surge 转换）'
+header_rewrites:
+  - replace: {match: '^https?:\/\/(?:www\.)?(?:heiliao|hlwxx|hlwj\d*|hlcx\d*)\.com\/(?:api\/ssp\/config|html\/pgx-feed\.json|html\/popup-feed\.json|index\/popup_gate)(?:\?.*)?$', name: 'Accept-Encoding', value: 'identity', type: request}
+  - replace: {match: '^https?:\/\/(?:www\.)?(?:heiliao|hlwxx|hlwj\d*|hlcx\d*)\.com\/(?!static\/|favicon|api\/|index\/|uploads\/|html\/pgx-feed|html\/popup-feed)', name: 'Accept-Encoding', value: 'identity', type: request}
+  - replace: {match: '^https?:\/\/(?:www\.)?97baoliao\.com\/(?!usr\/|storage\/|api\/|favicon\.ico)', name: 'Accept-Encoding', value: 'identity', type: request}
+scriptings:
+  - http_response:
+      name: 'hlwxx_remove_ads-2'
+      match: '^https?:\/\/(?:www\.)?(?:heiliao|hlwxx|hlwj\d*|hlcx\d*)\.com\/(?:api\/ssp\/config|html\/pgx-feed\.json|html\/popup-feed\.json|index\/popup_gate)(?:\?.*)?$'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/hlwxx_remove_ads.js'
+      body_required: true
+      timeout: 30
+  - http_response:
+      name: 'hlwxx_remove_ads-4'
+      match: '^https?:\/\/(?:www\.)?(?:heiliao|hlwxx|hlwj\d*|hlcx\d*)\.com\/(?!static\/|favicon|api\/|index\/|uploads\/|html\/pgx-feed|html\/popup-feed)'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/hlwxx_remove_ads.js'
+      body_required: true
+      timeout: 30
+  - http_response:
+      name: 'hlwxx_remove_ads-6'
+      match: '^https?:\/\/(?:www\.)?97baoliao\.com\/(?!usr\/|storage\/|api\/|favicon\.ico)'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/hlwxx_remove_ads.js'
+      body_required: true
+      timeout: 30
+  - http_request:
+      name: 'hlwxx_remove_ads-7'
+      match: '^https?:\/\/(?:www\.)?97baoliao\.com\/storage\/static\/popup-feed\.json(?:\?.*)?$'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'hlwxx_remove_ads-8'
+      match: '^https?:\/\/(?:www\.)?97baoliao\.com\/usr\/plugins\/AiSuite\/assets\/js\/adfloat\.js(?:\?.*)?$'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject'}
+  - http_request:
+      name: 'hlwxx_remove_ads-9'
+      match: '^https?:\/\/(?:www\.)?97baoliao\.com\/usr\/themes\/Mirages\/js\/7\.10\.0\/bottom_ad_poll\.js(?:\?.*)?$'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject'}
+  - http_request:
+      name: 'hlwxx_remove_ads-10'
+      match: '^https?:\/\/api-ad\d+\.adsdk\d+\.cc'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'hlwxx_remove_ads-11'
+      match: '^https?:\/\/api-dc2?-prod-\d+\.cyou\/api\/eventTracking'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'hlwxx_remove_ads-12'
+      match: '^https?:\/\/stats\.kwvprfcr\.xyz'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject'}
+  - http_request:
+      name: 'hlwxx_remove_ads-13'
+      match: '^https?:\/\/mc\.yandex\.ru'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject'}
+  - http_request:
+      name: 'hlwxx_remove_ads-14'
+      match: '^https?:\/\/api1\.cghhqca\.cc\/api\/eventTracking'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'hlwxx_remove_ads-15'
+      match: '^https?:\/\/api\.shuifeng\.cc\/api\/eventTracking'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'hlwxx_remove_ads-16'
+      match: '^https?:\/\/ads\.zyudkkup\.com\/api\/eventTracking'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'hlwxx_remove_ads-17'
+      match: '^https?:\/\/static\.cloudflareinsights\.com\/beacon'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject'}
+  - http_request:
+      name: 'hlwxx_remove_ads-18'
+      match: '^https?:\/\/(?:www\.)?googletagmanager\.com\/(?:gtag\/js|gtm\.js)(?:\?.*)?$'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject'}
+  - http_request:
+      name: 'hlwxx_remove_ads-19'
+      match: '^https?:\/\/(?:www\.)?google-analytics\.com\/'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject'}
+mitm:
+  hostnames:
+    - '*heiliao*'
+    - '*hlwxx*'
+    - '*hlwj*'
+    - '*hlcx*'
+    - '*97baoliao*'
+    - '*.adsdk2.cc'
+    - '*.adsdk3.cc'
+    - '*.adsdk4.cc'
+    - 'api-dc-prod-001.cyou'
+    - 'api-dc-prod-002.cyou'
+    - 'api-dc2-prod-01.cyou'
+    - 'api-dc2-prod-02.cyou'
+    - 'stats.kwvprfcr.xyz'
+    - 'mc.yandex.ru'
+    - 'api1.cghhqca.cc'
+    - 'api.shuifeng.cc'
+    - 'ads.zyudkkup.com'
+    - 'static.cloudflareinsights.com'
+    - '*.googletagmanager.com'
+    - '*.google-analytics.com'

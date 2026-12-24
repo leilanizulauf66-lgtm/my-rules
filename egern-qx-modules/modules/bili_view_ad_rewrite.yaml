@@ -1,0 +1,59 @@
+name: 'B站 gRPC 数据包净化'
+description: '过滤视频推荐广告、搜索预填词和热门页推荐。（由 QX 规则转换，原作者 ZenmoFeiShi）（Egern 转换版，上游 ZenmoFeiShi QX / jiuyueqingcheng Surge）'
+author: 'ZenmoFeiShi（Surge 转换）'
+body_rewrites:
+  - response_jq: {match: '^https?:\/\/api\.bilibili\.com\/x\/vip\/window\/list\?', filter: '.data.list = []'}
+  - response_jq: {match: '^https?:\/\/api\.bilibili\.com\/x\/vip\/web\/vip_center\/(v2|modules)', filter: '.data.benefits = [] | .data.welfare = null | .data.free_welfare = null | .data.draw_cards_welfare = null | .data.draw_cards_welfare_v2 = null'}
+scriptings:
+  - http_response:
+      name: 'bili_view_ad_rewrite-1'
+      match: '^https:\/\/app\.bilibili\.com\/bilibili\.app\.viewunite\.v1\.View\/View$'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/bili_view_ad.js'
+      body_required: true
+      timeout: 30
+  - http_response:
+      name: 'bili_view_ad_rewrite-2'
+      match: '^https:\/\/app\.bilibili\.com\/bilibili\.app\.playerunite\.v1\.Player\/PlayViewUnite$'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/bili_view_ad.js'
+      body_required: true
+      timeout: 30
+  - http_response:
+      name: 'bili_view_ad_rewrite-3'
+      match: '^https:\/\/app\.bilibili\.com\/bilibili\.app\.interface\.v1\.Search\/DefaultWords$'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/bili_view_ad.js'
+      body_required: true
+      timeout: 30
+  - http_response:
+      name: 'bili_view_ad_rewrite-4'
+      match: '^https:\/\/app\.bilibili\.com\/bilibili\.app\.show\.v1\.Popular\/Index$'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/bili_view_ad.js'
+      body_required: true
+      timeout: 30
+  - http_response:
+      name: 'bili_view_ad_rewrite-5'
+      match: '^https:\/\/app\.bilibili\.com\/bilibili\.app\.dynamic\.v2\.Dynamic\/DynAll$'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/bili_view_ad.js'
+      body_required: true
+      timeout: 30
+  - http_request:
+      name: 'bili_view_ad_rewrite-6'
+      match: '^https:\/\/cm\.bilibili\.com\/cm\/api\/(conversion|fees)\/'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'bili_view_ad_rewrite-7'
+      match: '^https:\/\/dataflow\.biliapi\.com\/log\/pbmobile\/'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-200'}
+  - http_request:
+      name: 'bili_view_ad_rewrite-8'
+      match: '^https:\/\/api-pt\.chuangyuejoy\.com\/ad\/'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+mitm:
+  hostnames:
+    - '*bili*'
+    - 'api-pt.chuangyuejoy.com'

@@ -1,0 +1,43 @@
+name: '腾讯视频净化'
+description: '过滤开屏与视频前贴片，精简底栏和个人页。（由 QX 规则转换，原作者 ZenmoFeiShi）（Egern 转换版，上游 ZenmoFeiShi QX / jiuyueqingcheng Surge）'
+author: 'ZenmoFeiShi（Surge 转换）'
+rules:
+  - domain: {match: 'iacc.stgw.qq.com', policy: REJECT}
+  - domain: {match: 'tacc.video.qq.com', policy: REJECT}
+scriptings:
+  - http_request:
+      name: 'TxvideoAD-1'
+      match: '^https?:\/\/i\.video\.qq\.com\/(?:\?.*)?$'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/Txvideoad.js'
+      body_required: true
+      timeout: 30
+  - http_response:
+      name: 'TxvideoAD-2'
+      match: '^https?:\/\/i\.video\.qq\.com\/(?:\?.*)?$'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/Txvideoad.js'
+      body_required: true
+      timeout: 30
+  - http_response:
+      name: 'TxvideoAD-3'
+      match: '^https?:\/\/iacc\.qq\.com\/(?:\?.*)?$'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/Txvideoad.js'
+      body_required: true
+      timeout: 30
+  - http_response:
+      name: 'TxvideoAD-4'
+      match: '^https?:\/\/config\.ab\.qq\.com\/tab\/GetTabRemoteConfig(?:\?.*)?$'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/Txvideoad.js'
+      body_required: true
+      timeout: 30
+  - http_response:
+      name: 'TxvideoAD-5'
+      match: '^https:\/\/rdelivery\.qq\.com\/v1\/sdkconfig\/get(?:\?.*)?$'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/Txvideoad.js'
+      body_required: true
+      timeout: 30
+mitm:
+  hostnames:
+    - 'i.video.qq.com'
+    - 'iacc.qq.com'
+    - 'config.ab.qq.com'
+    - 'rdelivery.qq.com'

@@ -1,0 +1,32 @@
+name: '顺丰净化'
+description: '顺丰 App 净化：广告与推荐位、积分商城横幅、视频标签。（由 QX 规则转换，原作者 ZenmoFeiShi）（Egern 转换版，上游 ZenmoFeiShi QX / jiuyueqingcheng Surge）'
+author: 'ZenmoFeiShi（Surge 转换）'
+scriptings:
+  - http_request:
+      name: 'SF-1'
+      match: '^https:\/\/ccsp-egmas\.sf-express\.com\/cx-app-video\/video\/app\/video\/labelClusterList'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'SF-2'
+      match: '^https:\/\/ucmp\.sf-express\.com\/proxy\/esgcempcore\/memberGoods\/pointMallService\/goodsList'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'SF-3'
+      match: '^https:\/\/ccsp-egmas\.sf-express\.com\/cx-app-base\/base\/app\/ad\/queryInfoFlow'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'SF-4'
+      match: '^https:\/\/ccsp-egmas\.sf-express\.com\/cx-app-base\/base\/app\/bms\/queryRecommend'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+mitm:
+  hostnames:
+    - 'ucmp.sf-express.com'
+    - 'ccsp-egmas.sf-express.com'

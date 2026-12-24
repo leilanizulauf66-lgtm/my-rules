@@ -1,0 +1,32 @@
+name: 'X字幕 无限翻译次数'
+description: 'X字幕（xzimu）无限翻译次数。（由 QX 规则转换，原作者 ZenmoFeiShi）（Egern 转换版，上游 ZenmoFeiShi QX / jiuyueqingcheng Surge）'
+author: 'ZenmoFeiShi（Surge 转换）'
+scriptings:
+  - http_response:
+      name: 'xzimu-unlock-1'
+      match: '^http:\/\/apps\.tltgame\.com\/api\/user\/updateStatus'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/xzimu-unlock.js'
+      body_required: true
+      timeout: 30
+  - http_request:
+      name: 'xzimu-unlock-2'
+      match: '^http:\/\/apps\.tltgame\.com\/api\/task\/offline\/post'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/xzimu-unlock.js'
+      body_required: true
+      timeout: 30
+  - http_response:
+      name: 'xzimu-unlock-3'
+      match: '^http:\/\/apps\.tltgame\.com\/api\/task\/offline\/post'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/xzimu-unlock.js'
+      body_required: true
+      timeout: 30
+  - http_request:
+      name: 'xzimu-unlock-4'
+      match: '^http:\/\/47\.251\.39\.178:18080\/task\/runSegment'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/xzimu-unlock.js'
+      body_required: true
+      timeout: 30
+mitm:
+  hostnames:
+    - 'apps.tltgame.com'
+    - '47.251.39.178'

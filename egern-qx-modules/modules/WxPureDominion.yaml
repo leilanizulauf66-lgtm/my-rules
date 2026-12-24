@@ -1,0 +1,218 @@
+name: '小程序净化合集'
+description: '小桔充电、云快充、同程旅行、美团小程序。（由 QX 规则转换，原作者 ZenmoFeiShi）（Egern 转换版，上游 ZenmoFeiShi QX / jiuyueqingcheng Surge）'
+author: 'ZenmoFeiShi（Surge 转换）'
+scriptings:
+  - http_request:
+      name: 'WxPureDominion-1'
+      match: '^https:\/\/energy\.xiaojukeji\.com\/mission\/api\/page\/activityInfo'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'WxPureDominion-2'
+      match: '^https:\/\/energy\.xiaojukeji\.com\/mission\/api\/page\/getPageDetail'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'WxPureDominion-3'
+      match: '^https:\/\/energy\.xiaojukeji\.com\/energy\/hummer\/api\/resource\/display'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'WxPureDominion-4'
+      match: '^https:\/\/energy\.xiaojukeji\.com\/am\/marketing\/api\/member\/facade\/charge\/personal\/center'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'WxPureDominion-5'
+      match: '^https:\/\/gw3\.ykccn\.com\/api\/omp\/mt\/enterpriseWeChatConfig\/app\/queryCityConfig'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'WxPureDominion-6'
+      match: '^https:\/\/gw3\.ykccn\.com\/api\/omp\/mt\/appAdvertising\/queryAdvertisingByParams'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'WxPureDominion-7'
+      match: '^https:\/\/gw3\.ykccn\.com\/api\/omp\/mt\/charge\/activity\/package\/newest'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'WxPureDominion-8'
+      match: '^https:\/\/wx\.17u\.cn\/wxorderextend\/banner\/get'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'WxPureDominion-9'
+      match: '^https:\/\/wx\.17u\.cn\/wxorderextend\/banner\/get'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'WxPureDominion-10'
+      match: '^https:\/\/wx\.17u\.cn\/xcxhomeapi\/aggregator\/index'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'WxPureDominion-11'
+      match: '^https:\/\/wx\.17u\.cn\/mytourapi\/mytrip\/blankflight'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'WxPureDominion-12'
+      match: '^https:\/\/wx\.17u\.cn\/membermessageuserapi\/message\/list'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'WxPureDominion-13'
+      match: '^https:\/\/wx\.17u\.cn\/wechatmypubapi\/myInfo\/messageBox'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'WxPureDominion-14'
+      match: '^https:\/\/wx\.17u\.cn\/membermessageuserapi\/category\/getCategory'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'WxPureDominion-15'
+      match: '^https:\/\/wx\.17u\.cn\/homemarketapi\/search\/recommend'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'WxPureDominion-16'
+      match: '^https:\/\/wx\.17u\.cn\/mytourapi\/blankpage\/recommendList'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'WxPureDominion-17'
+      match: '^https:\/\/wx\.17u\.cn\/homemarketapi\/aggregator\/index'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'WxPureDominion-18'
+      match: '^https:\/\/wx\.17u\.cn\/wxocbdapi\/adService\/getAd'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'WxPureDominion-19'
+      match: '^https:\/\/wx\.17u\.cn\/homemarketapi\/aggregator\/index'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'WxPureDominion-20'
+      match: '^https:\/\/wx\.17u\.cn\/xcxhomeapi\/home\/converge'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'WxPureDominion-21'
+      match: '^https:\/\/wx\.17u\.cn\/platformpubapi\/customer\/lead\/getInfo'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'WxPureDominion-22'
+      match: '^https:\/\/wx\.17u\.cn\/mytourapi\/mytrip\/toptips'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'WxPureDominion-23'
+      match: '^https:\/\/wx\.17u\.cn\/vacation\/webapp\/tailor\/miniHomeConfig'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'WxPureDominion-24'
+      match: '^https:\/\/wx\.17u\.cn\/wireless\/monitor\/wx\/common\/compressevent'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'WxPureDominion-25'
+      match: '^https:\/\/wx\.17u\.cn\/wechatmypubapi\/myInfo\/listIcons'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'WxPureDominion-26'
+      match: '^https:\/\/a1d5b283e-wx621112590b635086\.sh\.wxgateway\.com\/xcxhomeapi\/home\/screen'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'WxPureDominion-27'
+      match: '^https:\/\/mapi\.dianping\.com\/baymax\/adrec\/getrecads'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'WxPureDominion-28'
+      match: '^https:\/\/mapi\.dianping\.com\/baymax\/getSlotAds'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_response:
+      name: 'WxPureDominion-29'
+      match: '^https:\/\/web\.meituan\.com\/api\/miniprogram\/tabbar\/all\/query'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/MeiTuanNoAd.js'
+      body_required: true
+      timeout: 30
+  - http_response:
+      name: 'WxPureDominion-30'
+      match: '^https:\/\/web\.meituan\.com\/api\/miniprogram\/index\/aggregate'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/MeiTuanNoAd.js'
+      body_required: true
+      timeout: 30
+  - http_request:
+      name: 'WxPureDominion-31'
+      match: '^https:\/\/web\.meituan\.com\/api\/miniprogram\/my\/novelZone'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'WxPureDominion-32'
+      match: '^https:\/\/web\.meituan\.com\/api\/miniprogram\/my\/resources'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'WxPureDominion-33'
+      match: '^https:\/\/npay\.meituan\.com\/conch\/flow\/mypage-wallet-info'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'WxPureDominion-34'
+      match: '^https:\/\/web\.meituan\.com\/newUser\/returnMoney\/popWindow'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+mitm:
+  hostnames:
+    - 'energy.xiaojukeji.com'
+    - 'gw3.ykccn.com'
+    - 'wx.17u.cn'
+    - 'web.meituan.com'
+    - 'npay.meituan.com'
+    - 'mapi.dianping.com'
+    - 'a1d5b283e-wx621112590b635086.sh.wxgateway.com'
+    - 'apimobile.meituan.com'

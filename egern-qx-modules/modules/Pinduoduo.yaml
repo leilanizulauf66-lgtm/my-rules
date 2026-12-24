@@ -1,0 +1,44 @@
+name: '拼多多净化'
+description: '拼多多净化底栏与弹窗（适配 8.29.0）。（由 QX 规则转换，原作者 ZenmoFeiShi）（Egern 转换版，上游 ZenmoFeiShi QX / jiuyueqingcheng Surge）'
+author: 'ZenmoFeiShi（Surge 转换）'
+rules:
+  - domain: {match: 'titan.pinduoduo.com', policy: REJECT}
+  - domain: {match: 'titan-mt.pinduoduo.com', policy: REJECT}
+  - ip_cidr: {match: '81.69.105.47/32', policy: REJECT}
+  - ip_cidr: {match: '81.69.104.17/32', policy: REJECT}
+  - ip_cidr: {match: '81.69.104.33/32', policy: REJECT}
+  - ip_cidr: {match: '81.69.204.21/32', policy: REJECT}
+  - ip_cidr: {match: '81.69.105.56/32', policy: REJECT}
+  - ip_cidr: {match: '81.69.116.33/32', policy: REJECT}
+  - ip_cidr: {match: '49.235.102.145/32', policy: REJECT}
+  - ip_cidr: {match: '49.235.102.190/32', policy: REJECT}
+  - ip_cidr: {match: '49.235.102.235/32', policy: REJECT}
+  - ip_cidr: {match: '111.231.130.223/32', policy: REJECT}
+  - ip_cidr: {match: '212.129.232.162/32', policy: REJECT}
+  - ip_cidr: {match: '111.231.95.17/32', policy: REJECT}
+  - ip_cidr: {match: '183.194.214.14/32', policy: REJECT}
+  - ip_cidr: {match: '183.194.214.20/32', policy: REJECT}
+  - ip_cidr: {match: '183.194.214.21/32', policy: REJECT}
+  - ip_cidr: {match: '117.185.244.145/32', policy: REJECT}
+scriptings:
+  - http_response:
+      name: 'Pinduoduo-1'
+      match: '^https:\/\/api\.pinduoduo\.com\/api\/alexa\/homepage\/hub(\/refresh)?\?'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/Pinduoduo.js'
+      body_required: true
+      timeout: 30
+  - http_response:
+      name: 'Pinduoduo-2'
+      match: '^https:\/\/api\.pinduoduo\.com\/api\/(aquarius|flow)\/hungary\/(window\/)?global\/'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/Pinduoduo.js'
+      body_required: true
+      timeout: 30
+  - http_response:
+      name: 'Pinduoduo-3'
+      match: '^https:\/\/api\.pinduoduo\.com\/api\/growth\/nagato\/app\/index\/gather'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/Pinduoduo.js'
+      body_required: true
+      timeout: 30
+mitm:
+  hostnames:
+    - 'api.pinduoduo.com'

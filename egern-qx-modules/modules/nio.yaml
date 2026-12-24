@@ -1,0 +1,23 @@
+name: '蔚来 签到与惊喜商城'
+description: '自动签到 + 惊喜商城浏览任务（进入「我的」自动保存凭证）。（由 QX 规则转换，原作者 ZenmoFeiShi）（Egern 转换版，上游 ZenmoFeiShi QX / jiuyueqingcheng Surge）'
+author: 'ZenmoFeiShi（Surge 转换）'
+scriptings:
+  - http_request:
+      name: 'nio-1'
+      match: '^https:\/\/gateway-front-external\.nio\.com\/moat\/2001244\/n\/c\/csd-config\/config'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/NIO.js'
+      timeout: 30
+  - schedule:
+      name: 'nio-cron-1'
+      cron: '40 8 * * *'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/NIO.js'
+      timeout: 120
+  - http_request:
+      name: 'nio-2'
+      match: '^https:\/\/app\.nio\.com\/n\/c\/award\/v2\/checkin'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/NIO.js'
+      timeout: 30
+mitm:
+  hostnames:
+    - 'app.nio.com'
+    - 'gateway-front-external.nio.com'

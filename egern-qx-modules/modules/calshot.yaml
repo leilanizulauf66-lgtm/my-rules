@@ -1,0 +1,17 @@
+name: 'CalShot 每日打卡'
+description: 'CalShot 每日自动打卡。（由 QX 规则转换，原作者 ZenmoFeiShi）（Egern 转换版，上游 ZenmoFeiShi QX / jiuyueqingcheng Surge）'
+author: 'ZenmoFeiShi（Surge 转换）'
+scriptings:
+  - http_request:
+      name: 'calshot-1'
+      match: '^https:\/\/calshotapi\.sdtsdt\.net\/api\/v1\/(check-ins\/statistics|co-builder\/profile)'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/CalShot.js'
+      timeout: 30
+  - schedule:
+      name: 'calshot-cron-1'
+      cron: '1 8 * * *'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/CalShot.js'
+      timeout: 120
+mitm:
+  hostnames:
+    - 'calshotapi.sdtsdt.net'

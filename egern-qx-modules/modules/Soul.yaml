@@ -1,0 +1,73 @@
+name: 'Soul 净化'
+description: '广告与聊天菜单、礼物列表、热门排行、版本更新与聊天限制。（由 QX 规则转换，原作者 ZenmoFeiShi）（Egern 转换版，上游 ZenmoFeiShi QX / jiuyueqingcheng Surge）'
+author: 'ZenmoFeiShi（Surge 转换）'
+body_rewrites:
+  - response_jq: {match: '^https:\/\/api-a\.soulapp\.cn\/v2\/post\/gift\/list', filter: '.data = null'}
+  - response_jq: {match: '^https:\/\/post\.soulapp\.cn\/hot\/soul\/rank', filter: '.data = null'}
+  - response_jq: {match: '^https:\/\/gateway-mobile-gray\.soulapp\.cn\/mobile\/app\/version\/queryIos', filter: '.data = null'}
+  - response_jq: {match: '^https:\/\/api-chat\.soulapp\.cn\/chat\/limitInfo', filter: '.data.limit = false'}
+  - response_jq: {match: '^https:\/\/post\.soulapp\.cn\/v\d\/post\/homepage\/guide\/card', filter: '.data = null'}
+  - response_jq: {match: '^https:\/\/api-user\.soulapp\.cn\/furion\/position\/content', filter: '.data = null'}
+  - response_jq: {match: '^https:\/\/api-account\.soulapp\.cn\/teenager\/config', filter: '.data = null'}
+  - response_jq: {match: '^https:\/\/47\.110\.187\.87\/winterfell\/(?:v2\/)?getIpByDomain', filter: '.data = null'}
+  - response_jq: {match: '^https:\/\/api-a\.soulapp\.cn\/official\/scene\/module', filter: '.data = null'}
+  - response_jq: {match: '^https:\/\/chat-live\.soulapp\.cn\/chatroom\/chatClassifyRoomList', filter: '.data.roomList = []'}
+  - response_jq: {match: '^https:\/\/api-user\.soulapp\.cn\/v6\/planet\/config', filter: '.data.gameInfo.gameCards |= map(select(.title != "异世界回响" and .title != "狼人魅影" and .title != "梦想海岛王" and .title != "幻想星球" and .title != "爆弹喵" and .title != "星球实验室" and .title != "兴趣群组" and .title != "群聊派对")) | .data.coreCards |= map(select(.title != "异世界回响" and .title != "狼人魅影" and .title != "梦想海岛王" and .title != "幻想星球" and .title != "爆弹喵" and .title != "星球实验室" and .title != "兴趣群组" and .title != "群聊派对") | if .secondCards then .secondCards |= map(select(.title != "异世界回响" and .title != "狼人魅影" and .title != "梦想海岛王" and .title != "幻想星球" and .title != "爆弹喵" and .title != "星球实验室" and .title != "兴趣群组" and .title != "群聊派对")) else . end | if .style == 2 then .style = 1 else . end)'}
+  - response_jq: {match: '^https:\/\/post\.soulapp\.cn\/v2\/post\/recSquare\/subTabs', filter: '.data |= map(select(.tabType == 7 or .tabType == 6 or .tabType == 2))'}
+scriptings:
+  - http_request:
+      name: 'Soul-1'
+      match: '^https:\/\/ssp\.soulapp\.cn\/api\/q'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'Soul-2'
+      match: '^https:\/\/api-chat\.soulapp\.cn\/chat\/quick\/menu\/v2'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'Soul-3'
+      match: '^https:\/\/api-chat\.soulapp\.cn\/chat\/guide\/defaultWord'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'Soul-4'
+      match: '^https:\/\/api-chat\.soulapp\.cn\/chat\/attach\/menu'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'Soul-5'
+      match: '^https:\/\/api-chat\.soulapp\.cn\/chat\/entrance\/first'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'Soul-6'
+      match: '^https:\/\/chat-live\.soulapp\.cn\/live\/planet\/recListV2'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-200'}
+mitm:
+  hostnames:
+    - 'api-account.soulapp.cn'
+    - 'chat-live.soulapp.cn'
+    - 'api-a.soulapp.cn'
+    - 'api-pay.soulapp.cn'
+    - 'gateway-mobile-gray.soulapp.cn'
+    - 'api-chat.soulapp.cn'
+    - '120.55.55.115'
+    - '120.55.62.124'
+    - '121.196.203.183'
+    - '47.96.20.45'
+    - '47.98.54.106'
+    - '118.31.112.221'
+    - '8.210.3.170'
+    - '47.75.72.47'
+    - 'post.soulapp.cn'
+    - 'api-user.soulapp.cn'
+    - 'ssp.soulapp.cn'
+    - '47.110.187.87'

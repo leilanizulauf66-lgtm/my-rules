@@ -1,0 +1,18 @@
+name: '老百姓大药房 签到'
+description: '老百姓大药房小程序每日签到。（由 QX 规则转换，原作者 ZenmoFeiShi）（Egern 转换版，上游 ZenmoFeiShi QX / jiuyueqingcheng Surge）'
+author: 'ZenmoFeiShi（Surge 转换）'
+scriptings:
+  - http_request:
+      name: 'lbx-1'
+      match: '^https:\/\/mall\.lbxcn\.com\/mall\/scc-point-member\/crm-api\/bonus\/sign-in'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/LKXDYF.js'
+      body_required: true
+      timeout: 30
+  - schedule:
+      name: 'lbx-cron-1'
+      cron: '1 0 * * *'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/LKXDYF.js'
+      timeout: 120
+mitm:
+  hostnames:
+    - 'mall.lbxcn.com'

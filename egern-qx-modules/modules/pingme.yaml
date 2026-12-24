@@ -1,0 +1,23 @@
+name: 'PingMe 签到+视频奖励'
+description: 'PingMe 每日签到 + 5 次视频奖励，自动获取 CK。（由 QX 规则转换，原作者 ZenmoFeiShi）（Egern 转换版，上游 ZenmoFeiShi QX / jiuyueqingcheng Surge）'
+author: 'ZenmoFeiShi（Surge 转换）'
+scriptings:
+  - http_request:
+      name: 'pingme-1'
+      match: '^https:\/\/api\.pingmeapp\.net\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo)'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/pingme.js'
+      timeout: 30
+  - schedule:
+      name: 'pingme-cron-1'
+      cron: '25 8 * * *'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/pingme.js'
+      timeout: 120
+  - http_response:
+      name: 'pingme-2'
+      match: '^https:\/\/api\.pingmeapp\.net\/app\/getInviteCode'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/pingme.js'
+      body_required: true
+      timeout: 30
+mitm:
+  hostnames:
+    - 'api.pingmeapp.net'

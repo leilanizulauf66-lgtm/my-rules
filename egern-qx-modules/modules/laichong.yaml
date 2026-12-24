@@ -1,0 +1,17 @@
+name: '莱充 签到与视频任务'
+description: '小程序自动签到 + 视频与分享任务（进入莱充小程序自动保存凭证）。（由 QX 规则转换，原作者 ZenmoFeiShi）（Egern 转换版，上游 ZenmoFeiShi QX / jiuyueqingcheng Surge）'
+author: 'ZenmoFeiShi（Surge 转换）'
+scriptings:
+  - http_request:
+      name: 'laichong-1'
+      match: '^https:\/\/saas\.laichon\.com\/api\/app\/.*'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/LaiChong.js'
+      timeout: 30
+  - schedule:
+      name: 'laichong-cron-1'
+      cron: '45 8 * * *'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/LaiChong.js'
+      timeout: 120
+mitm:
+  hostnames:
+    - 'saas.laichon.com'

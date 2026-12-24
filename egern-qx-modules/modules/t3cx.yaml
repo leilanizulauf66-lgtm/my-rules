@@ -1,0 +1,24 @@
+name: 'T3打车 签到与福气任务'
+description: 'T3 打车小程序每日签到、领取与完成任务、领奖，自动获取与刷新 CK，提示福气余额与可兑商品。（由 QX 规则转换，原作者 ZenmoFeiShi）（Egern 转换版，上游 ZenmoFeiShi QX / jiuyueqingcheng Surge）'
+author: 'ZenmoFeiShi（Surge 转换）'
+scriptings:
+  - http_request:
+      name: 't3cx-1'
+      match: '^https:\/\/passenger\.t3go\.cn\/'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/t3.js'
+      body_required: true
+      timeout: 30
+  - schedule:
+      name: 't3cx-cron-1'
+      cron: '18 9 * * *'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/t3.js'
+      timeout: 120
+  - http_response:
+      name: 't3cx-2'
+      match: '^https:\/\/passenger\.t3go\.cn\/cua-user-api-c\/api\/passenger\/v1\/wpn\/checkLogin'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/t3.js'
+      body_required: true
+      timeout: 30
+mitm:
+  hostnames:
+    - 'passenger.t3go.cn'

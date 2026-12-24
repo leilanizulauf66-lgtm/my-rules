@@ -1,0 +1,120 @@
+name: '美团 App 净化'
+description: '过滤开屏、搜索热词与购物页横幅，精简底栏。（由 QX 规则转换，原作者 ZenmoFeiShi）（Egern 转换版，上游 ZenmoFeiShi QX / jiuyueqingcheng Surge）'
+author: 'ZenmoFeiShi（Surge 转换）'
+rules:
+  - domain: {match: 'shark-mt.meituan.com', policy: REJECT}
+  - domain: {match: 'shark-default.meituan.com', policy: REJECT}
+  - domain: {match: 'shark-dp.meituan.com', policy: REJECT}
+  - domain: {match: 'shark-ps.meituan.com', policy: REJECT}
+  - domain: {match: 'shark-wm.sankuai.com', policy: REJECT}
+  - domain: {match: 'shark.dianping.com', policy: REJECT}
+  - domain_wildcard: {match: 'mquic-*.meituan.com', policy: REJECT}
+  - domain: {match: 'httpdnsmultiapi.meituan.com', policy: REJECT}
+  - domain: {match: 'httpdnsmultiapivip.meituan.com', policy: REJECT}
+  - domain: {match: 'httpdns.meituan.com', policy: REJECT}
+  - domain: {match: 'httpdnsvip.meituan.com', policy: REJECT}
+  - domain: {match: 'dnspod.meituan.httpdns.qcloud.com', policy: REJECT}
+  - domain: {match: 'dnspod.meituan.httpdns.start.qcloud.com', policy: REJECT}
+  - ip_cidr: {match: '202.90.108.13/32', policy: REJECT}
+  - ip_cidr: {match: '202.90.110.46/32', policy: REJECT}
+  - ip_cidr: {match: '202.90.108.69/32', policy: REJECT}
+  - ip_cidr: {match: '202.90.110.45/32', policy: REJECT}
+  - ip_cidr: {match: '202.90.108.68/32', policy: REJECT}
+  - ip_cidr: {match: '202.90.110.48/32', policy: REJECT}
+  - ip_cidr: {match: '202.90.108.67/32', policy: REJECT}
+  - ip_cidr: {match: '202.90.110.36/32', policy: REJECT}
+  - ip_cidr: {match: '202.90.108.54/32', policy: REJECT}
+  - ip_cidr: {match: '202.90.108.55/32', policy: REJECT}
+  - ip_cidr: {match: '203.76.217.51/32', policy: REJECT}
+  - ip_cidr: {match: '203.76.217.53/32', policy: REJECT}
+  - ip_cidr: {match: '203.76.217.241/32', policy: REJECT}
+  - ip_cidr: {match: '203.76.217.243/32', policy: REJECT}
+  - ip_cidr: {match: '103.202.146.30/32', policy: REJECT}
+  - ip_cidr: {match: '103.202.146.49/32', policy: REJECT}
+  - ip_cidr: {match: '101.50.8.64/32', policy: REJECT}
+  - ip_cidr: {match: '103.63.160.64/32', policy: REJECT}
+  - ip_cidr: {match: '103.63.160.69/32', policy: REJECT}
+  - ip_cidr: {match: '103.37.155.77/32', policy: REJECT}
+  - ip_cidr: {match: '103.37.155.60/32', policy: REJECT}
+  - ip_cidr: {match: '111.230.0.200/32', policy: REJECT}
+  - ip_cidr: {match: '139.9.47.231/32', policy: REJECT}
+  - ip_cidr: {match: '121.37.4.167/32', policy: REJECT}
+  - ip_cidr: {match: '119.29.126.219/32', policy: REJECT}
+  - ip_cidr: {match: '106.55.217.56/32', policy: REJECT}
+  - ip_cidr: {match: '103.37.152.224/32', policy: REJECT}
+  - ip_cidr: {match: '119.29.48.215/32', policy: REJECT}
+  - ip_cidr: {match: '42.193.128.160/32', policy: REJECT}
+  - ip_cidr6: {match: '2405:1480:3000:303b::303b/128', policy: REJECT}
+  - ip_cidr6: {match: '2405:1480:1000:3::1e/128', policy: REJECT}
+  - ip_cidr6: {match: '2405:1480:1000:4::15/128', policy: REJECT}
+  - ip_cidr6: {match: '2402:4e00:40:40::2:373/128', policy: REJECT}
+scriptings:
+  - http_request:
+      name: 'MT-1'
+      match: '^https?:\/\/(httpdns|httpdnsvip|httpdnsmultiapi|httpdnsmultiapivip)\.meituan\.com\/'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject'}
+  - http_request:
+      name: 'MT-2'
+      match: '^http:\/\/103\.37\.155\.60\/fetch'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject'}
+  - http_response:
+      name: 'MT-3'
+      match: '^https?:\/\/apimobile\.meituan\.com\/aggroup\/indexTab'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/MT.js'
+      body_required: true
+      timeout: 30
+  - http_response:
+      name: 'MT-4'
+      match: '^https?:\/\/feedguess\.meituan\.com\/lycoris\/scene\/(gwc_feed1_2265|personalcenter_2154)(\?|$)'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/MT.js'
+      body_required: true
+      timeout: 30
+  - http_response:
+      name: 'MT-5'
+      match: '^https?:\/\/mt-personalcenter\.meituan\.com\/usercenter\/display'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/MT.js'
+      body_required: true
+      timeout: 30
+  - http_response:
+      name: 'MT-6'
+      match: '^https?:\/\/apimobile\.meituan\.com\/group\/v1\/deal\/searchpage\/defaultword'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/MT.js'
+      body_required: true
+      timeout: 30
+  - http_response:
+      name: 'MT-7'
+      match: '^https?:\/\/apimobile\.meituan\.com\/group\/v1\/deal\/searchpage\/hotword\/city\/divide\/hotrecommend\/'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/MT.js'
+      body_required: true
+      timeout: 30
+  - http_response:
+      name: 'MT-8'
+      match: '^https?:\/\/assistify\.meituan\.com\/assistant\/getAppClientHornConfig'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/MT.js'
+      body_required: true
+      timeout: 30
+  - http_response:
+      name: 'MT-9'
+      match: '^https?:\/\/mop\.meituan\.com\/mop\/entry\/shoppingCartEntry'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/MT.js'
+      body_required: true
+      timeout: 30
+  - http_response:
+      name: 'MT-10'
+      match: '^https?:\/\/mop\.meituan\.com\/api\/entryModule\/startupPicture'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/MT.js'
+      body_required: true
+      timeout: 30
+mitm:
+  hostnames:
+    - 'apimobile.meituan.com'
+    - 'feedguess.meituan.com'
+    - 'mop.meituan.com'
+    - 'mt-personalcenter.meituan.com'
+    - 'assistify.meituan.com'
+    - 'httpdns.meituan.com'
+    - 'httpdnsmultiapi.meituan.com'

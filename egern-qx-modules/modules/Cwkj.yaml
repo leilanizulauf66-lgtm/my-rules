@@ -1,0 +1,9 @@
+name: '畅玩空间 会员解锁'
+description: '用户信息修改等级 / VIP / SVIP。（由 QX 规则转换，原作者 ZenmoFeiShi）（Egern 转换版，上游 ZenmoFeiShi QX / jiuyueqingcheng Surge）'
+author: 'ZenmoFeiShi（Surge 转换）'
+body_rewrites:
+  - response_jq: {match: '^https:\/\/play\.wo1wan\.com\/nextgame\/igwuser\/userinfo', filter: '.info.LevelInfo.Level = 999 | .info.LevelInfo.VipLevel = 8 | .info.LevelInfo.Svip = 8 | .info.LevelInfo.VipExpires = "2099-01-01T00:00:00Z" | .info.LevelInfo.SVipExpires = "2099-01-01T00:00:00Z"'}
+  - response_jq: {match: '^https:\/\/play\.wo1wan\.com\/nextgame\/igwuser\/useropeninfo', filter: '.data.LevelInfo.Level = 999 | .data.LevelInfo.VipLevel = 8 | .data.LevelInfo.Svip = 8 | .data.LevelInfo.VipExpires = "2099-01-01T00:00:00Z" | .data.LevelInfo.SVipExpires = "2099-01-01T00:00:00Z"'}
+mitm:
+  hostnames:
+    - 'play.wo1wan.com'

@@ -1,0 +1,23 @@
+name: '芜优停车 签到与积分任务'
+description: '每日自动签到，完成积分任务。（由 QX 规则转换，原作者 ZenmoFeiShi）（Egern 转换版，上游 ZenmoFeiShi QX / jiuyueqingcheng Surge）'
+author: 'ZenmoFeiShi（Surge 转换）'
+scriptings:
+  - http_request:
+      name: 'wytc-1'
+      match: '^https:\/\/parking\.whcsbc\.com\/app\/api\/objs\/'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/wytc.js'
+      timeout: 30
+  - schedule:
+      name: 'wytc-cron-1'
+      cron: '5 9 * * *'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/wytc.js'
+      timeout: 120
+  - http_response:
+      name: 'wytc-2'
+      match: '^https:\/\/parking\.whcsbc\.com\/app\/api\/objs\/.*(?:[Ll]ogin|thirdLogin).*'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/wytc.js'
+      body_required: true
+      timeout: 30
+mitm:
+  hostnames:
+    - 'parking.whcsbc.com'

@@ -1,0 +1,18 @@
+name: '星星充电 签到与任务'
+description: '自动签到 + 自动领取/完成任务与奖励，自动获取并刷新 CK。（由 QX 规则转换，原作者 ZenmoFeiShi）（Egern 转换版，上游 ZenmoFeiShi QX / jiuyueqingcheng Surge）'
+author: 'ZenmoFeiShi（Surge 转换）'
+scriptings:
+  - http_request:
+      name: 'xxcd-1'
+      match: '^https:\/\/gateway\.(sccncdn\.com|starcharge\.com)\/apph5\/.*'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/XXCD.js'
+      timeout: 30
+  - schedule:
+      name: 'xxcd-cron-1'
+      cron: '50 8 * * *'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/XXCD.js'
+      timeout: 120
+mitm:
+  hostnames:
+    - 'gateway.starcharge.com'
+    - 'gateway.sccncdn.com'

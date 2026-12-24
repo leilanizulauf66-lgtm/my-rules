@@ -1,0 +1,57 @@
+name: 'Keep 净化'
+description: '未读消息、广告、搜索热词，个人页与底部栏精简。（由 QX 规则转换，原作者 ZenmoFeiShi）（Egern 转换版，上游 ZenmoFeiShi QX / jiuyueqingcheng Surge）'
+author: 'ZenmoFeiShi（Surge 转换）'
+rules:
+  - domain: {match: 'hc-ssp.sm.cn', policy: REJECT}
+  - domain: {match: 'httpdns.calorietech.com', policy: REJECT}
+body_rewrites:
+  - response_jq: {match: '^https:\/\/api\.gotokeep\.com\/athena\/v\d\/people\/my', filter: 'del(.data.memberInfo) | .data.groupTags |= map(select(.tags | all(.name != "订单与钱包" and .name != "我的团队" and .name != "帮助中心")))'}
+  - response_jq: {match: '^https:\/\/api\.gotokeep\.com\/config\/v\d\/basic', filter: '.data.coursePageConfigs.courseTabs |= map(select(.name != "直播" and .name != "会员")) | .data.bottomBarControl.tabs |= map(select(.name != "商城" and .name != "课程" and .name != "今日"))'}
+scriptings:
+  - http_request:
+      name: 'Keep-1'
+      match: '^https:\/\/api\.gotokeep\.com\/messenger\/v\d\/conversations\/unread'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'Keep-2'
+      match: '^https:\/\/kad\.gotokeep\.com\/op-engine-webapp\/v\d\/ad'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'Keep-3'
+      match: '^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v\d\/ad\/preload'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'Keep-4'
+      match: '^https:\/\/api\.gotokeep\.com\/search\/v\d\/hotHashtag\/list'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'Keep-5'
+      match: '^https:\/\/api\.gotokeep\.com\/search\/v\d\/hotCourse\/list'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'Keep-6'
+      match: '^https:\/\/api\.gotokeep\.com\/search\/v\d\/hotword\/list'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'Keep-7'
+      match: '^https:\/\/api\.gotokeep\.com\/search\/v\d\/default\/keyword\/list'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+mitm:
+  hostnames:
+    - 'kad.gotokeep.com'
+    - '42.187.199.248'
+    - 'api.gotokeep.com'

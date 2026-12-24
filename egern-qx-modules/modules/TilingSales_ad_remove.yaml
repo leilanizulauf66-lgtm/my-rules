@@ -1,0 +1,157 @@
+name: '瓜子影视净化'
+description: '广告与页面元素清理（23 条规则）。（由 QX 规则转换，原作者 ZenmoFeiShi）（Egern 转换版，上游 ZenmoFeiShi QX / jiuyueqingcheng Surge）'
+author: 'ZenmoFeiShi（Surge 转换）'
+scriptings:
+  - http_request:
+      name: 'TilingSales_ad_remove-1'
+      match: '^https?:\/\/[\w.-]+\/App\/Ad\/splashInfo'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'TilingSales_ad_remove-2'
+      match: '^https?:\/\/[\w.-]+\/App\/Ad\/noticeInfo'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'TilingSales_ad_remove-3'
+      match: '^https?:\/\/[\w.-]+\/App\/IndexList\/homeFloatAd'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'TilingSales_ad_remove-4'
+      match: '^https?:\/\/[\w.-]+\/App\/Ad\/activityInfo'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'TilingSales_ad_remove-5'
+      match: '^https?:\/\/[\w.-]+\/App\/Ad\/skitAdInfo'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'TilingSales_ad_remove-6'
+      match: '^https?:\/\/[\w.-]+\/App\/Ad\/countPopTotal'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'TilingSales_ad_remove-7'
+      match: '^https?:\/\/[\w.-]+\/App\/Ad\/barsUserAdInfo'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'TilingSales_ad_remove-8'
+      match: '^https?:\/\/[\w.-]+\/App\/ad\/config'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'TilingSales_ad_remove-9'
+      match: '^https?:\/\/[\w.-]+\/App\/Ad\/vajraInfo'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'TilingSales_ad_remove-10'
+      match: '^https?:\/\/[\w.-]+\/App\/Ad\/bannerInfo'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'TilingSales_ad_remove-11'
+      match: '^https?:\/\/[\w.-]+\/App\/Ad\/bardCacheAdInfo'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'TilingSales_ad_remove-12'
+      match: '^https?:\/\/[\w.-]+\/App\/Ad\/barsIndexAdInfo'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'TilingSales_ad_remove-13'
+      match: '^https?:\/\/[\w.-]+\/App\/Ad\/comicAdInfo'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'TilingSales_ad_remove-14'
+      match: '^https?:\/\/[\w.-]+\/App\/Ad\/liveEventAdInfo'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'TilingSales_ad_remove-15'
+      match: '^https?:\/\/[\w.-]+\/App\/Ad\/novelAdInfo'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'TilingSales_ad_remove-16'
+      match: '^https?:\/\/[\w.-]+\/App\/Ad\/sportAdInfo'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_request:
+      name: 'TilingSales_ad_remove-17'
+      match: '^https?:\/\/[\w.-]+\/App\/Resource\/CommentAd\/show'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-dict'}
+  - http_response:
+      name: 'TilingSales_ad_remove-18'
+      match: '^https?:\/\/[\w.-]+\/App\/Resource\/Config\/getNav'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/TilingSales_getNav.js'
+      body_required: true
+      timeout: 30
+  - http_response:
+      name: 'TilingSales_ad_remove-19'
+      match: '^https?:\/\/[\w.-]+\/App\/Ad\/barsPlayAdInfo'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/TilingSales_getNav.js'
+      body_required: true
+      timeout: 30
+  - http_response:
+      name: 'TilingSales_ad_remove-20'
+      match: '^https?:\/\/[\w.-]+\/App\/Ad\/playAdInfo'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/TilingSales_getNav.js'
+      body_required: true
+      timeout: 30
+  - http_response:
+      name: 'TilingSales_ad_remove-21'
+      match: '^https?:\/\/[\w.-]+\/App\/IndexPlay\/vodAdvertisement'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/TilingSales_getNav.js'
+      body_required: true
+      timeout: 30
+  - http_response:
+      name: 'TilingSales_ad_remove-22'
+      match: '^https?:\/\/[\w.-]+\/App\/Resource\/Vod\/showOne'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/TilingSales_getNav.js'
+      body_required: true
+      timeout: 30
+  - http_response:
+      name: 'TilingSales_ad_remove-23'
+      match: '^https?:\/\/[\w.-]+\/App\/Resource\/Vod\/vurlDetail'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/TilingSales_getNav.js'
+      body_required: true
+      timeout: 30
+mitm:
+  hostnames:
+    - 'api.mxtxqe.com'
+    - 'api.sef5w7.com'
+    - 'sdapi.u4gdp3.com'
+    - 'sdapi.4zu76s.com'
+    - 'sdapi.re3k7n.com'
+    - 'api.xqe4cxu.com'
+    - 'api.syq8gvw.com'
+    - 'api.zjypp7x.com'
+    - 'apinew.n3yje.icu'
+    - 'apinew.8hpt2duq.com'
+    - 'apinew.fzmfbdmg.com'
+    - 'api.7gmsut2m.com'
+    - 'api.gq89em.com'

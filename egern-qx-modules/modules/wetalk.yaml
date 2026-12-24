@@ -1,0 +1,23 @@
+name: 'WeTalk 签到与视频奖励'
+description: '每日签到，领取 5 次视频奖励。（由 QX 规则转换，原作者 ZenmoFeiShi）（Egern 转换版，上游 ZenmoFeiShi QX / jiuyueqingcheng Surge）'
+author: 'ZenmoFeiShi（Surge 转换）'
+scriptings:
+  - http_request:
+      name: 'wetalk-1'
+      match: '^https:\/\/api\.wetalkapp\.com\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo)'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/wetalk.js'
+      timeout: 30
+  - schedule:
+      name: 'wetalk-cron-1'
+      cron: '55 8 * * *'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/wetalk.js'
+      timeout: 120
+  - http_response:
+      name: 'wetalk-2'
+      match: '^https:\/\/api\.wetalkapp\.com\/app\/getInviteCode'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/wetalk.js'
+      body_required: true
+      timeout: 30
+mitm:
+  hostnames:
+    - 'api.wetalkapp.com'

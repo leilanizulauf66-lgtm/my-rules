@@ -1,0 +1,91 @@
+name: 'YouTube 自动增强'
+description: '去广告、自动最高画质、Shorts 与首页推荐过滤、原生简体字幕与双通道翻译（百度优先 / GLM 后台补全）。（由 QX 规则转换，原作者 ZenmoFeiShi）（Egern 转换版，上游 ZenmoFeiShi QX / jiuyueqingcheng Surge）'
+author: 'ZenmoFeiShi（Surge 转换）'
+url_rewrites:
+  - match: '^https?:\/\/[\w-]+\.googlevideo\.com\/(?!dclk_video_ads).+?&ctier=L(&.+?),ctier,(.+)'
+    location: 'https://$1$2$3'
+    status_code: 302
+scriptings:
+  - http_request:
+      name: 'Youtube-2'
+      match: '^https?:\/\/[\w-]+\.googlevideo\.com\/(?!(dclk_video_ads|videoplayback\?|initplayback(?:\?|$))).+[?&]oad(?:=|&|$)'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-200'}
+  - http_request:
+      name: 'Youtube-3'
+      match: '^https?:\/\/(www|s)\.youtube\.com\/api\/stats\/ads'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-200'}
+  - http_request:
+      name: 'Youtube-4'
+      match: '^https?:\/\/(www|s)\.youtube\.com\/(pagead|ptracking)'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-200'}
+  - http_request:
+      name: 'Youtube-5'
+      match: '^https?:\/\/s\.youtube\.com\/api\/stats\/qoe\?adcontext'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-200'}
+  - http_request:
+      name: 'Youtube-6'
+      match: '^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/player\/ad_break(?:\?.*)?$'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-200'}
+  - http_request:
+      name: 'Youtube-7'
+      match: '^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/log_event(?:\?.*)?$'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/yt-auto-header.js'
+      timeout: 30
+  - http_request:
+      name: 'Youtube-8'
+      match: '^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/player(?:\?.*)?$'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/yt-auto-request.js'
+      body_required: true
+      timeout: 30
+  - http_request:
+      name: 'Youtube-9'
+      match: '^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback(?:\?.*)?$'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/yt-auto-request.js'
+      body_required: true
+      timeout: 30
+  - http_request:
+      name: 'Youtube-10'
+      match: '^https?:\/\/[\w-]+\.googlevideo\.com\/videoplayback(?:\?.*)?$'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/yt-auto-request.js'
+      body_required: true
+      timeout: 30
+  - http_response:
+      name: 'Youtube-11'
+      match: '^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(navigation\/resolve_url|browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|offline\/get_download_action|get_watch|config|log_event)(?:\?.*)?$'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/yt-auto-response.js'
+      body_required: true
+      timeout: 30
+  - http_response:
+      name: 'Youtube-12'
+      match: '^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback(?:\?.*)?$'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/yt-auto-response.js'
+      body_required: true
+      timeout: 30
+  - http_response:
+      name: 'Youtube-13'
+      match: '^https?:\/\/(?:(?:www|m)\.)?youtube\.com\/api\/timedtext\?(?:.*&)?ytqx_translate=zh-Hans(?:&|$)'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/yt-auto-response.js'
+      body_required: true
+      timeout: 30
+  - schedule:
+      name: 'Youtube-cron-1'
+      cron: '* * * * *'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/yt-caption-worker.js'
+      timeout: 60
+mitm:
+  hostnames:
+    - '*.googlevideo.com'
+    - 'www.youtube.com'
+    - 'm.youtube.com'
+    - 's.youtube.com'
+    - 'youtubei.googleapis.com'

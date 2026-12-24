@@ -1,0 +1,13 @@
+name: 'GyrfalconVPN 解锁 VIP 节点'
+description: '解锁全部 VIP 节点。（由 QX 规则转换，原作者 ZenmoFeiShi）（Egern 转换版，上游 ZenmoFeiShi QX / jiuyueqingcheng Surge）'
+author: 'ZenmoFeiShi（Surge 转换）'
+scriptings:
+  - http_response:
+      name: 'gyrfalcon-1'
+      match: '^https://www\.hillnohouse\.com/freev/free_city'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/gyrfalcon_unlock.js'
+      body_required: true
+      timeout: 30
+mitm:
+  hostnames:
+    - 'www.hillnohouse.com'

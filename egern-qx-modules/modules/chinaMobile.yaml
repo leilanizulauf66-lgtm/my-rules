@@ -1,0 +1,32 @@
+name: '中国移动 App 净化'
+description: '去除开屏广告、首页弹窗与悬浮广告、推荐区块，精简底部导航与我的页，清除红点角标、推送、Toast 与搜索热词。（由 QX 规则转换，原作者 ZenmoFeiShi）（Egern 转换版，上游 ZenmoFeiShi QX / jiuyueqingcheng Surge）'
+author: 'ZenmoFeiShi（Surge 转换）'
+scriptings:
+  - http_response:
+      name: 'chinaMobile-1'
+      match: '^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/(DN\/init\/getNavigation|DN\/bottomNavigationService\/getNavigationInfo|DN\/homePage\/getTopAreaList|DN\/multipleInterfaces\/aggregationData|DN\/myPageNew\/getMyPageNew|DN\/mypage\/getMyPageWaterFall|SHS\/codeTable\/getHomeCodeTableList|SHS\/codeTable\/getPointConfiqUration|DH\/toast\/august\/getToast|DH\/message_query\/index\/getLatestPushMsg|DH\/msg\/ph\/unReadTotal|DN\/searchWord\/getSearchWordInfo)(\?|$)'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/cmcc-ad-clean.js'
+      body_required: true
+      timeout: 30
+  - http_request:
+      name: 'chinaMobile-2'
+      match: '^https:\/\/res\.app\.coc\.10086\.cn\/zmfs\/blank\.png'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-img'}
+  - http_request:
+      name: 'chinaMobile-3'
+      match: '^https:\/\/res\.app\.coc\.10086\.cn\/zmfs\/blank\.html'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject-200'}
+  - http_request:
+      name: 'chinaMobile-4'
+      match: '^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/init\/startInit'
+      script_url: 'https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js'
+      timeout: 10
+      arguments: {_compat.$argument: 'reject'}
+mitm:
+  hostnames:
+    - 'client.app.coc.10086.cn'
+    - 'res.app.coc.10086.cn'
