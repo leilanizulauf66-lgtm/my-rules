@@ -1,5 +1,5 @@
 # NAME: Emby (Egern YAML)
-# TOTAL: 48
+# TOTAL: 52
 no_resolve: true
 domain_set:
 - 13.yusen.cyou
@@ -16,6 +16,7 @@ domain_set:
 - emby.hellohk.me
 - emby.ichinosekotomi.com
 - emby.kingemby.com
+- emby.nonx.eu.cc
 - emby.taotu.ink
 - emby.zhouzhou00.dpdns.org
 - emby1.5671234.xyz
@@ -25,7 +26,10 @@ domain_set:
 - goemby.entertang.work
 - gy.meowfly.de
 - hehuan.riroro.com
+- hk.nonx.eu.cc
+- hk6.nonx.eu.cc
 - jf.dqx99999.shop
+- la6.nonx.eu.cc
 - link00.okemby.org
 - live.chapanda.sbs
 - ltx.niubi.us.kg
