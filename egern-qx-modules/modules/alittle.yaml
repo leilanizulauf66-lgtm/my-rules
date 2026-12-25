@@ -1,0 +1,17 @@
+name: '一点点奶茶签到'
+description: '小程序每日签到与连签天数奖励核对、自动补签（默认开启）、订阅保持50积分领取与分享积分任务（周上限100积分），自动获取并刷新 CK（先在「1点点 alittleTea+」小程序我的/签到页打开一次完成凭证捕获）。（由 QX 规则转换，原作者 ZenmoFeiShi）（Egern 转换版，上游 ZenmoFeiShi QX / jiuyueqingcheng Surge）'
+author: 'ZenmoFeiShi（Surge 转换）'
+scriptings:
+  - http_request:
+      name: 'alittle-1'
+      match: '^https:\/\/crmapi\.alittle-group\.cn\/'
+      script_url: 'https://surge.168434.xyz/qx/js/alittle_sign.js'
+      timeout: 30
+  - schedule:
+      name: 'alittle-cron-1'
+      cron: '38 8 * * *'
+      script_url: 'https://surge.168434.xyz/qx/js/alittle_sign.js'
+      timeout: 120
+mitm:
+  hostnames:
+    - 'crmapi.alittle-group.cn'

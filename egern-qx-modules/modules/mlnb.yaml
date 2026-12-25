@@ -1,0 +1,23 @@
+name: '茉莉奶白签到'
+description: '茉莉奶白小程序每日签到，天数阶梯奖励自动发放并核对进度，活动 ID 按月自动更新，自动获取与刷新 CK（打开小程序一次即可获取）。（由 QX 规则转换，原作者 ZenmoFeiShi）（Egern 转换版，上游 ZenmoFeiShi QX / jiuyueqingcheng Surge）'
+author: 'ZenmoFeiShi（Surge 转换）'
+scriptings:
+  - http_response:
+      name: 'mlnb-1'
+      match: '^https?:\/\/webapi\.qmai\.cn\/web\/account-center\/oauth\/(?:mini-app-login|bind-mobile)'
+      script_url: 'https://surge.168434.xyz/qx/js/mlnb.js'
+      body_required: true
+      timeout: 30
+  - schedule:
+      name: 'mlnb-cron-1'
+      cron: '25 8,12,20 * * *'
+      script_url: 'https://surge.168434.xyz/qx/js/mlnb.js'
+      timeout: 120
+  - http_request:
+      name: 'mlnb-2'
+      match: '^https?:\/\/webapi\.qmai\.cn\/web\/.*'
+      script_url: 'https://surge.168434.xyz/qx/js/mlnb.js'
+      timeout: 30
+mitm:
+  hostnames:
+    - 'webapi.qmai.cn'
