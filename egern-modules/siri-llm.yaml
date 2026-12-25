@@ -17,15 +17,15 @@ env_schema:
       - "deepseek"
   RelayURL:
     name: "[中转] 地址"
-    default_value: "http://100.80.229.94:3065/v1"
-    description: "写到 /v1 为止，例如 https://example.com/v1。只写域名时会自动补上 /v1。接自建网关填 http://100.80.229.94:3065/v1（IP 版，留空默认就是这个；ts.net 域名手机 DNS 解析不了，别填）。"
+    default_value: "http://100.80.229.94:3425/v1"
+    description: "写到 /v1 为止，例如 https://example.com/v1。只写域名时会自动补上 /v1。接自建网关填 http://100.80.229.94:3425/v1（IP 版，留空默认就是这个；ts.net 域名手机 DNS 解析不了，别填）。"
   RelayKey:
     name: "[中转] 密钥"
     description: "中转的 API 密钥。自建中转不需要密钥时可以留空。"
   RelayModel:
     name: "[中转] 模型名称"
-    default_value: "WorkBuddy-国内版-deepseek-v4-pro"
-    description: "按中转给的名称填写，必填。接自建网关留空默认 WorkBuddy-国内版-deepseek-v4-pro。"
+    default_value: "workbuddy/deepseek-v4-pro"
+    description: "按中转给的名称填写，必填。接自建网关留空默认 workbuddy/deepseek-v4-pro。"
   RelayFormat:
     name: "[中转] 接口格式"
     description: "openai（绝大多数中转）/ anthropic（Claude 格式）。不确定就保持 openai。"

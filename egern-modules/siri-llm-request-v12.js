@@ -2,9 +2,9 @@
 // 协议格式依据 baby siri-llm（MIT）siri.mjs 的抓包格式重写，未套垫片。
 export default async function (ctx) {
   const env = ctx.env || {};
-  const relayURL = env.RelayURL || 'http://100.80.229.94:3065/v1';
+  const relayURL = env.RelayURL || 'http://100.80.229.94:3425/v1';
   const relayKey = env.RelayKey || '';
-  const model = env.RelayModel || 'WorkBuddy-国内版-deepseek-v4-pro';
+  const model = env.RelayModel || 'workbuddy/deepseek-v4-pro';
   const maxTokens = parseInt(env.MaxTokens || '400', 10) || 400;
   if (env.EnableChat === '0') return undefined;
 

@@ -3,8 +3,8 @@ export default async function (ctx) {
   const env = ctx.env || {};
   // 留空兜底（Egern 重加模块时默认值可能不生效）：只填密钥即可用
   if (!env.Provider) env.Provider = 'relay';
-  if (!env.RelayURL) env.RelayURL = 'http://100.80.229.94:3065/v1';
-  if (!env.RelayModel) env.RelayModel = 'WorkBuddy-国内版-deepseek-v4-pro';
+  if (!env.RelayURL) env.RelayURL = 'http://100.80.229.94:3425/v1';
+  if (!env.RelayModel) env.RelayModel = 'workbuddy/deepseek-v4-pro';
   if (!env.RelayFormat) env.RelayFormat = 'openai';
   if (!env.MaxTokens) env.MaxTokens = '400';
   if (String(env.EnableAccount == null ? '1' : env.EnableAccount) === '0') return undefined;
