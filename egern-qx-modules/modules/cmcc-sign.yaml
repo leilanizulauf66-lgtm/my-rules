@@ -1,44 +1,44 @@
 name: '中国移动签到'
-description: '中国移动 App 签到有礼每日签到并领取累计任务奖励，自动获取与刷新 CK（打开中国移动 App → 我的 → 签到有礼进入签到页一次）。（由 QX 规则转换，原作者 ZenmoFeiShi）（Egern 转换版，上游 ZenmoFeiShi QX / jiuyueqingcheng Surge）'
+description: '中国移动 App 签到有礼每日签到并领取累计任务奖励，修复并发覆盖掉 CK（自维护版），自动获取与刷新 CK（打开中国移动 App → 我的 → 签到有礼进入签到页一次）。（由 QX 规则转换，原作者 ZenmoFeiShi）（Egern 转换版，上游 ZenmoFeiShi QX / jiuyueqingcheng Surge）'
 author: 'ZenmoFeiShi（Surge 转换）'
 scriptings:
   - http_request:
       name: 'cmcc-sign-1'
       match: '^https:\/\/wx\.10086\.cn\/qwhdhub\/api\/mark\/'
-      script_url: 'https://surge.168434.xyz/qx/js/cmcc_sign.js'
+      script_url: 'https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/cmcc-sign.js?v=20261226'
       timeout: 30
   - schedule:
       name: 'cmcc-sign-cron-1'
       cron: '5 8 * * *'
-      script_url: 'https://surge.168434.xyz/qx/js/cmcc_sign.js'
+      script_url: 'https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/cmcc-sign.js?v=20261226'
       timeout: 120
   - http_response:
       name: 'cmcc-sign-2'
       match: '^https:\/\/wx\.10086\.cn\/qwhdhub\/qwhdmark\/'
-      script_url: 'https://surge.168434.xyz/qx/js/cmcc_sign.js'
+      script_url: 'https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/cmcc-sign.js?v=20261226'
       timeout: 30
   - http_request:
       name: 'cmcc-sign-3'
       match: '^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin'
-      script_url: 'https://surge.168434.xyz/qx/js/cmcc_sign.js'
+      script_url: 'https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/cmcc-sign.js?v=20261226'
       body_required: true
       timeout: 30
   - http_response:
       name: 'cmcc-sign-4'
       match: '^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin'
-      script_url: 'https://surge.168434.xyz/qx/js/cmcc_sign.js'
+      script_url: 'https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/cmcc-sign.js?v=20261226'
       body_required: true
       timeout: 30
   - http_request:
       name: 'cmcc-sign-5'
       match: '^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin'
-      script_url: 'https://surge.168434.xyz/qx/js/cmcc_sign.js'
+      script_url: 'https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/cmcc-sign.js?v=20261226'
       body_required: true
       timeout: 30
   - http_response:
       name: 'cmcc-sign-6'
       match: '^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin'
-      script_url: 'https://surge.168434.xyz/qx/js/cmcc_sign.js'
+      script_url: 'https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/cmcc-sign.js?v=20261226'
       body_required: true
       timeout: 30
 mitm:

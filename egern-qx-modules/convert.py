@@ -4,6 +4,7 @@ Follows upstream: clones/pulls upstream repo, converts all modules, writes modul
 import json, os, re, subprocess, sys, datetime
 ROOT=os.path.dirname(os.path.abspath(__file__))
 UP=os.path.join(ROOT,'.upstream')
+CMCC_FIXED_SCRIPT='https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/cmcc-sign.js?v=20261226'
 def sync():
     if os.path.isdir(os.path.join(UP,'.git')):
         subprocess.run(['git','-C',UP,'pull','-q'],check=False)
@@ -146,6 +147,9 @@ def main():
         if not os.path.exists(src):
             index.append({**item,'status':'失效','yaml':None}); continue
         yaml_text,meta,skipped=convert(open(src,encoding='utf-8',errors='replace').read())
+        if item['file'] == 'cmcc-sign.sgmodule':
+            yaml_text = yaml_text.replace('https://surge.168434.xyz/qx/js/cmcc_sign.js', CMCC_FIXED_SCRIPT)
+            yaml_text = yaml_text.replace('自动获取与刷新 CK', '修复并发覆盖掉 CK（自维护版），自动获取与刷新 CK')
         yname=item['file'].replace('.sgmodule','.yaml')
         open(os.path.join(ROOT,'modules',yname),'w',encoding='utf-8').write(yaml_text)
         index.append({**item,'status':'正常','yaml':yname,'skipped':skipped,'synced':today})
