@@ -1,0 +1,24 @@
+name: '奶茶先生签到'
+description: '奶茶先生小程序每日签到，累计天数奖励自动发放并核对下一档进度，自动获取与刷新 CK（打开小程序一次即可获取）。（由 QX 规则转换，原作者 ZenmoFeiShi）（Egern 转换版，上游 ZenmoFeiShi QX / jiuyueqingcheng Surge）'
+author: 'ZenmoFeiShi（Surge 转换）'
+scriptings:
+  - http_request:
+      name: 'ncxs-1'
+      match: '^https?:\/\/(?:pos|rms)\.meituan\.com\/(?:api\/v1\/crm\/|api\/v1\/rmsmina\/|diancan\/api\/)'
+      script_url: 'https://surge.168434.xyz/qx/js/ncxs.js'
+      timeout: 30
+  - schedule:
+      name: 'ncxs-cron-1'
+      cron: '35 7 * * *'
+      script_url: 'https://surge.168434.xyz/qx/js/ncxs.js'
+      timeout: 120
+  - http_response:
+      name: 'ncxs-2'
+      match: '^https?:\/\/pos\.meituan\.com\/api\/v1\/adapters\/crm\/member\/(?:login|register)'
+      script_url: 'https://surge.168434.xyz/qx/js/ncxs.js'
+      body_required: true
+      timeout: 30
+mitm:
+  hostnames:
+    - 'pos.meituan.com'
+    - 'rms.meituan.com'
