@@ -96,6 +96,7 @@ def convert(text):
             if d.get('binary-body-mode')=='1': out.append("      binary_body: true")
             if d.get('timeout'): out.append(f"      timeout: {d['timeout']}")
             if d.get('argument'): out.append(f"      arguments: {{_compat.$argument: {q(d['argument'])}}}")
+            else: out.append("      arguments: {_compat.$argument: ''}")  # Egern compat: without this Surge/QX scripts lack $persistentStore/$done, CK not saved
             if d.get('enable')=='false': out.append("      disabled: true")
     if hosts:
         out.append('mitm:\n  hostnames:')
