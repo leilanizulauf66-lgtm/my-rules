@@ -27,18 +27,21 @@ scriptings:
       script_url: 'https://surge.168434.xyz/qx/js/Pinduoduo.js'
       body_required: true
       timeout: 30
+      arguments: {_compat.$argument: ''}
   - http_response:
       name: 'Pinduoduo-2'
       match: '^https:\/\/api\.pinduoduo\.com\/api\/(aquarius|flow)\/hungary\/(window\/)?global\/'
       script_url: 'https://surge.168434.xyz/qx/js/Pinduoduo.js'
       body_required: true
       timeout: 30
+      arguments: {_compat.$argument: ''}
   - http_response:
       name: 'Pinduoduo-3'
       match: '^https:\/\/api\.pinduoduo\.com\/api\/growth\/nagato\/app\/index\/gather'
       script_url: 'https://surge.168434.xyz/qx/js/Pinduoduo.js'
       body_required: true
       timeout: 30
+      arguments: {_compat.$argument: ''}
 mitm:
   hostnames:
     - 'api.pinduoduo.com'

@@ -110,36 +110,42 @@ scriptings:
       script_url: 'https://surge.168434.xyz/qx/js/TilingSales_getNav.js'
       body_required: true
       timeout: 30
+      arguments: {_compat.$argument: ''}
   - http_response:
       name: 'TilingSales_ad_remove-19'
       match: '^https?:\/\/[\w.-]+\/App\/Ad\/barsPlayAdInfo'
       script_url: 'https://surge.168434.xyz/qx/js/TilingSales_getNav.js'
       body_required: true
       timeout: 30
+      arguments: {_compat.$argument: ''}
   - http_response:
       name: 'TilingSales_ad_remove-20'
       match: '^https?:\/\/[\w.-]+\/App\/Ad\/playAdInfo'
       script_url: 'https://surge.168434.xyz/qx/js/TilingSales_getNav.js'
       body_required: true
       timeout: 30
+      arguments: {_compat.$argument: ''}
   - http_response:
       name: 'TilingSales_ad_remove-21'
       match: '^https?:\/\/[\w.-]+\/App\/IndexPlay\/vodAdvertisement'
       script_url: 'https://surge.168434.xyz/qx/js/TilingSales_getNav.js'
       body_required: true
       timeout: 30
+      arguments: {_compat.$argument: ''}
   - http_response:
       name: 'TilingSales_ad_remove-22'
       match: '^https?:\/\/[\w.-]+\/App\/Resource\/Vod\/showOne'
       script_url: 'https://surge.168434.xyz/qx/js/TilingSales_getNav.js'
       body_required: true
       timeout: 30
+      arguments: {_compat.$argument: ''}
   - http_response:
       name: 'TilingSales_ad_remove-23'
       match: '^https?:\/\/[\w.-]+\/App\/Resource\/Vod\/vurlDetail'
       script_url: 'https://surge.168434.xyz/qx/js/TilingSales_getNav.js'
       body_required: true
       timeout: 30
+      arguments: {_compat.$argument: ''}
 mitm:
   hostnames:
     - 'api.mxtxqe.com'

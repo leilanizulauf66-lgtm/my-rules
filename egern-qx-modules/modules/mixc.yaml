@@ -8,11 +8,13 @@ scriptings:
       script_url: 'https://surge.168434.xyz/qx/js/mixc_signin.js'
       body_required: true
       timeout: 30
+      arguments: {_compat.$argument: ''}
   - schedule:
       name: 'mixc-cron-1'
       cron: '1 0 * * *'
       script_url: 'https://surge.168434.xyz/qx/js/mixc_signin.js'
       timeout: 120
+      arguments: {_compat.$argument: ''}
 mitm:
   hostnames:
     - 'app.mixcapp.com'

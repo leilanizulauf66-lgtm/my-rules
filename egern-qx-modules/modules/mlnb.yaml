@@ -8,16 +8,19 @@ scriptings:
       script_url: 'https://surge.168434.xyz/qx/js/mlnb.js'
       body_required: true
       timeout: 30
+      arguments: {_compat.$argument: ''}
   - schedule:
       name: 'mlnb-cron-1'
       cron: '25 8,12,20 * * *'
       script_url: 'https://surge.168434.xyz/qx/js/mlnb.js'
       timeout: 120
+      arguments: {_compat.$argument: ''}
   - http_request:
       name: 'mlnb-2'
       match: '^https?:\/\/webapi\.qmai\.cn\/web\/.*'
       script_url: 'https://surge.168434.xyz/qx/js/mlnb.js'
       timeout: 30
+      arguments: {_compat.$argument: ''}
 mitm:
   hostnames:
     - 'webapi.qmai.cn'

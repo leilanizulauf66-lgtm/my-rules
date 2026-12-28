@@ -7,17 +7,20 @@ scriptings:
       match: '^https:\/\/parking\.whcsbc\.com\/app\/api\/objs\/'
       script_url: 'https://surge.168434.xyz/qx/js/wytc.js'
       timeout: 30
+      arguments: {_compat.$argument: ''}
   - schedule:
       name: 'wytc-cron-1'
       cron: '5 9 * * *'
       script_url: 'https://surge.168434.xyz/qx/js/wytc.js'
       timeout: 120
+      arguments: {_compat.$argument: ''}
   - http_response:
       name: 'wytc-2'
       match: '^https:\/\/parking\.whcsbc\.com\/app\/api\/objs\/.*(?:[Ll]ogin|thirdLogin).*'
       script_url: 'https://surge.168434.xyz/qx/js/wytc.js'
       body_required: true
       timeout: 30
+      arguments: {_compat.$argument: ''}
 mitm:
   hostnames:
     - 'parking.whcsbc.com'

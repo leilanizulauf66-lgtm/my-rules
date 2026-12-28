@@ -7,11 +7,13 @@ scriptings:
       match: '^https:\/\/www\.nodeseek\.com\/api\/account\/getInfo\/\d+\?readme=1$'
       script_url: 'https://surge.168434.xyz/qx/js/Nodeseek_NsCheckin.js'
       timeout: 30
+      arguments: {_compat.$argument: ''}
   - schedule:
       name: 'nodeseek-cron-1'
       cron: '1 0 * * *'
       script_url: 'https://surge.168434.xyz/qx/js/Nodeseek_NsCheckin.js'
       timeout: 120
+      arguments: {_compat.$argument: ''}
 mitm:
   hostnames:
     - 'www.nodeseek.com'

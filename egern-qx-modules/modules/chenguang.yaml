@@ -1,0 +1,33 @@
+name: '晨光牛奶签到'
+description: '晨光牛奶新鲜订（天上订）小程序每日签到，核对今日积分与 10/20/30 天连签奖励，vipId/openid 自动刷新（打开小程序签到页一次即可获取）。（由 QX 规则转换，原作者 ZenmoFeiShi）（Egern 转换版，上游 ZenmoFeiShi QX / jiuyueqingcheng Surge）'
+author: 'ZenmoFeiShi（Surge 转换）'
+scriptings:
+  - http_response:
+      name: 'chenguang-1'
+      match: '^https:\/\/www\.tianshangding\.net\/XcxWebService\/TsdXcx\.asmx\/(?:get_vipId|GetOpenid_v2|Get_sessionKey)(?:\?|$)'
+      script_url: 'https://surge.168434.xyz/qx/js/chenguang.js'
+      body_required: true
+      timeout: 30
+      arguments: {_compat.$argument: ''}
+  - schedule:
+      name: 'chenguang-cron-1'
+      cron: '16 8 * * *'
+      script_url: 'https://surge.168434.xyz/qx/js/chenguang.js'
+      timeout: 120
+      arguments: {_compat.$argument: ''}
+  - http_request:
+      name: 'chenguang-2'
+      match: '^https:\/\/www\.tianshangding\.net\/.*[?&](?:nzid|openid|vipId)='
+      script_url: 'https://surge.168434.xyz/qx/js/chenguang.js'
+      timeout: 30
+      arguments: {_compat.$argument: ''}
+  - http_request:
+      name: 'chenguang-3'
+      match: '^https:\/\/vip\.tianshangding\.net\/api\/'
+      script_url: 'https://surge.168434.xyz/qx/js/chenguang.js'
+      timeout: 30
+      arguments: {_compat.$argument: ''}
+mitm:
+  hostnames:
+    - 'www.tianshangding.net'
+    - 'vip.tianshangding.net'

@@ -8,6 +8,7 @@ scriptings:
       script_url: 'https://surge.168434.xyz/qx/js/cmcc-ad-clean.js'
       body_required: true
       timeout: 30
+      arguments: {_compat.$argument: ''}
   - http_request:
       name: 'chinaMobile-2'
       match: '^https:\/\/res\.app\.coc\.10086\.cn\/zmfs\/blank\.png'

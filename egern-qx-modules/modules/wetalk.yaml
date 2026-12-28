@@ -7,17 +7,20 @@ scriptings:
       match: '^https:\/\/api\.wetalkapp\.com\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo)'
       script_url: 'https://surge.168434.xyz/qx/js/wetalk.js'
       timeout: 30
+      arguments: {_compat.$argument: ''}
   - schedule:
       name: 'wetalk-cron-1'
       cron: '55 8 * * *'
       script_url: 'https://surge.168434.xyz/qx/js/wetalk.js'
       timeout: 120
+      arguments: {_compat.$argument: ''}
   - http_response:
       name: 'wetalk-2'
       match: '^https:\/\/api\.wetalkapp\.com\/app\/getInviteCode'
       script_url: 'https://surge.168434.xyz/qx/js/wetalk.js'
       body_required: true
       timeout: 30
+      arguments: {_compat.$argument: ''}
 mitm:
   hostnames:
     - 'api.wetalkapp.com'

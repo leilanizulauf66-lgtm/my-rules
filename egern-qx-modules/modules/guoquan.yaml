@@ -7,11 +7,13 @@ scriptings:
       match: '^https:\/\/apigw\.zzgqsh\.com\/mapp\/req\/customer\.(signInList|taskGroup)'
       script_url: 'https://surge.168434.xyz/qx/js/GQSH.js'
       timeout: 30
+      arguments: {_compat.$argument: ''}
   - schedule:
       name: 'guoquan-cron-1'
       cron: '20 8 * * *'
       script_url: 'https://surge.168434.xyz/qx/js/GQSH.js'
       timeout: 120
+      arguments: {_compat.$argument: ''}
 mitm:
   hostnames:
     - 'apigw.zzgqsh.com'

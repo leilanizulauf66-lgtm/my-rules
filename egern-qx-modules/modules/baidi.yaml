@@ -1,0 +1,22 @@
+name: '白帝订奶签到'
+description: '白帝订奶官方商城（有赞）小程序每日签到，核对连签天数与 30 天档位奖励发放，KDTWEAPPSESSIONID 自动滚动续期，按店铺隔离凭证（打开小程序一次即可获取）。（由 QX 规则转换，原作者 ZenmoFeiShi）（Egern 转换版，上游 ZenmoFeiShi QX / jiuyueqingcheng Surge）'
+author: 'ZenmoFeiShi（Surge 转换）'
+scriptings:
+  - http_request:
+      name: 'baidi-1'
+      match: '^https:\/\/(?:h5(?:\.m)?\.youzan\.com\/.*[?&](?:(?:kdt_id|kdtId)=19208477|(?:app_id|appId)=wxa1dd37e8fb080d9a)(?:&|$)|shop19400645(?:\.m)?\.youzan\.com\/)'
+      script_url: 'https://surge.168434.xyz/qx/js/baidi.js'
+      timeout: 30
+      arguments: {_compat.$argument: ''}
+  - schedule:
+      name: 'baidi-cron-1'
+      cron: '12 8 * * *'
+      script_url: 'https://surge.168434.xyz/qx/js/baidi.js'
+      timeout: 120
+      arguments: {_compat.$argument: ''}
+mitm:
+  hostnames:
+    - 'h5.youzan.com'
+    - 'h5.m.youzan.com'
+    - 'shop19400645.m.youzan.com'
+    - 'shop19400645.youzan.com'

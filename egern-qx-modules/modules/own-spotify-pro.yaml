@@ -14,31 +14,37 @@ scriptings:
       match: '^https:\/\/(.*-spclient\.spotify\.com(:443)?|spclient\.wg\.spotify\.com)\/gabo-receiver-service'
       script_url: 'https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/Spotify/spot-gabo.js'
       timeout: 10
+      arguments: {_compat.$argument: ''}
   - http_response:
       name: 'Spotify search ads'
       match: '^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/browsita\/v.\/browse'
       script_url: 'https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/Spotify/spot-NoSearchAd.js'
       timeout: 10
+      arguments: {_compat.$argument: ''}
   - http_response:
       name: 'Spotify home ads'
       match: '^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/casita\/v.\/home\/'
       script_url: 'https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/Spotify/spot-NoHomeAd.js'
       timeout: 10
+      arguments: {_compat.$argument: ''}
   - http_response:
       name: 'Spotify scroll ads'
       match: '^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/scrollsita\/v.\/scroll\/spotify'
       script_url: 'https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/Spotify/spot-NoScrollAd.js'
       timeout: 10
+      arguments: {_compat.$argument: ''}
   - http_response:
       name: 'Spotify protobuf (bootstrap and customize)'
       match: '^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/(bootstrap\/v1\/bootstrap|user-customization-service\/v1\/customize)(\?.*)?$'
       script_url: 'https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/Spotify/spot-proto-ev3.js'
       timeout: 10
+      arguments: {_compat.$argument: ''}
   - http_response:
       name: 'Spotify protobuf (app 9.1.98+ configuration and attributes)'
       match: '^https:\/\/(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?\/(?:remote-config-resolver\/v\d+\/configuration|nebula\/v\d+\/configuration\/attributes)(?:\?[^#]*)?$'
       script_url: 'https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/Spotify/spot-proto-ev3.js'
       timeout: 10
+      arguments: {_compat.$argument: ''}
 mitm:
   hostnames:
     - 'spclient.wg.spotify.com'

@@ -7,11 +7,13 @@ scriptings:
       match: '^https:\/\/crmapi\.alittle-group\.cn\/'
       script_url: 'https://surge.168434.xyz/qx/js/alittle_sign.js'
       timeout: 30
+      arguments: {_compat.$argument: ''}
   - schedule:
       name: 'alittle-cron-1'
       cron: '38 8 * * *'
       script_url: 'https://surge.168434.xyz/qx/js/alittle_sign.js'
       timeout: 120
+      arguments: {_compat.$argument: ''}
 mitm:
   hostnames:
     - 'crmapi.alittle-group.cn'

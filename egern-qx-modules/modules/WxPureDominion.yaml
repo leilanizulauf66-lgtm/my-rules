@@ -176,12 +176,14 @@ scriptings:
       script_url: 'https://surge.168434.xyz/qx/js/MeiTuanNoAd.js'
       body_required: true
       timeout: 30
+      arguments: {_compat.$argument: ''}
   - http_response:
       name: 'WxPureDominion-30'
       match: '^https:\/\/web\.meituan\.com\/api\/miniprogram\/index\/aggregate'
       script_url: 'https://surge.168434.xyz/qx/js/MeiTuanNoAd.js'
       body_required: true
       timeout: 30
+      arguments: {_compat.$argument: ''}
   - http_request:
       name: 'WxPureDominion-31'
       match: '^https:\/\/web\.meituan\.com\/api\/miniprogram\/my\/novelZone'

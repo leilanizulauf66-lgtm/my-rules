@@ -8,6 +8,7 @@ scriptings:
       script_url: 'https://surge.168434.xyz/qx/js/MTB.js'
       body_required: true
       timeout: 30
+      arguments: {_compat.$argument: ''}
 mitm:
   hostnames:
     - 'motibang.com'

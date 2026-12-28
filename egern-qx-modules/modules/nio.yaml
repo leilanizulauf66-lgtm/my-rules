@@ -7,16 +7,19 @@ scriptings:
       match: '^https:\/\/gateway-front-external\.nio\.com\/moat\/2001244\/n\/c\/csd-config\/config'
       script_url: 'https://surge.168434.xyz/qx/js/NIO.js'
       timeout: 30
+      arguments: {_compat.$argument: ''}
   - schedule:
       name: 'nio-cron-1'
       cron: '40 8 * * *'
       script_url: 'https://surge.168434.xyz/qx/js/NIO.js'
       timeout: 120
+      arguments: {_compat.$argument: ''}
   - http_request:
       name: 'nio-2'
       match: '^https:\/\/app\.nio\.com\/n\/c\/award\/v2\/checkin'
       script_url: 'https://surge.168434.xyz/qx/js/NIO.js'
       timeout: 30
+      arguments: {_compat.$argument: ''}
 mitm:
   hostnames:
     - 'app.nio.com'

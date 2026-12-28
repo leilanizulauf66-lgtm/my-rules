@@ -34,12 +34,14 @@ scriptings:
       script_url: 'https://surge.168434.xyz/qx/js/tieba-json.js'
       body_required: true
       timeout: 30
+      arguments: {_compat.$argument: ''}
   - http_response:
       name: 'TB-9'
       match: '^http(s:\/\/tiebac|:\/\/c\.tieba)\.baidu\.com\/c\/f\/(frs\/(page|threadlist|generalTabList)|pb\/page|excellent\/personalized)\?cmd'
       script_url: 'https://surge.168434.xyz/qx/js/tieba-proto.js'
       body_required: true
       timeout: 30
+      arguments: {_compat.$argument: ''}
 mitm:
   hostnames:
     - 'tieba.baidu.com'

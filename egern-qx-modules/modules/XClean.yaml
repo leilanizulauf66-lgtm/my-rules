@@ -8,18 +8,21 @@ scriptings:
       script_url: 'https://surge.168434.xyz/qx/js/XClean.js'
       body_required: true
       timeout: 30
+      arguments: {_compat.$argument: ''}
   - http_response:
       name: 'XClean-2'
       match: '^https:\/\/x\.com\/(?!i\/api\/|sw\.js|manifest\.json)'
       script_url: 'https://surge.168434.xyz/qx/js/XClean.js'
       body_required: true
       timeout: 30
+      arguments: {_compat.$argument: ''}
   - http_response:
       name: 'XClean-3'
       match: '^https:\/\/abs\.twimg\.com\/x-web\/xchat\/embed\/(?:[a-f0-9]{40}\/)?assets\/isStringUnion-[A-Za-z0-9_-]+\.js(?:\?[^#]*)?$'
       script_url: 'https://surge.168434.xyz/qx/js/XClean.js'
       body_required: true
       timeout: 30
+      arguments: {_compat.$argument: ''}
 mitm:
   hostnames:
     - 'x.com'

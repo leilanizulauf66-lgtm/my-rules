@@ -7,11 +7,13 @@ scriptings:
       match: '^https:\/\/calshotapi\.sdtsdt\.net\/api\/v1\/(check-ins\/statistics|co-builder\/profile)'
       script_url: 'https://surge.168434.xyz/qx/js/CalShot.js'
       timeout: 30
+      arguments: {_compat.$argument: ''}
   - schedule:
       name: 'calshot-cron-1'
       cron: '1 8 * * *'
       script_url: 'https://surge.168434.xyz/qx/js/CalShot.js'
       timeout: 120
+      arguments: {_compat.$argument: ''}
 mitm:
   hostnames:
     - 'calshotapi.sdtsdt.net'

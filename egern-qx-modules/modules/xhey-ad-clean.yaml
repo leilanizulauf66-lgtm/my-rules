@@ -8,6 +8,7 @@ scriptings:
       script_url: 'https://surge.168434.xyz/qx/js/xhey-ad-clean.js'
       body_required: true
       timeout: 30
+      arguments: {_compat.$argument: ''}
   - http_request:
       name: 'xhey-ad-clean-2'
       match: '^https?:\/\/(?:api|da|tk|adx)\.anythinktech\.com\/'
@@ -104,6 +105,7 @@ scriptings:
       script_url: 'https://surge.168434.xyz/qx/js/xhey-ad-clean.js'
       body_required: true
       timeout: 30
+      arguments: {_compat.$argument: ''}
 mitm:
   hostnames:
     - 'abtest-tx-beijing-01.saas.sensorsdata.cn'

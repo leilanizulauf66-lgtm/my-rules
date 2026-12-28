@@ -8,21 +8,25 @@ scriptings:
       script_url: 'https://surge.168434.xyz/qx/js/midea.js'
       body_required: true
       timeout: 30
+      arguments: {_compat.$argument: ''}
   - schedule:
       name: 'midea-cron-1'
       cron: '10 9 * * *'
       script_url: 'https://surge.168434.xyz/qx/js/midea.js'
       timeout: 120
+      arguments: {_compat.$argument: ''}
   - http_request:
       name: 'midea-2'
       match: '^https:\/\/mcsp\.midea\.com\/api\/'
       script_url: 'https://surge.168434.xyz/qx/js/midea.js'
       timeout: 30
+      arguments: {_compat.$argument: ''}
   - http_request:
       name: 'midea-3'
       match: '^https:\/\/mcsp-api\.midea\.com\/api\/'
       script_url: 'https://surge.168434.xyz/qx/js/midea.js'
       timeout: 30
+      arguments: {_compat.$argument: ''}
 mitm:
   hostnames:
     - 'mcsp.midea.com'

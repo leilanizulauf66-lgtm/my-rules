@@ -7,11 +7,13 @@ scriptings:
       match: '^https:\/\/saas\.laichon\.com\/api\/app\/.*'
       script_url: 'https://surge.168434.xyz/qx/js/LaiChong.js'
       timeout: 30
+      arguments: {_compat.$argument: ''}
   - schedule:
       name: 'laichong-cron-1'
       cron: '45 8 * * *'
       script_url: 'https://surge.168434.xyz/qx/js/LaiChong.js'
       timeout: 120
+      arguments: {_compat.$argument: ''}
 mitm:
   hostnames:
     - 'saas.laichon.com'

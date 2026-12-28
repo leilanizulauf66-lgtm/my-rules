@@ -7,11 +7,13 @@ scriptings:
       match: '^https:\/\/app\.hongze\.net\/mag\/user\/v1\/User\/getUserInfo'
       script_url: 'https://surge.168434.xyz/qx/js/hongze.js'
       timeout: 30
+      arguments: {_compat.$argument: ''}
   - schedule:
       name: 'hongze-cron-1'
       cron: '8 1 * * *'
       script_url: 'https://surge.168434.xyz/qx/js/hongze.js'
       timeout: 120
+      arguments: {_compat.$argument: ''}
 mitm:
   hostnames:
     - 'app.hongze.net'

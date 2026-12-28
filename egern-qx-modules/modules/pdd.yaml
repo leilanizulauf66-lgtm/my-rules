@@ -7,21 +7,25 @@ scriptings:
       match: '^https:\/\/m\.pinduoduo\.net\/'
       script_url: 'https://surge.168434.xyz/qx/js/pdddk.js'
       timeout: 30
+      arguments: {_compat.$argument: ''}
   - schedule:
       name: 'pdd-cron-1'
       cron: '18 8 * * *'
       script_url: 'https://surge.168434.xyz/qx/js/pdddk.js'
       timeout: 120
+      arguments: {_compat.$argument: ''}
   - http_request:
       name: 'pdd-2'
       match: '^https:\/\/api\.pinduoduo\.com\/api\/'
       script_url: 'https://surge.168434.xyz/qx/js/pdddk.js'
       timeout: 30
+      arguments: {_compat.$argument: ''}
   - http_request:
       name: 'pdd-3'
       match: '^https:\/\/mobile\.yangkeduo\.com\/'
       script_url: 'https://surge.168434.xyz/qx/js/pdddk.js'
       timeout: 30
+      arguments: {_compat.$argument: ''}
 mitm:
   hostnames:
     - 'm.pinduoduo.net'

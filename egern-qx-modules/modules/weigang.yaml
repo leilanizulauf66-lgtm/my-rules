@@ -7,22 +7,26 @@ scriptings:
       match: '^https:\/\/uic\.youzan\.com\/passport\/'
       script_url: 'https://surge.168434.xyz/qx/js/weigang.js'
       timeout: 30
+      arguments: {_compat.$argument: ''}
   - schedule:
       name: 'weigang-cron-1'
       cron: '12 8 * * *'
       script_url: 'https://surge.168434.xyz/qx/js/weigang.js'
       timeout: 120
+      arguments: {_compat.$argument: ''}
   - http_response:
       name: 'weigang-2'
       match: '^https:\/\/uic\.youzan\.com\/passport\/general\/auth\.json'
       script_url: 'https://surge.168434.xyz/qx/js/weigang.js'
       body_required: true
       timeout: 30
+      arguments: {_compat.$argument: ''}
   - http_request:
       name: 'weigang-3'
-      match: '^https:\/\/h5\.youzan\.com\/'
+      match: '^https:\/\/h5\.youzan\.com\/.*[?&](?:(?:kdt_id|kdtId)=93047526|(?:app_id|appId)=wx4aecbcde2d174feb)(?:&|$)'
       script_url: 'https://surge.168434.xyz/qx/js/weigang.js'
       timeout: 30
+      arguments: {_compat.$argument: ''}
 mitm:
   hostnames:
     - 'uic.youzan.com'

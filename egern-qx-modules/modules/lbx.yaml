@@ -8,11 +8,13 @@ scriptings:
       script_url: 'https://surge.168434.xyz/qx/js/LKXDYF.js'
       body_required: true
       timeout: 30
+      arguments: {_compat.$argument: ''}
   - schedule:
       name: 'lbx-cron-1'
       cron: '1 0 * * *'
       script_url: 'https://surge.168434.xyz/qx/js/LKXDYF.js'
       timeout: 120
+      arguments: {_compat.$argument: ''}
 mitm:
   hostnames:
     - 'mall.lbxcn.com'
