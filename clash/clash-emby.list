@@ -1,10 +1,12 @@
 # clash-emby.list synced from emby/emby-shadowrocket.list 2026-12-18
-# TOTAL: 52
+# TOTAL: 55
 DOMAIN,13.yusen.cyou
 DOMAIN,ask.ash.yt
 DOMAIN,ca.montahd.com
+DOMAIN,caedeg.chapanda.site
 DOMAIN,cf.miorina.com
 DOMAIN,cf.sfcj.org
+DOMAIN,deedeg.chapanda.site
 DOMAIN,eco.potdot.de
 DOMAIN,emby.111449.xyz
 DOMAIN,emby.605305.xyz
@@ -39,6 +41,7 @@ DOMAIN,psq4e9rvblza.niubi.us.kg
 DOMAIN,qiaoying.riroro.com
 DOMAIN,thxnk.cc
 DOMAIN,us.chilledmelon.com
+DOMAIN,usedeg.chapanda.site
 DOMAIN,vipdc.covh.eu.org
 DOMAIN,watch.vegatela.com
 DOMAIN,www.eoos.top

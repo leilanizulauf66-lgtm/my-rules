@@ -1,12 +1,14 @@
 # NAME: Emby (Egern YAML)
-# TOTAL: 52
+# TOTAL: 55
 no_resolve: true
 domain_set:
 - 13.yusen.cyou
 - ask.ash.yt
 - ca.montahd.com
+- caedeg.chapanda.site
 - cf.miorina.com
 - cf.sfcj.org
+- deedeg.chapanda.site
 - eco.potdot.de
 - emby.111449.xyz
 - emby.605305.xyz
@@ -41,6 +43,7 @@ domain_set:
 - qiaoying.riroro.com
 - thxnk.cc
 - us.chilledmelon.com
+- usedeg.chapanda.site
 - vipdc.covh.eu.org
 - watch.vegatela.com
 - www.eoos.top
