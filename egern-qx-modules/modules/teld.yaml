@@ -1,5 +1,5 @@
 name: '特来电签到'
-description: '特来电小程序每日签到，自动获取并刷新登录态（先在小程序「我的 → 签到」选奖品开始打卡，再进签到页一次捕获凭证）。（由 QX 规则转换，原作者 ZenmoFeiShi）（Egern 转换版，上游 ZenmoFeiShi QX / jiuyueqingcheng Surge）'
+description: '特来电小程序每日签到，自动获取与刷新 CK；漏签优先用免费补签卡补回，邀请任务先试补签卡（当天不可预补且有免费卡时次日自动补），视频与评论任务自动完成；免费卡耗尽或需开会员/买券/充电等其他任务时明确通知手动处理（先在小程序「我的 → 签到」选奖品开始打卡，再进签到页一次捕获凭证）。（由 QX 规则转换，原作者 ZenmoFeiShi）（Egern 转换版，上游 ZenmoFeiShi QX / jiuyueqingcheng Surge）'
 author: 'ZenmoFeiShi（Surge 转换）'
 scriptings:
   - http_request:
