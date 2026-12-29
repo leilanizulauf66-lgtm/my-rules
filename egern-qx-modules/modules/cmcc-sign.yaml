@@ -1,5 +1,5 @@
 name: '中国移动签到'
-description: '中国移动 App 签到有礼每日签到并领取累计任务奖励，修复并发覆盖掉 CK（自维护版），自动获取与刷新 CK（冷启动中国移动 App 一次抓自动登录模板，再进我的 → 签到有礼签到页一次）。（由 QX 规则转换，原作者 ZenmoFeiShi）（Egern 转换版，上游 ZenmoFeiShi QX / jiuyueqingcheng Surge）'
+description: '中国移动 App 签到有礼每日签到并领取累计任务奖励，修复并发覆盖掉 CK（自维护版），自动获取与刷新 CK（打开中国移动 App → 我的 → 签到有礼进入签到页一次）。（由 QX 规则转换，原作者 ZenmoFeiShi）（Egern 转换版，上游 ZenmoFeiShi QX / jiuyueqingcheng Surge）'
 author: 'ZenmoFeiShi（Surge 转换）'
 scriptings:
   - http_request:
