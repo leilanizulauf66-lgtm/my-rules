@@ -4,7 +4,8 @@ Follows upstream: clones/pulls upstream repo, converts all modules, writes modul
 import json, os, re, subprocess, sys, datetime
 ROOT=os.path.dirname(os.path.abspath(__file__))
 UP=os.path.join(ROOT,'.upstream')
-CMCC_FIXED_SCRIPT='https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/cmcc-sign.js?v=20261226'
+CMCC_FIXED_SCRIPT='https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/cmcc-sign-v2.js?v=20261229'
+CMCC_AUTOLOGIN_MATCH=r"match: '^https:\/\/(client\.app\.coc\.10086\.cn|10086\.online-cmcc\.cn)\/.*(autoLogin|refreshSession)'"
 def sync():
     if os.path.isdir(os.path.join(UP,'.git')):
         subprocess.run(['git','-C',UP,'pull','-q'],check=False)
@@ -151,6 +152,10 @@ def main():
         if item['file'] == 'cmcc-sign.sgmodule':
             yaml_text = yaml_text.replace('https://surge.168434.xyz/qx/js/cmcc_sign.js', CMCC_FIXED_SCRIPT)
             yaml_text = yaml_text.replace('自动获取与刷新 CK', '修复并发覆盖掉 CK（自维护版），自动获取与刷新 CK')
+            # 自维护版 v2：autoLogin 捕获扩新域名+老域名任意段，MITM 加新域名（上游只认老域名 LN 段，模板抓不到天天掉 CK）
+            yaml_text = re.sub(r"match: '\^https:[^']*autoLogin[^']*'", CMCC_AUTOLOGIN_MATCH, yaml_text)
+            if '10086.online-cmcc.cn' not in yaml_text.split('mitm:')[-1]:
+                yaml_text = yaml_text.replace("    - 'client.app.coc.10086.cn'", "    - 'client.app.coc.10086.cn'\n    - '10086.online-cmcc.cn'")
         yname=item['file'].replace('.sgmodule','.yaml')
         open(os.path.join(ROOT,'modules',yname),'w',encoding='utf-8').write(yaml_text)
         index.append({**item,'status':'正常','yaml':yname,'skipped':skipped,'synced':today})

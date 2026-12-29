@@ -1,6 +1,6 @@
 name: "中国移动小组件"
 
-description: "桌面/锁屏小组件：剩余话费 + 流量/其他流量/语音半圆仪表 + 近 7 天流量柱状图、今日已用、日均可用、用完预测。token 实时刷新：查数据前先续期、过期自动重放登录续期、每 15 分钟保活。先在「中国移动」App 用短信验证码登录一次自动捕获参数。改编自 Hark v23（zhaohantao1360-hash），已去掉原作者的远程诊断上报。"
+description: "桌面/锁屏小组件：剩余话费 + 流量/其他流量/语音半圆仪表 + 近 7 天流量柱状图、今日已用、日均可用、用完预测。token 实时刷新：查数据前先续期、过期自动重放登录续期、每 30 分钟保活。先在「中国移动」App 用短信验证码登录一次自动捕获参数。改编自 Hark v23（zhaohantao1360-hash），已去掉原作者的远程诊断上报。"
 
 author: "改编自 Hark（zhaohantao1360-hash）v23"
 
@@ -51,17 +51,17 @@ scriptings:
   # 小组件脚本（generic）
   - generic:
       name: "china-mobile-widget"
-      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/china-mobile-widget.js"
+      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/china-mobile-widget.js?v=20261229"
       update_interval: 3600
       timeout: 30
       env:
         CM_PHONENUMBER: ""           # 选填：一般不用填，登录时自动抓取
 
-  # 会话保活：每 15 分钟后台查询一次，避免长时间不操作被移动注销登录
+  # 会话保活：每 30 分钟后台查询一次，避免长时间不操作被移动注销登录
   - schedule:
       name: "中国移动保活"
-      cron: "*/15 * * * *"
-      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/china-mobile-widget.js"
+      cron: "*/30 * * * *"
+      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/china-mobile-widget.js?v=20261229"
       update_interval: 3600
       timeout: 45
       env:
@@ -71,8 +71,8 @@ scriptings:
   # 登录参数捕获：在「中国移动」App 用短信验证码登录一次（建议关闭指纹/面容登录），看到通知即成功
   - http_request:
       name: "中国移动登录捕获"
-      match: '^https?:\/\/(client\.app\.coc\.10086\.cn|10086\.online-cmcc\.cn)(:\d+)?\/'
-      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/china-mobile-widget.js"
+      match: '^https?:\/\/(client\.app\.coc\.10086\.cn|10086\.online-cmcc\.cn)(:\d+)?\/.*(autoLogin|refreshSession|\/login)'
+      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/china-mobile-widget.js?v=20261229"
       update_interval: 3600
       body_required: true
       timeout: 15
@@ -83,8 +83,8 @@ scriptings:
   # Cookie 刷新：从登录响应抓 Set-Cookie，保持会话有效
   - http_response:
       name: "中国移动Cookie捕获"
-      match: '^https?:\/\/(client\.app\.coc\.10086\.cn|10086\.online-cmcc\.cn)(:\d+)?\/'
-      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/china-mobile-widget.js"
+      match: '^https?:\/\/(client\.app\.coc\.10086\.cn|10086\.online-cmcc\.cn)(:\d+)?\/.*(autoLogin|refreshSession|\/login)'
+      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/china-mobile-widget.js?v=20261229"
       update_interval: 3600
       timeout: 15
       env:

@@ -813,12 +813,18 @@ async function autoRefreshSession(ctx, proactive) {
   return false;
 }
 
-// 会话还有效时也定期续期（距上次成功续期超 30 分钟；移动会话寿命只有几小时，赶在到期前多次滚动刷新），赶在服务端时效到期前刷新
+// 会话还有效时也定期续期（距上次成功续期超 90 分钟；移动会话寿命只有几小时，滚动刷新赶在到期前）。
+// 2026-12-29 降频：原 30 分钟主动重放 autoLogin 换新 JSESSIONID，会把中国移动签到脚本存的
+// appToken 天天顶掉、签到只能靠模板恢复。改 90 分钟，且避开 07:55-08:20 签到窗口不主动续期
+// （真过期时的被动恢复 autoRefreshSession 不受此限）。
 async function maybeProactiveRenew(ctx) {
+  const now = new Date();
+  const mins = now.getHours() * 60 + now.getMinutes();
+  if (mins >= 7 * 60 + 55 && mins < 8 * 60 + 20) return;
   const lastOk = parseInt(ctx.storage.get('cm_renew_ok_ts') || '0', 10);
   const loginTs = parseInt(ctx.storage.get(STORE.loginTs) || '0', 10);
   const since = Date.now() - Math.max(lastOk, loginTs);
-  if (since < 30 * 60 * 1000) return;
+  if (since < 90 * 60 * 1000) return;
   await autoRefreshSession(ctx, true);
 }
 
@@ -1003,8 +1009,8 @@ async function loadData(ctx) {
   if (!hasParams) return { configured: false, reason: 'capture', debug };
   if (!/^\d{11}$/.test(phone)) return { configured: false, reason: 'phone', debug };
 
-  // 实时刷新 token：查数据前先看会话年龄，距上次成功续期/登录超 30 分钟
-  // 就先重放 autoLogin 换新会话再查。maybeProactiveRenew 内部有 30 分钟
+  // 实时刷新 token：查数据前先看会话年龄，距上次成功续期/登录超 90 分钟
+  // 就先重放 autoLogin 换新会话再查。maybeProactiveRenew 内部有 90 分钟
   // 门槛和 5 分钟限流，平时直接返回，不多花请求；失败也不阻塞，直接去查。
   try { await maybeProactiveRenew(ctx); } catch (e) {}
 
@@ -1577,7 +1583,7 @@ export default async function (ctx) {
     }
     return handleCapture(ctx);
   }
-  // 定时保活：每 20 分钟查一次，防止会话因长时间不操作被注销（410000）
+  // 定时保活：每 30 分钟查一次（模块 cron），防止会话因长时间不操作被注销（410000）
   if (ctx.env && ctx.env.CM_KEEPALIVE === 'true') return handleKeepAlive(ctx);
   return handleWidget(ctx);
 }
