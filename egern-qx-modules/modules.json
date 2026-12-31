@@ -78,19 +78,6 @@
   "own": true
  },
  {
-  "file": "workbuddy-balance-widget.yaml",
-  "name": "WorkBuddy 余额",
-  "category": "我的模块",
-  "schedule": "小组件",
-  "desc": "深紫卡片圆环小组件：实时监控 WorkBuddy 6账号剩余积分（国际5+国内1），走VPS内网接口",
-  "update": "2026-12-31",
-  "status": "正常",
-  "yaml": "own-workbuddy-balance-widget.yaml",
-  "skipped": [],
-  "synced": "2026-12-31",
-  "own": true
- },
- {
   "file": "egern-panel-widget.yaml",
   "name": "小松鼠面板",
   "category": "我的模块",
@@ -99,6 +86,19 @@
   "update": "2026-12-31",
   "status": "正常",
   "yaml": "own-egern-panel-widget.yaml",
+  "skipped": [],
+  "synced": "2026-12-31",
+  "own": true
+ },
+ {
+  "file": "workbuddy-balance-widget.yaml",
+  "name": "WorkBuddy 余额",
+  "category": "我的模块",
+  "schedule": "小组件",
+  "desc": "深紫卡片圆环小组件：实时监控 WorkBuddy 6账号剩余积分（国际5+国内1），走VPS内网接口",
+  "update": "2026-12-31",
+  "status": "正常",
+  "yaml": "own-workbuddy-balance-widget.yaml",
   "skipped": [],
   "synced": "2026-12-31",
   "own": true
@@ -367,10 +367,10 @@
   "name": "YouTube 自动增强",
   "category": "工具",
   "schedule": "视频与工具",
-  "desc": "去广告、自动最高画质、Shorts 与首页推荐过滤、原生简体字幕与双通道翻译（百度优先 / GLM 后台补全）。",
+  "desc": "去广告、自动最高画质、Shorts 与首页推荐过滤、原生简体字幕与独立翻译。",
   "update": "2026-12-16",
   "rules": 13,
-  "cron": 1,
+  "cron": 0,
   "status": "正常",
   "yaml": "Youtube.yaml",
   "skipped": [],

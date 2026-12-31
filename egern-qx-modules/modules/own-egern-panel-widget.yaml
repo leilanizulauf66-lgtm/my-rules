@@ -35,7 +35,7 @@ scriptings:
       name: "egern-panel-widget"
       script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/egern-panel-widget.js"
       update_interval: 3600
-      timeout: 30
+      timeout: 60
 
 widgets:
 
