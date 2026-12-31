@@ -59,7 +59,8 @@ async function probeOnce(ctx, policy, probeDef) {
     const opt = { timeout: probeDef.timeout, credentials: 'omit' };
     if (policy) opt.policy = policy;
     const r = await ctx.http.get(probeDef.url + '?_t=' + t0, opt);
-    if (r && r.status >= 200 && r.status < 400) return { ms: Date.now() - t0, err: null };
+    // 任何 HTTP 响应都算通（404 等也证明经该策略组已连到服务器），只计延迟不看状态码
+    if (r && typeof r.status === 'number' && r.status > 0) return { ms: Date.now() - t0, err: null };
     return { ms: null, err: 'HTTP ' + (r && r.status) };
   } catch (e) { return { ms: null, err: String((e && e.message) || e || 'error').slice(0, 40) }; }
 }
@@ -192,16 +193,19 @@ export default async function (ctx) {
     ? t('超时', 34, 'bold', '#FFFFFF')
     : row([t(String(mainMs), 40, 'bold', '#FFFFFF'), t('ms', 13, 'semibold', '#EDE9FE')], { alignItems: 'end', gap: 2 });
 
-  const left = col([
-    row([
-      { type: 'image', src: 'sf-symbol:leaf.fill', width: 16, height: 16, color: '#FFFFFF' },
-      col([t('Egern', 13, 'bold', '#FFFFFF'), t('分流', 10, 'medium', '#EDE9FE')], { gap: 0 }),
-    ], { gap: 6 }),
-    { type: 'spacer' },
-    bigLat,
+  const leftHeader = row([
+    { type: 'image', src: 'sf-symbol:leaf.fill', width: 16, height: 16, color: '#FFFFFF' },
+    col([t('Egern', 13, 'bold', '#FFFFFF'), t('分流', 10, 'medium', '#EDE9FE')], { gap: 0 }),
+  ], { gap: 6 });
+  const leftFoot = [
     t(mainPolicy || '当前分流', 11, 'semibold', '#FFFFFF'),
     t(`${exitLine} · ${net}`, 10, 'medium', '#EDE9FE'),
-  ], { gap: 3, padding: 12, flex: 2, backgroundGradient: leftGrad });
+  ];
+  // 大号：延迟上下各一个 spacer 垂直居中（组名/出口仍贴底）；小/中号保持延迟贴底
+  const left = col(isLarge
+    ? [leftHeader, { type: 'spacer' }, bigLat, { type: 'spacer' }, ...leftFoot]
+    : [leftHeader, { type: 'spacer' }, bigLat, ...leftFoot],
+  { gap: 3, padding: 12, flex: 2, backgroundGradient: leftGrad });
 
   if (family === 'systemSmall') {
     return { type: 'widget', padding: 0, refreshAfter, children: [left] };
