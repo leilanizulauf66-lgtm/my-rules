@@ -113,7 +113,7 @@ OWN=[
  ('xingchi-checkin.yaml','own-xingchi-checkin.yaml','星驰每日签到','星驰签到（抓 token+refresh，VPS 已自动签，手机版备用）','签到'),
  ('china-mobile-noads.yaml','own-china-mobile-noads.yaml','中国移动去广告','拦截移动 App 开屏/弹窗广告接口，需 MITM，装后清缓存冷启动','去广告'),
  ('egern-panel-widget.yaml','own-egern-panel-widget.yaml','小松鼠面板','仿 Loon 面板：大延迟+出口+各策略组延迟，流量/连接/内存 Egern 读不到','小组件'),
- ('workbuddy-balance-widget.yaml','own-workbuddy-balance-widget.yaml','WorkBuddy 余额','液态玻璃小组件：实时监控 WorkBuddy 6账号剩余积分（国际5+国内1），走VPS内网接口','小组件'),
+ ('workbuddy-balance-widget.yaml','own-workbuddy-balance-widget.yaml','WorkBuddy 余额','深紫卡片圆环小组件：实时监控 WorkBuddy 6账号剩余积分（国际5+国内1），走VPS内网接口','小组件'),
  ('china-mobile-widget.yaml','own-china-mobile-widget.yaml','中国移动小组件','移动话费/流量桌面小组件，打开 App 自动抓登录信息','小组件'),
  ('adblock-sukka.yaml','own-adblock-sukka.yaml','去广告·强力版','Sukka 全量广告追踪域名 REJECT，无需 MITM','去广告'),
  ('Redirect2Turrit-Pro.sgmodule','own-redirect2turrit.yaml','TG外链跳转Turrit Pro','t.me 等外链跳转 Turrit，邀请/机器人/帖子直达','工具'),

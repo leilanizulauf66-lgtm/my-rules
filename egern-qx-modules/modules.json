@@ -82,7 +82,7 @@
   "name": "WorkBuddy 余额",
   "category": "我的模块",
   "schedule": "小组件",
-  "desc": "液态玻璃小组件：实时监控 WorkBuddy 6账号剩余积分（国际5+国内1），走VPS内网接口",
+  "desc": "深紫卡片圆环小组件：实时监控 WorkBuddy 6账号剩余积分（国际5+国内1），走VPS内网接口",
   "update": "2026-12-31",
   "status": "正常",
   "yaml": "own-workbuddy-balance-widget.yaml",
