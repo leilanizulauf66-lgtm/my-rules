@@ -1,0 +1,41 @@
+name: "WorkBuddy 余额"
+
+description: "液态玻璃风格，实时监控 WorkBuddy 6 个账号剩余积分（国际5+国内1，逐账号剩余/总量+进度条，低余额变黄/红）。数据走 VPS 内网接口，手机须开小松鼠走内网；刷不到显示缓存。装好后到分析→小组件画廊确认，再长按桌面添加 Egern 小组件选「WorkBuddy 余额」（中号两列6账号，大号单列带进度条）。"
+
+author: "zen 自建"
+
+env_schema:
+
+  API_URL:
+    name: "余额接口地址"
+    description: "默认 VPS 内网接口，勿改；手机开小松鼠走内网才能刷到"
+    default_value: "http://100.80.229.94:3431/balances"
+
+  THEME:
+    name: "主题"
+    description: "auto 跟随系统 / light 浅色 / dark 深色"
+    default_value: "auto"
+    options: ["auto", "light", "dark"]
+
+  REFRESH_MIN:
+    name: "刷新间隔（分钟）"
+    description: "默认 5，实际由 iOS 调度"
+    default_value: "5"
+
+  WARN:
+    name: "低余额提醒阈值"
+    description: "剩余低于此分变黄，0 变红，默认 50"
+    default_value: "50"
+
+scriptings:
+
+  - generic:
+      name: "workbuddy-balance-widget"
+      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/workbuddy-balance-widget.js"
+      update_interval: 3600
+      timeout: 30
+
+widgets:
+
+  - name: "WorkBuddy 余额"
+    script_name: "workbuddy-balance-widget"
