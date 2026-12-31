@@ -13,7 +13,8 @@
  *
  * 环境变量（模块设置页填）：
  *   MAIN_POLICY  主策略组名，留空 = 按当前分流测（推荐先留空看通不通）
- *   GROUPS       右侧策略组，逗号分隔，可写 显示名=策略名，默认 AI,YouTube,Telegram,Google
+ *   GROUPS       右侧策略组，逗号分隔，可写 显示名=策略名；留空按尺寸默认：
+ *                中号 AI,YouTube,Telegram,谷歌；大号 AI,Telegram,Spotify,TikTok,YouTube,Twitter,谷歌,自用家宽
  *   SUB_URL      订阅链接（选填，读剩余流量；不填显示出口信息）
  *   THEME        auto（默认跟随系统）/ light / dark
  *   REFRESH_MIN  刷新间隔分钟，默认 15（iOS 调度为准）
@@ -21,7 +22,9 @@
 
 'use strict';
 
-const PROBE = 'https://www.gstatic.com/generate_204';
+const PROBES = ['https://cp.cloudflare.com/generate_204', 'https://www.gstatic.com/generate_204'];
+const DEFAULT_GROUPS = 'AI,YouTube,Telegram,谷歌';
+const DEFAULT_GROUPS_LARGE = 'AI,Telegram,Spotify,TikTok,YouTube,Twitter,谷歌,自用家宽';
 const PURPLE = { type: 'linear', colors: ['#7C3AED', '#5B21B6'], startPoint: { x: 0, y: 0 }, endPoint: { x: 1, y: 1 } };
 const RED = { type: 'linear', colors: ['#DC2626', '#991B1B'], startPoint: { x: 0, y: 0 }, endPoint: { x: 1, y: 1 } };
 const AMBER = { type: 'linear', colors: ['#D97706', '#92400E'], startPoint: { x: 0, y: 0 }, endPoint: { x: 1, y: 1 } };
@@ -50,15 +53,33 @@ function fmtBytes(n) {
   return (n >= 100 ? Math.round(n) : n.toFixed(n >= 10 ? 1 : 2)) + ' ' + u[i];
 }
 
-async function probe(ctx, policy) {
+async function probeOnce(ctx, policy, url) {
   const t0 = Date.now();
   try {
-    const opt = { timeout: 4000 };
+    const opt = { timeout: 5000 };
     if (policy) opt.policy = policy;
-    const r = await ctx.http.get(PROBE + '?_t=' + t0, opt);
-    if (r && (r.status === 204 || r.status === 200)) return Date.now() - t0;
+    const r = await ctx.http.get(url + '?_t=' + t0, opt);
+    if (r && r.status >= 200 && r.status < 400) return Date.now() - t0;
     return null;
   } catch (e) { return null; }
+}
+// 双探针兜底：首探针失败（被拦/超时）换第二个再测，避免组名对却误报超时
+async function probe(ctx, policy) {
+  for (const url of PROBES) {
+    const ms = await probeOnce(ctx, policy, url);
+    if (ms != null) return ms;
+  }
+  return null;
+}
+// 分批并发（每批 3 个）：各组多半挤同一节点，全并发易互相拖到超时
+async function probeGroups(ctx, defs) {
+  const out = new Array(defs.length).fill(null);
+  for (let i = 0; i < defs.length; i += 3) {
+    const batch = defs.slice(i, i + 3);
+    const ms = await Promise.all(batch.map((g) => probe(ctx, g.policy)));
+    ms.forEach((v, j) => { out[i + j] = v; });
+  }
+  return out;
 }
 
 async function exitInfo(ctx, policy) {
@@ -134,16 +155,21 @@ export default async function (ctx) {
   const refreshAfter = new Date(Date.now() + refreshMin * 60 * 1000).toISOString();
   const family = ctx.widgetFamily || 'systemMedium';
 
-  const groupDefs = (env.GROUPS || 'AI,YouTube,Telegram,Google')
+  const isLarge = family === 'systemLarge' || family === 'systemExtraLarge';
+  // 旧版默认值（含 Google）视为未设置，自动换新默认，免用户手改已存设置
+  const envGroups = (env.GROUPS || '').trim();
+  const groupsRaw = !envGroups || envGroups === 'AI,YouTube,Telegram,Google'
+    ? (isLarge ? DEFAULT_GROUPS_LARGE : DEFAULT_GROUPS) : envGroups;
+  const groupDefs = groupsRaw
     .split(',').map((s) => s.trim()).filter(Boolean).slice(0, 8)
     .map((s) => { const [a, b] = s.split('='); return { label: a.trim(), policy: (b || a).trim() }; });
 
-  const [mainMs, exit, sub, ...groupMs] = await Promise.all([
+  const [mainMs, exit, sub] = await Promise.all([
     probe(ctx, mainPolicy || null),
     exitInfo(ctx, mainPolicy || null),
     subInfo(ctx, (env.SUB_URL || '').trim()),
-    ...groupDefs.map((g) => probe(ctx, g.policy)),
   ]);
+  const groupMs = await probeGroups(ctx, groupDefs);
   const groups = groupDefs.map((g, i) => ({ ...g, ms: groupMs[i] }));
 
   let hist = [];
@@ -187,7 +213,7 @@ export default async function (ctx) {
     ? row([t('↓ 剩余 ' + fmtBytes(sub.remain), 14, 'bold', darkText), { type: 'spacer' }, t('↑ 已用 ' + fmtBytes(sub.used), 14, 'bold', darkText)])
     : row([t(exit ? '出口 ' + exit.ip : '出口未知', 13, 'bold', darkText), { type: 'spacer' }, t(net, 11, 'medium', subText)]);
 
-  const showGroups = family === 'systemLarge' || family === 'systemExtraLarge' ? groups : groups.slice(0, 4);
+  const showGroups = isLarge ? groups : groups.slice(0, 4);
   const gridRows = [];
   for (let i = 0; i < showGroups.length; i += 2) {
     gridRows.push(row(showGroups.slice(i, i + 2).map((g) => groupCell(g, dark)), { gap: 10 }));
@@ -199,7 +225,7 @@ export default async function (ctx) {
     { type: 'image', src: spark(hist, dark), width: 168, height: 18 },
     ...gridRows,
     ...(allFail ? [t('各组全超时：检查模块设置 GROUPS 组名是否与策略组一致', 10, 'medium', '#DC2626', { maxLines: 2 })] : []),
-    ...(family === 'systemLarge' || family === 'systemExtraLarge'
+    ...(isLarge
       ? [t(`DNS ${(dev.dnsServers || []).join(' ') || '--'} · 本机 ${(dev.ipv4 && dev.ipv4.address) || '--'}`, 10, 'medium', subText),
          t('流量/连接/内存 Egern 无 API，读不到', 10, 'medium', subText)]
       : []),
