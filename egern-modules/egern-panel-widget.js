@@ -201,9 +201,9 @@ export default async function (ctx) {
     t(mainPolicy || '当前分流', 11, 'semibold', '#FFFFFF'),
     t(`${exitLine} · ${net}`, 10, 'medium', '#EDE9FE'),
   ];
-  // 大号：延迟上下各一个 spacer 垂直居中（组名/出口仍贴底）；小/中号保持延迟贴底
+  // 大号：延迟+订阅名+出口整块上下 spacer 垂直居中；小/中号保持贴底
   const left = col(isLarge
-    ? [leftHeader, { type: 'spacer' }, bigLat, { type: 'spacer' }, ...leftFoot]
+    ? [leftHeader, { type: 'spacer' }, bigLat, ...leftFoot, { type: 'spacer' }]
     : [leftHeader, { type: 'spacer' }, bigLat, ...leftFoot],
   { gap: 3, padding: 12, flex: 2, backgroundGradient: leftGrad });
 
