@@ -4,7 +4,7 @@ author: 'ZenmoFeiShi（Surge 转换）'
 scriptings:
   - http_response:
       name: 'XClean-1'
-      match: '^https?:\/\/x\.com\/i\/api\/graphql\/[^\/]+\/(HomeTimeline|HomeLatestTimeline|TweetDetail|UserTweets|UserTweetsAndReplies|UserMedia|UserOriginalsTimeline|UserRepliesTimeline|UserRepostsTimeline|UserPhotoTimeline|UserVideoTimeline|UserHighlightsTweets|UserArticlesTweets|UserSuperFollowTweets|UserLiveTimeline|SearchTimeline|ListLatestTweetsTimeline|ListRankedTweetsTimeline|CommunityTweetsTimeline|ExplorePage|GenericTimelineById|Bookmarks|BookmarkFolderTimeline|Likes)'
+      match: '^https?:\/\/(?:x\.com\/i\/api|api\.x\.com)\/graphql\/[^\/?]+\/(HomeTimeline|HomeLatestTimeline|TweetDetail|UserTweets|UserTweetsAndReplies|UserMedia|UserOriginalsTimeline|UserRepliesTimeline|UserRepostsTimeline|UserPhotoTimeline|UserVideoTimeline|UserHighlightsTweets|UserArticlesTweets|UserSuperFollowTweets|UserLiveTimeline|SearchTimeline|ListLatestTweetsTimeline|ListRankedTweetsTimeline|CommunityTweetsTimeline|ExplorePage|GenericTimelineById|Bookmarks|BookmarkFolderTimeline|Likes)\/?(?:\?|$)'
       script_url: 'https://surge.168434.xyz/qx/js/XClean.js'
       body_required: true
       timeout: 30
@@ -26,4 +26,5 @@ scriptings:
 mitm:
   hostnames:
     - 'x.com'
+    - 'api.x.com'
     - 'abs.twimg.com'

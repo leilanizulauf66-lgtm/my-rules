@@ -1,0 +1,26 @@
+name: '活力伊利签到'
+description: '微信「伊利之家」小程序每日自动签到，复查今日记录，显示日签与连签奖励、本月签到天数、积分和成长值，自动获取登录态（首次使用或登录失效时打开小程序进入首页一次即可更新）。（由 QX 规则转换，原作者 ZenmoFeiShi）（Egern 转换版，上游 ZenmoFeiShi QX / jiuyueqingcheng Surge）'
+author: 'ZenmoFeiShi（Surge 转换）'
+scriptings:
+  - http_request:
+      name: 'hlyl-1'
+      match: '^https?:\/\/msmarket\.msx\.digitalyili\.com\/gateway\/api\/.*'
+      script_url: 'https://surge.168434.xyz/qx/js/hlyl.js'
+      timeout: 30
+      arguments: {_compat.$argument: ''}
+  - schedule:
+      name: 'hlyl-cron-1'
+      cron: '23 8 * * *'
+      script_url: 'https://surge.168434.xyz/qx/js/hlyl.js'
+      timeout: 120
+      arguments: {_compat.$argument: ''}
+  - http_response:
+      name: 'hlyl-2'
+      match: '^https?:\/\/msmarket\.msx\.digitalyili\.com\/gateway\/api\/auth\/.*'
+      script_url: 'https://surge.168434.xyz/qx/js/hlyl.js'
+      body_required: true
+      timeout: 30
+      arguments: {_compat.$argument: ''}
+mitm:
+  hostnames:
+    - 'msmarket.msx.digitalyili.com'
