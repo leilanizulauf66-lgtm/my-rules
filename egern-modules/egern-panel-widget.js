@@ -22,7 +22,7 @@
 
 'use strict';
 
-const PROBES = ['https://cp.cloudflare.com/generate_204', 'https://www.gstatic.com/generate_204'];
+const PROBES = [{ url: 'http://cp.cloudflare.com/generate_204', timeout: 3000 }, { url: 'https://cp.cloudflare.com/generate_204', timeout: 4000 }];
 const DEFAULT_GROUPS = 'AI,YouTube,Telegram,谷歌';
 const DEFAULT_GROUPS_LARGE = 'AI,Telegram,Spotify,TikTok,YouTube,Twitter,谷歌,自用家宽';
 const PURPLE = { type: 'linear', colors: ['#7C3AED', '#5B21B6'], startPoint: { x: 0, y: 0 }, endPoint: { x: 1, y: 1 } };
@@ -53,31 +53,36 @@ function fmtBytes(n) {
   return (n >= 100 ? Math.round(n) : n.toFixed(n >= 10 ? 1 : 2)) + ' ' + u[i];
 }
 
-async function probeOnce(ctx, policy, url) {
+async function probeOnce(ctx, policy, probeDef) {
   const t0 = Date.now();
   try {
-    const opt = { timeout: 5000 };
+    const opt = { timeout: probeDef.timeout, credentials: 'omit' };
     if (policy) opt.policy = policy;
-    const r = await ctx.http.get(url + '?_t=' + t0, opt);
-    if (r && r.status >= 200 && r.status < 400) return Date.now() - t0;
-    return null;
-  } catch (e) { return null; }
+    const r = await ctx.http.get(probeDef.url + '?_t=' + t0, opt);
+    if (r && r.status >= 200 && r.status < 400) return { ms: Date.now() - t0, err: null };
+    return { ms: null, err: 'HTTP ' + (r && r.status) };
+  } catch (e) { return { ms: null, err: String((e && e.message) || e || 'error').slice(0, 40) }; }
 }
-// 双探针兜底：首探针失败（被拦/超时）换第二个再测，避免组名对却误报超时
+// 明文探针先行（无 TLS 握手、快），失败换 https 兜底
 async function probe(ctx, policy) {
-  for (const url of PROBES) {
-    const ms = await probeOnce(ctx, policy, url);
-    if (ms != null) return ms;
+  let last = { ms: null, err: '超时' };
+  for (const pd of PROBES) {
+    last = await probeOnce(ctx, policy, pd);
+    if (last.ms != null) return last;
   }
-  return null;
+  return last;
 }
-// 分批并发（每批 3 个）：各组多半挤同一节点，全并发易互相拖到超时
+const sleep = (ms) => new Promise((res) => setTimeout(res, ms));
+// 全顺序探测：各组多半挤同一节点，并发会互相拖超时（实机 AI/谷歌出数、其余 5 组全超时）
+// 失败组最后顺序重试一次，避免一时碰撞误报
 async function probeGroups(ctx, defs) {
   const out = new Array(defs.length).fill(null);
-  for (let i = 0; i < defs.length; i += 3) {
-    const batch = defs.slice(i, i + 3);
-    const ms = await Promise.all(batch.map((g) => probe(ctx, g.policy)));
-    ms.forEach((v, j) => { out[i + j] = v; });
+  for (let i = 0; i < defs.length; i++) {
+    out[i] = await probe(ctx, defs[i].policy);
+    if (i < defs.length - 1) await sleep(150);
+  }
+  for (let i = 0; i < defs.length; i++) {
+    if (out[i].ms == null) { await sleep(150); out[i] = await probe(ctx, defs[i].policy); }
   }
   return out;
 }
@@ -136,11 +141,11 @@ function spark(hist, dark) {
 function groupCell(g, dark) {
   const main = dark ? '#FFFFFF' : '#111827';
   const sub = dark ? '#A1A1AA' : '#6B7280';
-  const lat = g.ms == null ? '超时' : g.ms + ' ms';
+  const lat = g.ms == null ? (g.err || '超时') : g.ms + ' ms';
   const latColor = g.ms == null ? '#DC2626' : g.ms < 200 ? '#0D9488' : g.ms < 450 ? main : '#D97706';
   return col([
     t(g.label, 10, 'medium', sub),
-    t(lat, 13, 'bold', latColor),
+    t(lat, g.ms == null ? 10 : 13, 'bold', latColor),
   ], { gap: 1, flex: 1 });
 }
 
@@ -164,13 +169,13 @@ export default async function (ctx) {
     .split(',').map((s) => s.trim()).filter(Boolean).slice(0, 8)
     .map((s) => { const [a, b] = s.split('='); return { label: a.trim(), policy: (b || a).trim() }; });
 
-  const [mainMs, exit, sub] = await Promise.all([
-    probe(ctx, mainPolicy || null),
-    exitInfo(ctx, mainPolicy || null),
-    subInfo(ctx, (env.SUB_URL || '').trim()),
-  ]);
-  const groupMs = await probeGroups(ctx, groupDefs);
-  const groups = groupDefs.map((g, i) => ({ ...g, ms: groupMs[i] }));
+  // 全顺序：主延迟/出口/订阅/各组互不并发，防同节点探针碰撞
+  const mainRes = await probe(ctx, mainPolicy || null);
+  const mainMs = mainRes.ms;
+  const exit = await exitInfo(ctx, mainPolicy || null);
+  const sub = await subInfo(ctx, (env.SUB_URL || '').trim());
+  const groupRes = await probeGroups(ctx, groupDefs);
+  const groups = groupDefs.map((g, i) => ({ ...g, ms: groupRes[i].ms, err: groupRes[i].err }));
 
   let hist = [];
   try { hist = ctx.storage.getJSON('panel_hist') || []; } catch (e) {}
