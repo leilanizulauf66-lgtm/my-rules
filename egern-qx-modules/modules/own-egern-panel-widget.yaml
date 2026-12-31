@@ -1,0 +1,44 @@
+name: "小松鼠面板"
+
+description: "仿 Loon 面板的小组件：左紫色大延迟+出口城市，右各策略组延迟+延迟历史柱状图，超时变红。Egern 无 MCP，流量/连接/内存/选中节点读不到（不编造）；延迟与出口经各策略组实测。装好后到分析→小组件画廊确认，再长按桌面添加 Egern 小组件选「小松鼠面板」。"
+
+author: "zen 自建（仿 Loon 面板 3.0 样式）"
+
+env_schema:
+
+  MAIN_POLICY:
+    name: "主策略组名"
+    description: "左侧大延迟测哪个组。留空=按当前分流测；填组名须与策略组名一字不差"
+
+  GROUPS:
+    name: "右侧策略组"
+    description: "逗号分隔，最多 8 个，可写 显示名=策略名，如 AI,YouTube,Telegram,直连=DIRECT"
+    default_value: "AI,YouTube,Telegram,Google"
+
+  SUB_URL:
+    name: "订阅链接（选填）"
+    description: "填机场订阅链接后右上显示剩余/已用流量；不填显示出口 IP。链接只存本机模块设置"
+
+  THEME:
+    name: "主题"
+    description: "auto 跟随系统 / light 浅色 / dark 深色"
+    default_value: "auto"
+    options: ["auto", "light", "dark"]
+
+  REFRESH_MIN:
+    name: "刷新间隔（分钟）"
+    description: "默认 15，实际由 iOS 调度"
+    default_value: "15"
+
+scriptings:
+
+  - generic:
+      name: "egern-panel-widget"
+      script_url: "https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/egern-panel-widget.js"
+      update_interval: 3600
+      timeout: 20
+
+widgets:
+
+  - name: "小松鼠面板"
+    script_name: "egern-panel-widget"

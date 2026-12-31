@@ -78,6 +78,19 @@
   "own": true
  },
  {
+  "file": "egern-panel-widget.yaml",
+  "name": "小松鼠面板",
+  "category": "我的模块",
+  "schedule": "小组件",
+  "desc": "仿 Loon 面板：大延迟+出口+各策略组延迟，流量/连接/内存 Egern 读不到",
+  "update": "2026-12-31",
+  "status": "正常",
+  "yaml": "own-egern-panel-widget.yaml",
+  "skipped": [],
+  "synced": "2026-12-31",
+  "own": true
+ },
+ {
   "file": "china-mobile-widget.yaml",
   "name": "中国移动小组件",
   "category": "我的模块",
