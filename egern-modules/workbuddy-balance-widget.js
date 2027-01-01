@@ -1,7 +1,8 @@
 /*
  * WorkBuddy 余额（Egern 小组件，深紫卡片+圆环风格，仿订阅流量小组件）
  * 深紫渐变底 + 深灰紫圆角卡 + 半圆环百分比 + 合计同心环。
- * 实时监控 6 个账号剩余积分：国际 5 + 国内 1，逐账号剩余/已用/总量。
+ * 实时监控 6 个账号剩余积分：国际 5 + 国内 1，逐账号剩余/已用/总量，
+ * 并显示每账号今日签到情况（已签+分/连签天数，未签橙色，未知灰色）。
  * 数据源：VPS 内网接口 http://100.80.229.94:3431/balances（只绑 Tailscale 内网，
  * 读喜鹊网关 quotas.json，剩余=总量-已用）。手机须开小松鼠走内网才能刷到；
  * 刷不到时显示上次缓存并标注。重置时间以接口 resetsAt 为准。
@@ -134,11 +135,24 @@ export default async function (ctx) {
     : (a.remain < warn || pctOf(a) < 20) ? ['偏低', ORANGE]
     : ['充足', GREEN];
   const shortName = (a) => String(a.name || '').replace(/^主号\s*/, '主号 ');
+  /* 签到情况：接口每账号 signin {signed, day, credit, streak, at}，缺失/未知不编造 */
+  const signinOf = (a) => {
+    const s = a && a.signin;
+    if (!s || s.signed == null) return ['签到未知', SUB, '签?'];
+    if (!s.signed) return ['✗ 今日未签', ORANGE, '未签'];
+    let txt = '✓ 今日已签';
+    if (s.credit != null) txt += ' +' + fmt(s.credit);
+    if (s.streak != null) txt += ' · 连签' + s.streak + '天';
+    return [txt, GREEN, '✓签'];
+  };
+  const signedCount = data.signinSigned != null ? data.signinSigned
+    : accs.filter((a) => a.signin && a.signin.signed).length;
+  const signinSummary = '签到 ' + signedCount + '/' + accs.length;
 
   if (family.startsWith('accessory')) {
     return {
       type: 'widget', padding: 4, refreshAfter,
-      children: [t('WB 剩 ' + fmt(totalRemain) + '（国际' + fmt(data.intlRemain) + '/国内' + fmt(data.domesticRemain) + '）', 12, 'semibold', MAIN)],
+      children: [t('WB 剩 ' + fmt(totalRemain) + '（国际' + fmt(data.intlRemain) + '/国内' + fmt(data.domesticRemain) + '）' + signinSummary, 12, 'semibold', MAIN)],
     };
   }
 
@@ -153,8 +167,8 @@ export default async function (ctx) {
           col([t('合计剩余', 10, 'medium', SUB),
                row([t(fmt(totalRemain), 26, 'bold', totalRemain <= 0 ? RED : MAIN), t('分', 11, 'semibold', SUB)], { alignItems: 'end', gap: 2 })], { gap: 1 }),
         ], { gap: 8 }),
-        lowest ? t('最低 ' + shortName(lowest) + ' ' + fmt(lowest.remain) + ' · 重置 ' + hhmm(resetAt), 10, 'medium', statusOf(lowest)[1])
-               : t('重置 ' + hhmm(resetAt), 10, 'medium', SUB),
+        lowest ? t('最低 ' + shortName(lowest) + ' ' + fmt(lowest.remain) + ' · ' + signinSummary + ' · 重置 ' + hhmm(resetAt), 10, 'medium', statusOf(lowest)[1])
+               : t(signinSummary + ' · 重置 ' + hhmm(resetAt), 10, 'medium', SUB),
       ], { gap: 4 })],
     };
   }
@@ -176,6 +190,7 @@ export default async function (ctx) {
            { type: 'spacer' },
            semiRing(pctOf(a), color, 44)], { gap: 4 }),
       t((a.version || '') + ' · ' + (a.remain != null && a.remain <= 0 ? '已用完，等重置' : st) + ' · 重置 ' + hhmm(a.resetsAt), 9, 'semibold', stColor),
+      t(signinOf(a)[0], 9, 'semibold', signinOf(a)[1]),
     ], { gap: 3, padding: [8, 10], borderRadius: 18, backgroundColor: CARD, flex: 1 });
   };
 
@@ -187,7 +202,8 @@ export default async function (ctx) {
       row([t('●', 8, 'bold', PALETTE[i % 6]), t(shortName(a), 10, 'bold', MAIN)], { gap: 3 }),
       row([t(fmt(a.remain), 19, 'bold', a.remain != null && a.remain <= 0 ? RED : MAIN),
            { type: 'spacer' }, semiRing(pctOf(a), color, 34)], { gap: 2 }),
-      t('已用 ' + fmt(a.used) + '/' + fmt(a.limit) + ' · ' + st, 8, 'medium', stColor),
+      t('已用 ' + fmt(a.used) + '/' + fmt(a.limit) + ' · ' + st + ' · ' + signinOf(a)[2], 8, 'medium',
+        a.signin && a.signin.signed === false ? ORANGE : stColor),
     ], { gap: 2, padding: [7, 8], borderRadius: 14, backgroundColor: CARD, flex: 1 });
   };
 
@@ -198,7 +214,7 @@ export default async function (ctx) {
            row([t(fmt(totalRemain), 24, 'bold', totalRemain <= 0 ? RED : MAIN), t('分', 11, 'semibold', SUB)], { alignItems: 'end', gap: 2 }),
            t('已用 ' + fmt(totalUsed) + ' / ' + fmt(totalLimit), 10, 'medium', SUB)], { gap: 1 }),
     ], { gap: 10 }),
-    t('国际剩 ' + fmt(data.intlRemain) + ' · 国内剩 ' + fmt(data.domesticRemain), 11, 'semibold', '#C44DFF'),
+    t('国际剩 ' + fmt(data.intlRemain) + ' · 国内剩 ' + fmt(data.domesticRemain) + ' · ' + signinSummary, 11, 'semibold', '#C44DFF'),
     t('重置 ' + mmddhhmm(resetAt) + (stale ? ' · 缓存数据' : ''), 9, 'regular', stale ? ORANGE : SUB),
   ], { gap: 4, padding: [9, 11], borderRadius: 18, backgroundColor: CARD, flex: 1 });
 
@@ -223,7 +239,7 @@ export default async function (ctx) {
       ...body,
       family === 'systemExtraLarge' ? t('', 1, 'regular', SUB)
               : t('Σ 合计剩 ' + fmt(totalRemain) + ' 分 · 国际 ' + fmt(data.intlRemain) + ' / 国内 ' + fmt(data.domesticRemain) +
-                  ' · 重置 ' + hhmm(resetAt) + (stale ? ' · 缓存' : ''), 10, 'semibold', stale ? ORANGE : '#C44DFF'),
+                  ' · ' + signinSummary + ' · 重置 ' + hhmm(resetAt) + (stale ? ' · 缓存' : ''), 10, 'semibold', stale ? ORANGE : '#C44DFF'),
     ], { gap: isLarge ? 9 : 7 })],
   };
 }
