@@ -1,7 +1,79 @@
 // QX compatibility prelude (embedded, no runtime fetch)
 var $prefs={valueForKey:function(k){var v=$persistentStore.read(k);return v==null?null:v;},setValueForKey:function(v,k){return $persistentStore.write(v==null?"":String(v),k);},removeValueForKey:function(k){return $persistentStore.write(null,k);}};
 function $notify(t,s,b){$notification.post(t||"",s||"",b||"");}
-var $task={fetch:function(o){if(typeof o==="string")o={url:o};return new Promise(function(res,rej){var m=(o.method||"GET").toUpperCase();var p={url:o.url,headers:o.headers||{},timeout:o.timeout||30};if(o.body!==undefined)p.body=o.body;var fn=$httpClient[m.toLowerCase()]||$httpClient.get;fn.call($httpClient,p,function(e,r,d){if(e){rej(e);return;}res({statusCode:r.status,status:r.status,headers:r.headers||{},body:d||""});});});}};
+// Egern / QX 兼容垫片：统一出站请求为 {statusCode, status, headers, body}。
+// Egern 的 $httpClient 返回 Promise（不接回调）；QX 的 $httpClient 走回调。
+// 先探测形态再选路径，失败只 reject 一次（绝不重发、不挂起）。
+(function () {
+  function normHeaders(h) {
+    if (h && typeof h.get === "function") return h;   // Headers 类
+    return h || {};
+  }
+  function wrapResp(status, headers, body) {
+    return { statusCode: status, status: status, headers: normHeaders(headers), body: body == null ? "" : String(body) };
+  }
+  function buildPayload(o) {
+    var m = (o.method || "GET").toUpperCase();
+    var p = { url: o.url, method: m, headers: o.headers || {} };
+    if (o.body !== undefined) p.body = o.body;
+    return p;
+  }
+  function pickFn(p) {
+    return $httpClient[p.method === "POST" ? "post" : "get"] || $httpClient.get;
+  }
+  function callOnce(o) {
+    return new Promise(function (res, rej) {
+      if (typeof $httpClient === "undefined" || !$httpClient) { rej(new Error("无 HTTP 客户端")); return; }
+      var p = buildPayload(o);
+      var fn = pickFn(p);
+      if (typeof fn !== "function") { rej(new Error("无 " + p.method + " 客户端")); return; }
+      var settled = false;
+      function done(r) { if (settled) return; settled = true; res(r); }
+      function fail(e) { if (settled) return; settled = true; rej(e); }
+      var ret;
+      try {
+        ret = fn.call($httpClient, p, function (e, r, d) {
+          if (e) { fail(e); return; }
+          done(wrapResp(r && (r.status != null ? r.status : r.statusCode), r && r.headers, d));
+        });
+      } catch (e) { fail(e); return; }
+      if (ret && typeof ret.then === "function") {
+        ret.then(function (resp) {
+          var st = resp && (resp.status != null ? resp.status : resp.statusCode);
+          var hd = resp && resp.headers;
+          var body = resp && (resp.body != null ? resp.body : resp.text != null ? resp.text : "");
+          if (body && typeof body.then === "function") {
+            body.then(function (b) { done(wrapResp(st, hd, b)); }, fail);
+          } else {
+            done(wrapResp(st, hd, body));
+          }
+        }, fail);
+        return;
+      }
+      setTimeout(function () { fail(new Error("请求超时（无响应）")); }, 45000);
+    });
+  }
+  var taskFetch = function (o) {
+    if (typeof o === "string") o = { url: o };
+    o = o || {};
+    if (o.timeout) {
+      var t = o.timeout * 1000;
+      if (t > 0) {
+        return Promise.race([
+          callOnce(o),
+          new Promise(function (_, rej) { setTimeout(function () { rej(new Error("请求超时")); }, t); })
+        ]);
+      }
+    }
+    return callOnce(o);
+  };
+  if (typeof $task === "undefined" || !$task || typeof $task.fetch !== "function") {
+    var $task = { fetch: taskFetch };
+    if (typeof globalThis !== "undefined") globalThis.$task = $task;
+  } else {
+    $task.fetch = taskFetch;
+  }
+})();
 if(typeof $argument!=="undefined"&&$argument&&$argument.capture===false&&(typeof $request!=="undefined"||typeof $response!=="undefined")){$done({});throw "capture disabled";}
 if(typeof $response!=="undefined"&&$response&&$response.statusCode===undefined&&$response.status!==undefined)$response.statusCode=$response.status;
 //2026/12/23
@@ -369,11 +441,46 @@ function cmccUuid() {
     });
 }
 
+// 统一读取一个头，兼容 Egern 的 Headers 类与普通对象：
+// Headers 有 getAll(多值头如 set-cookie)、get(单值)、entries 三种形态。
 function cmccHeader(headers, name) {
-    var keys = Object.keys(headers || {});
+    if (!headers) return "";
+    var lname = name.toLowerCase();
+    if (typeof headers.getAll === "function") {
+        try {
+            var all = headers.getAll(name);
+            if (Array.isArray(all)) return all.join(", ");
+            if (all != null) return String(all);
+        } catch (e) {}
+    }
+    if (typeof headers.get === "function") {
+        try {
+            var g = headers.get(name);
+            if (g != null) return String(g);
+        } catch (e) {}
+    }
+    if (typeof headers.forEach === "function") {
+        var found = "";
+        try {
+            headers.forEach(function (v, k) {
+                if (String(k).toLowerCase() === lname && v != null) found = String(v);
+            });
+            if (found) return found;
+        } catch (e) {}
+    }
+    if (typeof headers.entries === "function") {
+        try {
+            var it = headers.entries(), p;
+            while (it && typeof it.next === "function" && !(p = it.next()).done) {
+                if (String(p.value[0]).toLowerCase() === lname && p.value[1] != null) return String(p.value[1]);
+            }
+        } catch (e) {}
+    }
+    var keys = Object.keys(headers);
     for (var i = 0; i < keys.length; i++) {
-        if (keys[i].toLowerCase() === name.toLowerCase()) {
+        if (keys[i].toLowerCase() === lname) {
             var v = headers[keys[i]];
+            if (Array.isArray(v)) return v.join(", ");
             return v == null ? "" : String(v);
         }
     }
@@ -685,8 +792,6 @@ async function cmccMint(st) {
     var sign = cmMd5(tok + "_" + ts + "_" + nonce + "_" + jsid);
     var qen = CMCC_REQ_KEYS[String(st.tplQen || "")] ? String(st.tplQen) : "14";
     var payload = cmccAesEncStr(plain, CMCC_REQ_KEYS[qen], CMCC_REQ_IVS[qen]);
-    st.mintAt = now;
-    cmccUpdate({ mintAt: st.mintAt });
     var res = await $task.fetch({
         url: url,
         method: "POST",
@@ -729,7 +834,8 @@ async function cmccMint(st) {
     st.appTokenAt = Date.now();
     st.blockedUntil = 0;
     st.blockedCode = "";
-    cmccUpdate({ appToken: at, appTokenAt: st.appTokenAt, blockedUntil: 0, blockedCode: "" });
+    st.mintAt = now;
+    cmccUpdate({ appToken: at, appTokenAt: st.appTokenAt, mintAt: now, blockedUntil: 0, blockedCode: "" });
     cmccLog("已自动刷新 App CK");
     return at;
 }
@@ -856,6 +962,20 @@ async function cmccTask() {
         cmccNotify("尚未获取 CK", "请打开中国移动 App → 我的 → 签到有礼，进入签到页一次后自动获取");
         return;
     }
+    // 单飞锁：防止定时与手动同时跑，导致重复 autoLogin 触发风控。
+    if (st.taskLock && Date.now() - Number(st.taskLock) < 180000) {
+        cmccLog("已有签到任务在运行，跳过本次");
+        return;
+    }
+    cmccUpdate({ taskLock: Date.now() });
+    try {
+        await cmccTaskBody(st);
+    } finally {
+        cmccUpdate({ taskLock: 0 });
+    }
+}
+
+async function cmccTaskBody(st) {
     var today = cmccToday();
     var lines = [];
     var session = cmccStoredSession(st);
@@ -877,6 +997,11 @@ async function cmccTask() {
     }
 
     var stResp = await status();
+    // __ERR__ 多为临时网络问题：先刷新一次再重试，都失败则报原错误（Refresh 失败不覆盖原错误信息）。
+    if ((!stResp || stResp.code === "__ERR__") && !refreshed) {
+        cmccLog("查询失败，刷新 CK 后重试");
+        try { await refresh(); stResp = await status(); } catch (e) { /* 保留原错误，走下面的 throw */ }
+    }
     if (stResp && stResp.code === "__ERR__") throw new Error("查询签到状态失败：" + cmccMarkError(stResp));
     if (!stResp || stResp.code !== "SUCCESS") {
         if (!refreshed) {

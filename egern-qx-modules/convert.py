@@ -4,7 +4,7 @@ Follows upstream: clones/pulls upstream repo, converts all modules, writes modul
 import json, os, re, subprocess, sys, datetime
 ROOT=os.path.dirname(os.path.abspath(__file__))
 UP=os.path.join(ROOT,'.upstream')
-CMCC_FIXED_SCRIPT='https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/cmcc-sign-v2.js?v=20261229'
+CMCC_FIXED_SCRIPT='https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/cmcc-sign-v2.js?v=20270101'
 CMCC_AUTOLOGIN_MATCH=r"match: '^https:\/\/(client\.app\.coc\.10086\.cn|10086\.online-cmcc\.cn)\/.*(autoLogin|refreshSession)'"
 def sync():
     if os.path.isdir(os.path.join(UP,'.git')):

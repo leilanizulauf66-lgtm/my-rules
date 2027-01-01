@@ -5,46 +5,46 @@ scriptings:
   - http_request:
       name: 'cmcc-sign-1'
       match: '^https:\/\/wx\.10086\.cn\/qwhdhub\/api\/mark\/'
-      script_url: 'https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/cmcc-sign-v2.js?v=20261229'
+      script_url: 'https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/cmcc-sign-v2.js?v=20270101'
       timeout: 30
       arguments: {_compat.$argument: ''}
   - schedule:
       name: 'cmcc-sign-cron-1'
       cron: '5 8 * * *'
-      script_url: 'https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/cmcc-sign-v2.js?v=20261229'
+      script_url: 'https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/cmcc-sign-v2.js?v=20270101'
       timeout: 120
       arguments: {_compat.$argument: ''}
   - http_response:
       name: 'cmcc-sign-2'
       match: '^https:\/\/wx\.10086\.cn\/qwhdhub\/qwhdmark\/'
-      script_url: 'https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/cmcc-sign-v2.js?v=20261229'
+      script_url: 'https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/cmcc-sign-v2.js?v=20270101'
       timeout: 30
       arguments: {_compat.$argument: ''}
   - http_request:
       name: 'cmcc-sign-3'
       match: '^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin'
-      script_url: 'https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/cmcc-sign-v2.js?v=20261229'
+      script_url: 'https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/cmcc-sign-v2.js?v=20270101'
       body_required: true
       timeout: 30
       arguments: {_compat.$argument: ''}
   - http_response:
       name: 'cmcc-sign-4'
       match: '^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin'
-      script_url: 'https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/cmcc-sign-v2.js?v=20261229'
+      script_url: 'https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/cmcc-sign-v2.js?v=20270101'
       body_required: true
       timeout: 30
       arguments: {_compat.$argument: ''}
   - http_request:
       name: 'cmcc-sign-5'
       match: '^https:\/\/(client\.app\.coc\.10086\.cn|10086\.online-cmcc\.cn)\/.*(autoLogin|refreshSession)'
-      script_url: 'https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/cmcc-sign-v2.js?v=20261229'
+      script_url: 'https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/cmcc-sign-v2.js?v=20270101'
       body_required: true
       timeout: 30
       arguments: {_compat.$argument: ''}
   - http_response:
       name: 'cmcc-sign-6'
       match: '^https:\/\/(client\.app\.coc\.10086\.cn|10086\.online-cmcc\.cn)\/.*(autoLogin|refreshSession)'
-      script_url: 'https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/cmcc-sign-v2.js?v=20261229'
+      script_url: 'https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/cmcc-sign-v2.js?v=20270101'
       body_required: true
       timeout: 30
       arguments: {_compat.$argument: ''}
