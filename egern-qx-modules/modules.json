@@ -5,11 +5,11 @@
   "category": "我的模块",
   "schedule": "AI",
   "desc": "Siri/写作工具/视觉智能接自建网关大模型，模块设置填 Z 钥匙，Provider 选 openai",
-  "update": "2026-12-31",
+  "update": "2027-01-01",
   "status": "正常",
   "yaml": "own-siri-llm.yaml",
   "skipped": [],
-  "synced": "2026-12-31",
+  "synced": "2027-01-01",
   "own": true
  },
  {
@@ -18,11 +18,11 @@
   "category": "我的模块",
   "schedule": "签到",
   "desc": "琴美 Emby 管理站每日签到，填账号密码自动登录",
-  "update": "2026-12-31",
+  "update": "2027-01-01",
   "status": "正常",
   "yaml": "own-kotomi-checkin.yaml",
   "skipped": [],
-  "synced": "2026-12-31",
+  "synced": "2027-01-01",
   "own": true
  },
  {
@@ -31,11 +31,11 @@
   "category": "我的模块",
   "schedule": "签到",
   "desc": "thxnk.cc 每日签到，填账号密码自动登录",
-  "update": "2026-12-31",
+  "update": "2027-01-01",
   "status": "正常",
   "yaml": "own-thxnk-checkin.yaml",
   "skipped": [],
-  "synced": "2026-12-31",
+  "synced": "2027-01-01",
   "own": true
  },
  {
@@ -44,11 +44,11 @@
   "category": "我的模块",
   "schedule": "签到",
   "desc": "OmniAI 每日签到，填邮箱密码自动登录",
-  "update": "2026-12-31",
+  "update": "2027-01-01",
   "status": "正常",
   "yaml": "own-omn-checkin.yaml",
   "skipped": [],
-  "synced": "2026-12-31",
+  "synced": "2027-01-01",
   "own": true
  },
  {
@@ -57,11 +57,11 @@
   "category": "我的模块",
   "schedule": "签到",
   "desc": "星驰签到（抓 token+refresh，VPS 已自动签，手机版备用）",
-  "update": "2026-12-31",
+  "update": "2027-01-01",
   "status": "正常",
   "yaml": "own-xingchi-checkin.yaml",
   "skipped": [],
-  "synced": "2026-12-31",
+  "synced": "2027-01-01",
   "own": true
  },
  {
@@ -70,11 +70,11 @@
   "category": "我的模块",
   "schedule": "去广告",
   "desc": "拦截移动 App 开屏/弹窗广告接口，需 MITM，装后清缓存冷启动",
-  "update": "2026-12-31",
+  "update": "2027-01-01",
   "status": "正常",
   "yaml": "own-china-mobile-noads.yaml",
   "skipped": [],
-  "synced": "2026-12-31",
+  "synced": "2027-01-01",
   "own": true
  },
  {
@@ -83,11 +83,11 @@
   "category": "我的模块",
   "schedule": "小组件",
   "desc": "仿 Loon 面板：大延迟+出口+各策略组延迟，流量/连接/内存 Egern 读不到",
-  "update": "2026-12-31",
+  "update": "2027-01-01",
   "status": "正常",
   "yaml": "own-egern-panel-widget.yaml",
   "skipped": [],
-  "synced": "2026-12-31",
+  "synced": "2027-01-01",
   "own": true
  },
  {
@@ -96,11 +96,11 @@
   "category": "我的模块",
   "schedule": "小组件",
   "desc": "深紫卡片圆环小组件：实时监控 WorkBuddy 6账号剩余积分（国际5+国内1），走VPS内网接口",
-  "update": "2026-12-31",
+  "update": "2027-01-01",
   "status": "正常",
   "yaml": "own-workbuddy-balance-widget.yaml",
   "skipped": [],
-  "synced": "2026-12-31",
+  "synced": "2027-01-01",
   "own": true
  },
  {
@@ -109,11 +109,11 @@
   "category": "我的模块",
   "schedule": "小组件",
   "desc": "移动话费/流量桌面小组件，打开 App 自动抓登录信息",
-  "update": "2026-12-31",
+  "update": "2027-01-01",
   "status": "正常",
   "yaml": "own-china-mobile-widget.yaml",
   "skipped": [],
-  "synced": "2026-12-31",
+  "synced": "2027-01-01",
   "own": true
  },
  {
@@ -122,11 +122,11 @@
   "category": "我的模块",
   "schedule": "去广告",
   "desc": "Sukka 全量广告追踪域名 REJECT，无需 MITM",
-  "update": "2026-12-31",
+  "update": "2027-01-01",
   "status": "正常",
   "yaml": "own-adblock-sukka.yaml",
   "skipped": [],
-  "synced": "2026-12-31",
+  "synced": "2027-01-01",
   "own": true
  },
  {
@@ -135,11 +135,11 @@
   "category": "我的模块",
   "schedule": "工具",
   "desc": "t.me 等外链跳转 Turrit，邀请/机器人/帖子直达",
-  "update": "2026-12-31",
+  "update": "2027-01-01",
   "status": "正常",
   "yaml": "own-redirect2turrit.yaml",
   "skipped": [],
-  "synced": "2026-12-31",
+  "synced": "2027-01-01",
   "own": true
  },
  {
@@ -148,13 +148,13 @@
   "category": "我的模块",
   "schedule": "会员",
   "desc": "部分解锁 Premium：去广告、去随机播放（音质/下载无效）",
-  "update": "2026-12-31",
+  "update": "2027-01-01",
   "status": "正常",
   "yaml": "own-spotify-pro.yaml",
   "skipped": [
    "AND,((DOMAIN-SUFFIX,spotify.com),(PROTOCOL,QUIC)),REJECT"
   ],
-  "synced": "2026-12-31",
+  "synced": "2027-01-01",
   "own": true
  },
  {
@@ -163,11 +163,11 @@
   "category": "我的模块",
   "schedule": "工具",
   "desc": "外语歌词翻译简体中文双语显示，网易云补全",
-  "update": "2026-12-31",
+  "update": "2027-01-01",
   "status": "正常",
   "yaml": "own-spotify-lyrics.yaml",
   "skipped": [],
-  "synced": "2026-12-31",
+  "synced": "2027-01-01",
   "own": true
  },
  {
@@ -176,11 +176,11 @@
   "category": "我的模块",
   "schedule": "小组件",
   "desc": "Egern 动漫图小组件：yande.re/Konachan 取图放桌面/锁屏，默认30分钟换图、擦边分级 q 默认开，放桌面建议关 q",
-  "update": "2026-12-31",
+  "update": "2027-01-01",
   "status": "正常",
   "yaml": null,
   "url": "https://raw.githubusercontent.com/a13609y/yandere-widget/main/yandere.yaml",
-  "synced": "2026-12-31",
+  "synced": "2027-01-01",
   "own": true
  },
  {
@@ -189,11 +189,11 @@
   "category": "我的模块",
   "schedule": "工具",
   "desc": "自建 Rex 模块管理站（Rex 格式模块收集同步，每天07:00），点开站点管理挑选，非 Egern 导入",
-  "update": "2026-12-31",
+  "update": "2027-01-01",
   "status": "正常",
   "yaml": null,
   "url": "https://rex-hub.leilanizulauf66.workers.dev/",
-  "synced": "2026-12-31",
+  "synced": "2027-01-01",
   "own": true
  },
  {
@@ -209,7 +209,7 @@
   "status": "正常",
   "yaml": "qqmusic.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "pdd.sgmodule",
@@ -224,7 +224,7 @@
   "status": "正常",
   "yaml": "pdd.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "chinaMobile.sgmodule",
@@ -239,7 +239,7 @@
   "status": "正常",
   "yaml": "chinaMobile.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "XClean.sgmodule",
@@ -254,7 +254,7 @@
   "status": "正常",
   "yaml": "XClean.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "wanxiaoneng.sgmodule",
@@ -269,7 +269,7 @@
   "status": "正常",
   "yaml": "wanxiaoneng.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "wytc.sgmodule",
@@ -284,7 +284,7 @@
   "status": "正常",
   "yaml": "wytc.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "wetalk.sgmodule",
@@ -299,7 +299,7 @@
   "status": "正常",
   "yaml": "wetalk.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "pingme.sgmodule",
@@ -314,7 +314,7 @@
   "status": "正常",
   "yaml": "pingme.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "laoniangjiu.sgmodule",
@@ -329,7 +329,7 @@
   "status": "正常",
   "yaml": "laoniangjiu.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "guoquan.sgmodule",
@@ -344,7 +344,7 @@
   "status": "正常",
   "yaml": "guoquan.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "Didichuxing.sgmodule",
@@ -359,7 +359,7 @@
   "status": "正常",
   "yaml": "Didichuxing.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "Youtube.sgmodule",
@@ -374,7 +374,7 @@
   "status": "正常",
   "yaml": "Youtube.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "xxcd.sgmodule",
@@ -389,7 +389,7 @@
   "status": "正常",
   "yaml": "xxcd.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "laichong.sgmodule",
@@ -404,7 +404,7 @@
   "status": "正常",
   "yaml": "laichong.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "nio.sgmodule",
@@ -419,7 +419,7 @@
   "status": "正常",
   "yaml": "nio.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "helloobike.sgmodule",
@@ -434,7 +434,7 @@
   "status": "正常",
   "yaml": "helloobike.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "Pinduoduo.sgmodule",
@@ -449,7 +449,7 @@
   "status": "正常",
   "yaml": "Pinduoduo.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "TxvideoAD.sgmodule",
@@ -464,7 +464,7 @@
   "status": "正常",
   "yaml": "TxvideoAD.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "txsports-ad-clean.sgmodule",
@@ -479,7 +479,7 @@
   "status": "正常",
   "yaml": "txsports-ad-clean.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "xhey-ad-clean.sgmodule",
@@ -494,7 +494,7 @@
   "status": "正常",
   "yaml": "xhey-ad-clean.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "MT.sgmodule",
@@ -509,7 +509,7 @@
   "status": "正常",
   "yaml": "MT.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "hlwxx_remove_ads.sgmodule",
@@ -524,7 +524,7 @@
   "status": "正常",
   "yaml": "hlwxx_remove_ads.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "TilingSales_ad_remove.sgmodule",
@@ -539,7 +539,7 @@
   "status": "正常",
   "yaml": "TilingSales_ad_remove.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "hongze.sgmodule",
@@ -554,7 +554,7 @@
   "status": "正常",
   "yaml": "hongze.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "calshot.sgmodule",
@@ -569,7 +569,7 @@
   "status": "正常",
   "yaml": "calshot.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "mixc.sgmodule",
@@ -584,7 +584,7 @@
   "status": "正常",
   "yaml": "mixc.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "migu_vip_share.sgmodule",
@@ -599,7 +599,7 @@
   "status": "正常",
   "yaml": "migu_vip_share.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "mgtv_vip.sgmodule",
@@ -614,7 +614,7 @@
   "status": "正常",
   "yaml": "mgtv_vip.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "bili_view_ad_rewrite.sgmodule",
@@ -629,7 +629,7 @@
   "status": "正常",
   "yaml": "bili_view_ad_rewrite.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "WxPureDominion.sgmodule",
@@ -644,7 +644,7 @@
   "status": "正常",
   "yaml": "WxPureDominion.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "xzimu-unlock.sgmodule",
@@ -659,7 +659,7 @@
   "status": "正常",
   "yaml": "xzimu-unlock.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "gyrfalcon.sgmodule",
@@ -674,7 +674,7 @@
   "status": "正常",
   "yaml": "gyrfalcon.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "TH.sgmodule",
@@ -689,7 +689,7 @@
   "status": "正常",
   "yaml": "TH.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "TB.sgmodule",
@@ -704,7 +704,7 @@
   "status": "正常",
   "yaml": "TB.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "T3.sgmodule",
@@ -719,7 +719,7 @@
   "status": "正常",
   "yaml": "T3.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "Soul.sgmodule",
@@ -734,7 +734,7 @@
   "status": "正常",
   "yaml": "Soul.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "Smzdm.sgmodule",
@@ -749,7 +749,7 @@
   "status": "正常",
   "yaml": "Smzdm.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "Keep.sgmodule",
@@ -764,7 +764,7 @@
   "status": "正常",
   "yaml": "Keep.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "HP.sgmodule",
@@ -779,7 +779,7 @@
   "status": "正常",
   "yaml": "HP.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "Cwkj.sgmodule",
@@ -794,7 +794,7 @@
   "status": "正常",
   "yaml": "Cwkj.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "nodeseek.sgmodule",
@@ -809,7 +809,7 @@
   "status": "正常",
   "yaml": "nodeseek.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "WB.sgmodule",
@@ -824,7 +824,7 @@
   "status": "正常",
   "yaml": "WB.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "KuAn.sgmodule",
@@ -839,7 +839,7 @@
   "status": "正常",
   "yaml": "KuAn.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "xTerm256.sgmodule",
@@ -854,7 +854,7 @@
   "status": "正常",
   "yaml": "xTerm256.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "mtb.sgmodule",
@@ -869,7 +869,7 @@
   "status": "正常",
   "yaml": "mtb.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "lbx.sgmodule",
@@ -884,7 +884,7 @@
   "status": "正常",
   "yaml": "lbx.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "suileyoo.sgmodule",
@@ -899,7 +899,7 @@
   "status": "正常",
   "yaml": "suileyoo.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "bpzj.sgmodule",
@@ -914,7 +914,7 @@
   "status": "正常",
   "yaml": "bpzj.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "midea.sgmodule",
@@ -929,7 +929,7 @@
   "status": "正常",
   "yaml": "midea.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "ymxk.sgmodule",
@@ -944,7 +944,7 @@
   "status": "正常",
   "yaml": "ymxk.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "SF.sgmodule",
@@ -959,7 +959,7 @@
   "status": "正常",
   "yaml": "SF.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "t3cx.sgmodule",
@@ -974,7 +974,7 @@
   "status": "正常",
   "yaml": "t3cx.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "teld.sgmodule",
@@ -989,7 +989,7 @@
   "status": "正常",
   "yaml": "teld.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "cmcc-sign.sgmodule",
@@ -1004,7 +1004,7 @@
   "status": "正常",
   "yaml": "cmcc-sign.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "alittle.sgmodule",
@@ -1019,7 +1019,7 @@
   "status": "正常",
   "yaml": "alittle.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "mlnb.sgmodule",
@@ -1034,7 +1034,7 @@
   "status": "正常",
   "yaml": "mlnb.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "ncxs.sgmodule",
@@ -1049,7 +1049,7 @@
   "status": "正常",
   "yaml": "ncxs.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "weigang.sgmodule",
@@ -1064,7 +1064,7 @@
   "status": "正常",
   "yaml": "weigang.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "baidi.sgmodule",
@@ -1079,7 +1079,7 @@
   "status": "正常",
   "yaml": "baidi.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "chenguang.sgmodule",
@@ -1094,7 +1094,7 @@
   "status": "正常",
   "yaml": "chenguang.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  },
  {
   "file": "hlyl.sgmodule",
@@ -1109,6 +1109,6 @@
   "status": "正常",
   "yaml": "hlyl.yaml",
   "skipped": [],
-  "synced": "2026-12-31"
+  "synced": "2027-01-01"
  }
 ]
