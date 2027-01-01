@@ -6,6 +6,16 @@ ROOT=os.path.dirname(os.path.abspath(__file__))
 UP=os.path.join(ROOT,'.upstream')
 CMCC_FIXED_SCRIPT='https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/cmcc-sign-v2.js?v=20270101'
 CMCC_AUTOLOGIN_MATCH=r"match: '^https:\/\/(client\.app\.coc\.10086\.cn|10086\.online-cmcc\.cn)\/.*(autoLogin|refreshSession)'"
+CMCC_CLEAN_SCRIPT='https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/cmcc-ad-clean.js?v=20270101-2'
+CMCC_CLEAN_NOTE='自维护版 v20270101-2：原生 Egern Headers、透明图片与空响应；保留加密响应校验。'
+def configure_cmcc_clean(text):
+    return cmcc_clean_yaml(text)
+def cmcc_clean_yaml(text):
+    # Pin the response cleaner; leave upstream endpoint scope and reject rules unchanged.
+    text = re.sub(r"https://(?:surge\.168434\.xyz/qx/js|raw\.githubusercontent\.com/[^'\s]+)/(?:cmcc-ad-clean\.js)(?:\?[^'\s]*)?", lambda _: CMCC_CLEAN_SCRIPT, text)
+    if CMCC_CLEAN_NOTE not in text:
+        text = text.replace("description: '", "description: '" + CMCC_CLEAN_NOTE, 1)
+    return text
 def sync():
     if os.path.isdir(os.path.join(UP,'.git')):
         subprocess.run(['git','-C',UP,'pull','-q'],check=False)
@@ -158,6 +168,9 @@ def main():
             yaml_text = re.sub(r"match: '\^https:[^']*autoLogin[^']*'", CMCC_AUTOLOGIN_MATCH, yaml_text)
             if '10086.online-cmcc.cn' not in yaml_text.split('mitm:')[-1]:
                 yaml_text = yaml_text.replace("    - 'client.app.coc.10086.cn'", "    - 'client.app.coc.10086.cn'\n    - '10086.online-cmcc.cn'")
+        if item['file'] == 'chinaMobile.sgmodule':
+            yaml_text = cmcc_clean_yaml(yaml_text)
+            yaml_text = yaml_text.replace('https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js', 'https://raw.githubusercontent.com/leilanizulauf66-lgtm/my-rules/main/egern-modules/china-mobile-reject.js?v=20270101-2')
         yname=item['file'].replace('.sgmodule','.yaml')
         open(os.path.join(ROOT,'modules',yname),'w',encoding='utf-8').write(yaml_text)
         index.append({**item,'status':'正常','yaml':yname,'skipped':skipped,'synced':today})
